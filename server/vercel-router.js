@@ -40,6 +40,8 @@ import { handler as memoryCreate } from './functions/memory-create.js';
 import { handler as memoryInteract } from './functions/memory-interact.js';
 import { handler as memoryUpdatePropose } from './functions/memory-update-propose.js';
 import { handler as memoryView } from './functions/memory-view.js';
+import { handler as publicSubmissions } from './functions/public-submissions.js';
+import { handler as publicViews } from './functions/public-views.js';
 import { handler as submit } from './functions/submit.js';
 
 const ROUTE_DEFINITIONS = [
@@ -77,6 +79,8 @@ const ROUTE_DEFINITIONS = [
     { path: '/api/memory/interact', handler: memoryInteract },
     { path: '/api/memory/update-propose', handler: memoryUpdatePropose },
     { path: '/api/memory/view', handler: memoryView },
+    { path: '/api/public/submissions', handler: publicSubmissions },
+    { path: '/api/public/views', handler: publicViews },
     { path: '/api/submit', handler: submit },
 ];
 

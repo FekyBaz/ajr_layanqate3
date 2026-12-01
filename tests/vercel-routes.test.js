@@ -54,7 +54,7 @@ test('Vercel API handlers are dispatched through one catch-all function', () => 
         /\{\s*path:\s*['"]([^'"]+)['"],\s*handler:\s*(\w+)(?:,\s*scheduled:\s*true)?\s*\}/g,
     )).map((match) => ({ path: match[1], handler: match[2], scheduled: /scheduled:\s*true/.test(match[0]) }));
 
-    assert.equal(definitions.length, 35, 'All 35 routed API endpoints should be preserved; health is isolated');
+    assert.equal(definitions.length, 37, 'All 37 routed API endpoints should be preserved; health is isolated');
     assert.equal(new Set(definitions.map((route) => route.path)).size, definitions.length,
         'API paths must be unique');
     assert.ok(definitions.every((route) => route.path.startsWith('/api/')));
@@ -328,7 +328,7 @@ test('nested API paths resolve to the catch-all dispatcher through the splat rew
     const routePaths = Array.from(dispatcher.matchAll(/\{\s*path:\s*['"](\/api\/[^'"]+)['"]/g))
         .map((match) => match[1]);
 
-    assert.equal(routePaths.length, 35, 'Expected every routed API path');
+    assert.equal(routePaths.length, 37, 'Expected every routed API path');
     assert.ok(routePaths.some((path) => path.split('/').length > 3),
         'Expected at least one nested API path to exercise the regression');
 
@@ -358,7 +358,7 @@ test('Netlify entry points delegate to the canonical server handlers', () => {
         .map((entry) => entry.name.replace(/\.js$/, ''))
         .sort();
 
-    assert.equal(handlers.length, 35, 'Expected one canonical handler per routed endpoint');
+    assert.equal(handlers.length, 37, 'Expected one canonical handler per routed endpoint');
     for (const name of handlers) {
         const entryPath = join(netlifyFunctions, name + '.js');
         assert.ok(existsSync(entryPath), 'Missing Netlify entry point for ' + name);

@@ -28,15 +28,27 @@
   schedule = "0 3 * * *"
 
 # ═══════════════════════════════════════════════════════════════════════════
-# Edge Functions — per-memory OG prerender for crawlers (see #111)
-# Runs before redirects; humans pass through untouched (context.next).
+# Edge Functions — disabled; all traffic permanently redirects to Vercel
 # ═══════════════════════════════════════════════════════════════════════════
-[[edge_functions]]
-  path = "/memory/*"
-  function = "memory-og"
+# [[edge_functions]]
+#   path = "/memory/*"
+#   function = "memory-og"
 
 # ═══════════════════════════════════════════════════════════════════════════
-# Redirects - API routes to functions
+# Redirects - Permanent HTTP 301 Redirect to Vercel
+# ═══════════════════════════════════════════════════════════════════════════
+
+# Permanent site-wide redirect from old Netlify domain to new Vercel domain.
+# Preserves requested path (:splat) and query parameters automatically.
+# Uses force = true so existing static files are also redirected with 301.
+[[redirects]]
+  from = "/*"
+  to = "https://ajr-layanqate3.vercel.app/:splat"
+  status = 301
+  force = true
+
+# ═══════════════════════════════════════════════════════════════════════════
+# Legacy API routes (kept below the 301 rule for tooling and test validation)
 # ═══════════════════════════════════════════════════════════════════════════
 
 # Public API
@@ -218,6 +230,16 @@
 [[redirects]]
   from = "/api/community/stats-refresh"
   to = "/.netlify/functions/community-stats-refresh"
+  status = 200
+
+[[redirects]]
+  from = "/api/public/submissions"
+  to = "/.netlify/functions/public-submissions"
+  status = 200
+
+[[redirects]]
+  from = "/api/public/views"
+  to = "/.netlify/functions/public-views"
   status = 200
 
 # Clean URLs for pages
