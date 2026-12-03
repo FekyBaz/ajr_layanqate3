@@ -31,7 +31,7 @@ function escapeAttr(value) {
 
 const INITIAL_BATCH = 100;
 const BATCH_SIZE = 100;
-const FATIHA_COUNTER_ENDPOINT = '/.netlify/functions/fatiha-counter';
+const FATIHA_COUNTER_ENDPOINT = '/api/fatiha-counter';
 const FATIHA_SYNC_INTERVAL_MS = 15000;
 const FATIHA_COOLDOWN_SECONDS = 10;
 
@@ -436,7 +436,7 @@ function renderMartyrOfDay() {
   const safeGender = martyr.gender === 'f' ? 'أنثى' : 'ذكر';
   featuredContainer.innerHTML = `
     <section class="featured-martyr" aria-label="شهيد اليوم">
-      <h2>🕊 شهيد اليوم</h2>
+      <h2>شهيد اليوم</h2>
       <h3>${safeName}</h3>
       <p>${safeAge} • ${safeGender}</p>
       <p>اللهم اجعل مثواه الجنة واربط على قلوب أهله.</p>

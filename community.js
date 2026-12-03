@@ -1,8 +1,8 @@
-const API_ENDPOINT = '/.netlify/functions/community-submissions';
-const VIEW_ENDPOINT = '/.netlify/functions/community-submission-view';
+const API_ENDPOINT = '/api/community/submissions';
+const VIEW_ENDPOINT = '/api/community/submission-view';
 const REF_ALLOWLIST = ['instagram', 'facebook', 'direct', 'telegram', 'whatsapp_share', 'telegram_share', 'x_share'];
 const VIEW_DEBOUNCE_MS = 60_000;
-const SHARE_TRACK_ENDPOINT = '/.netlify/functions/community-share-track';
+const SHARE_TRACK_ENDPOINT = '/api/community/share-track';
 const SESSION_VIEW_KEY = 'ajr_community_view_count';
 const SESSION_POPUP_KEY = 'ajr_community_cta_shown';
 
@@ -29,8 +29,8 @@ const badgeLabels = {
 
 const COMMUNITY_INVITE_CARD = {
     contentType: 'benefit',
-    message: 'أضف ذكرك أنت أيضًا\nشاركنا ذكرًا نافعًا بلطف، ليصل أثره إلى قلوب أكثر.',
-    ctaText: 'أضف الآن',
+    message: 'كن سببًا في نشر الخير\nشارك آية أو حديثًا أو ذكرًا نافعًا، لعل الله ينفع به غيرك.',
+    ctaText: 'شارك الآن',
     formUrl: '/index.html#form',
 };
 
@@ -206,6 +206,14 @@ function getShareMessage(item, platform = 'whatsapp') {
     return `"${resolveMessage(item)}"\n\nمن مشروع أجر لا ينقطع\n${siteUrl}`;
 }
 
+function updateSaveButtonVisual(btn, saved) {
+    btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+    btn.setAttribute('aria-label', saved ? 'إزالة من المحفوظات' : 'حفظ في المحفوظات');
+    btn.innerHTML = saved
+        ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>'
+        : '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>';
+}
+
 function createCardTop(item, avgPostCount) {
     const top = document.createElement('div');
     top.className = 'submission-card__top';
@@ -219,7 +227,7 @@ function createCardTop(item, avgPostCount) {
     if (isTrending) {
         const trendingBadge = document.createElement('span');
         trendingBadge.className = 'trending-badge';
-        trendingBadge.textContent = 'رائج الآن';
+        trendingBadge.textContent = 'مختارات متداولة';
         top.appendChild(trendingBadge);
     }
 
@@ -234,7 +242,7 @@ function createCardTop(item, avgPostCount) {
     const isSaved = submissionId ? state.savedIds.has(submissionId) : false;
     saveButton.setAttribute('aria-pressed', isSaved ? 'true' : 'false');
     saveButton.setAttribute('aria-label', isSaved ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة');
-    saveButton.textContent = isSaved ? '♥' : '♡';
+    updateSaveButtonVisual(saveButton, isSaved);
     top.appendChild(saveButton);
 
     return top;
@@ -464,7 +472,7 @@ function showSubmissionReviewToastIfNeeded() {
 
     if (!hasSubmissionFlag) return;
 
-    elements.shareToast.textContent = 'تم إضافة ذكرك للمراجعة';
+    elements.shareToast.textContent = 'وصلتنا مشاركتك، شكرًا لمساهمتك في نشر الخير. ستتم مراجعتها والتحقق منها قبل اتخاذ قرار نشرها.';
     showToast();
     sessionStorage.removeItem('ajr_submission_pending_review');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -676,7 +684,7 @@ function syncSaveButtons() {
         const isSaved = state.savedIds.has(submissionId);
         button.setAttribute('aria-pressed', isSaved ? 'true' : 'false');
         button.setAttribute('aria-label', isSaved ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة');
-        button.textContent = isSaved ? '♥' : '♡';
+        updateSaveButtonVisual(button, isSaved);
     });
 }
 
@@ -1075,7 +1083,7 @@ function setupFeedbackForm() {
         showToast();
         
         try {
-            const response = await timedFetch('/.netlify/functions/contact', {
+            const response = await timedFetch('/api/contact', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

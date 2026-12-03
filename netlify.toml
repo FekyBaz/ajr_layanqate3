@@ -2,14 +2,14 @@
 # Full-stack serverless deployment
 
 [build]
-  # No build command needed - pure static files + serverless functions
-  command = ""
-  publish = "/"
+  # Build and publish only the explicit public asset allowlist.
+  command = "npm run build"
+  publish = "dist"
   functions = "netlify/functions"
 
 [build.environment]
-  # Pin the runtime to match .nvmrc and CI (Node 20)
-  NODE_VERSION = "20"
+  # Use the Node 22 runtime required by the root tooling dependencies.
+  NODE_VERSION = "22"
 
 # ═══════════════════════════════════════════════════════════════════════════
 # Functions Configuration
@@ -28,15 +28,27 @@
   schedule = "0 3 * * *"
 
 # ═══════════════════════════════════════════════════════════════════════════
-# Edge Functions — per-memory OG prerender for crawlers (see #111)
-# Runs before redirects; humans pass through untouched (context.next).
+# Edge Functions — disabled; all traffic permanently redirects to Vercel
 # ═══════════════════════════════════════════════════════════════════════════
-[[edge_functions]]
-  path = "/memory/*"
-  function = "memory-og"
+# [[edge_functions]]
+#   path = "/memory/*"
+#   function = "memory-og"
 
 # ═══════════════════════════════════════════════════════════════════════════
-# Redirects - API routes to functions
+# Redirects - Permanent HTTP 301 Redirect to Vercel
+# ═══════════════════════════════════════════════════════════════════════════
+
+# Permanent site-wide redirect from old Netlify domain to new Vercel domain.
+# Preserves requested path (:splat) and query parameters automatically.
+# Uses force = true so existing static files are also redirected with 301.
+[[redirects]]
+  from = "/*"
+  to = "https://ajr-layanqate3.vercel.app/:splat"
+  status = 301
+  force = true
+
+# ═══════════════════════════════════════════════════════════════════════════
+# Legacy API routes (kept below the 301 rule for tooling and test validation)
 # ═══════════════════════════════════════════════════════════════════════════
 
 # Public API
@@ -118,6 +130,11 @@
   to = "/.netlify/functions/admin-memory-reject"
   status = 200
 
+[[redirects]]
+  from = "/api/admin/memory/stats"
+  to = "/.netlify/functions/admin-memory-stats"
+  status = 200
+
 # Memory Collaborative Updates API
 [[redirects]]
   from = "/api/memory/update-propose"
@@ -190,6 +207,39 @@
 [[redirects]]
   from = "/api/ga/acquisition"
   to = "/.netlify/functions/ga-acquisition"
+  status = 200
+
+
+# Transitional aliases for the new API paths, so Netlify remains a safe
+# rollback target while the Vercel deployment is being verified.
+[[redirects]]
+  from = "/api/community/submissions"
+  to = "/.netlify/functions/community-submissions"
+  status = 200
+
+[[redirects]]
+  from = "/api/community/submission-view"
+  to = "/.netlify/functions/community-submission-view"
+  status = 200
+
+[[redirects]]
+  from = "/api/community/share-track"
+  to = "/.netlify/functions/community-share-track"
+  status = 200
+
+[[redirects]]
+  from = "/api/community/stats-refresh"
+  to = "/.netlify/functions/community-stats-refresh"
+  status = 200
+
+[[redirects]]
+  from = "/api/public/submissions"
+  to = "/.netlify/functions/public-submissions"
+  status = 200
+
+[[redirects]]
+  from = "/api/public/views"
+  to = "/.netlify/functions/public-views"
   status = 200
 
 # Clean URLs for pages
