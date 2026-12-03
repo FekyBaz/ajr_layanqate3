@@ -21,11 +21,11 @@ import { config } from './config.js';
 
 // Public visibility set — single source of truth for every supabasePublic
 // query. MUST stay identical to the anon SELECT policies or public reads
-// silently return empty: submissions → migration 007
-// ("Public visible read only", status IN ('Approved','Posted')); memories
+// silently return empty: submissions → migration 007/031
+// ("Public visible read only", status = 'Approved'); memories
 // stay Approved-only (migration 013, "Memories public approved read") and
 // therefore always filter STATUS.APPROVED explicitly, never this list.
-export const VISIBLE_STATUSES = ['Approved', 'Posted'];
+export const VISIBLE_STATUSES = ['Approved'];
 
 export const VALID_CONTENT_TYPES = ['dhikr', 'dua', 'ayah', 'hadith', 'benefit'];
 
@@ -33,7 +33,6 @@ export const STATUS = {
     PENDING: 'Pending',
     APPROVED: 'Approved',
     REJECTED: 'Rejected',
-    POSTED: 'Posted',
 };
 
 // ═══════════════════════════════════════════════════════════════════════════
