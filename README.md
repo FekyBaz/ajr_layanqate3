@@ -134,9 +134,11 @@ See [DEPLOYMENT.md](./DEPLOYMENT.md) for the project-specific deployment checkli
 | GET | `/api/admin/stats` | Submission statistics |
 | GET | `/api/health` | Health check |
 | GET | `/api/community/submissions` | Public community submissions |
+| GET | `/api/public/submissions` | Open read-only JSON export for external platforms & extensions |
+| POST | `/api/public/views` | Batched extension view counter |
 | POST | `/api/analytics` | Privacy-conscious analytics ingestion |
 
-Admin endpoints require the configured admin authorization mechanism.
+Admin endpoints require the configured admin authorization mechanism. See [docs/PUBLIC_API.md](./docs/PUBLIC_API.md) for the public API contract and [docs/CONTENT_PROVENANCE_AND_REVIEW.md](./docs/CONTENT_PROVENANCE_AND_REVIEW.md) for content provenance, moderation workflow, and redistribution terms.
 
 ## Privacy and analytics
 
