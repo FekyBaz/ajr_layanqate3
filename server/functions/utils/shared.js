@@ -433,6 +433,7 @@ export const HOT_ENDPOINT_RATE_LIMITS = {
     share: { windowHours: 24, max: 200 },
     view: { windowHours: 24, max: 500 },
     public_views: { windowHours: 24, max: 48 },
+    correction_suggest: { windowHours: 24, max: 15 },
 };
 
 /**

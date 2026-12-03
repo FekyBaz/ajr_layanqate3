@@ -70,6 +70,7 @@
                 <button class="btn btn-ghost btn-sm admin-tab" id="tab-memories">صفحات
                     الذكرى</button>
                 <button class="btn btn-ghost btn-sm admin-tab" id="tab-memory-updates">طلبات التعديل</button>
+                <button class="btn btn-ghost btn-sm admin-tab" id="tab-submission-corrections">تصحيحات المشاركات</button>
                 <button class="btn btn-ghost btn-sm admin-tab" id="tab-feedback">
                     الرسائل
                     <span id="feedback-badge" class="badge-new hidden"></span>
@@ -130,6 +131,21 @@
 
                 <div id="memory-updates-empty-state" class="empty-state hidden">
                     <p>لا توجد طلبات تعديل معلقة</p>
+                </div>
+            </div>
+
+            <!-- Submission Corrections Tab -->
+            <div id="submission-corrections-tab" class="hidden">
+                <button class="btn refresh-btn" id="refresh-submission-corrections-btn">تحديث قائمة التصحيحات</button>
+
+                <div id="submission-corrections-notification" class="hidden"></div>
+
+                <div id="submission-corrections-loading" class="loading hidden">جاري التحميل...</div>
+
+                <div id="submission-corrections-list" class="submissions-list hidden"></div>
+
+                <div id="submission-corrections-empty-state" class="empty-state hidden">
+                    <p>لا توجد اقتراحات تصحيح معلقة</p>
                 </div>
             </div>
 

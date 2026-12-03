@@ -297,6 +297,14 @@ function createCard(item, avgPostCount = 0) {
     posterButton.title = 'تحويل هذا الذكر إلى لوحة فنية ومشاركته كصدقة جارية';
     actions.appendChild(posterButton);
 
+    const correctionButton = document.createElement('button');
+    correctionButton.className = 'correction-btn btn btn-ghost';
+    correctionButton.type = 'button';
+    correctionButton.textContent = 'اقتراح تصحيح';
+    correctionButton.setAttribute('aria-label', 'اقتراح تصحيح لهذه المشاركة');
+    correctionButton.addEventListener('click', () => openCorrectionModal(item, correctionButton));
+    actions.appendChild(correctionButton);
+
     card.appendChild(actions);
 
     return card;
@@ -1124,5 +1132,138 @@ initializeFocusMode();
 initializeLastFilter();
 initializeReturnMemory();
 setupFeedbackForm();
+const CORRECTION_ENDPOINT = '/api/suggest-correction';
+
+let lastCorrectionTrigger = null;
+let isSubmittingCorrection = false;
+
+function setCorrectionStatus(message, isError = false) {
+    const statusEl = document.getElementById('correctionStatus');
+    if (!statusEl) return;
+    statusEl.textContent = message;
+    statusEl.hidden = !message;
+    statusEl.classList.toggle('is-error', Boolean(isError));
+    statusEl.classList.toggle('is-success', Boolean(message && !isError));
+}
+
+function openCorrectionModal(item, triggerEl) {
+    const modal = document.getElementById('correctionModal');
+    const idInput = document.getElementById('correctionSubmissionId');
+    const originalEl = document.getElementById('correctionOriginalText');
+    const suggestedInput = document.getElementById('correctionSuggestedInput');
+    const sourceInput = document.getElementById('correctionSourceInput');
+    const notesInput = document.getElementById('correctionNotesInput');
+
+    if (!modal || !idInput || !originalEl || !suggestedInput || !sourceInput) return;
+
+    lastCorrectionTrigger = triggerEl || document.activeElement;
+    const currentText = resolveMessage(item);
+
+    idInput.value = String(item.id || '');
+    originalEl.textContent = currentText;
+    suggestedInput.value = currentText;
+    sourceInput.value = '';
+    if (notesInput) notesInput.value = '';
+    setCorrectionStatus('');
+
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    suggestedInput.focus();
+}
+
+function closeCorrectionModal() {
+    const modal = document.getElementById('correctionModal');
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    setCorrectionStatus('');
+    if (lastCorrectionTrigger && typeof lastCorrectionTrigger.focus === 'function') {
+        lastCorrectionTrigger.focus();
+    }
+    lastCorrectionTrigger = null;
+}
+
+function initCorrectionModal() {
+    const modal = document.getElementById('correctionModal');
+    const form = document.getElementById('correctionForm');
+    const closeBtn = document.getElementById('correctionModalClose');
+    const submitBtn = document.getElementById('correctionSubmitBtn');
+
+    if (!modal || !form) return;
+
+    modal.querySelectorAll('[data-correction-close]').forEach((el) => {
+        el.addEventListener('click', closeCorrectionModal);
+    });
+    if (closeBtn) closeBtn.addEventListener('click', closeCorrectionModal);
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !modal.hidden) {
+            closeCorrectionModal();
+        }
+    });
+
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (isSubmittingCorrection) return;
+
+        const submissionId = document.getElementById('correctionSubmissionId')?.value.trim() || '';
+        const suggestedMessage = document.getElementById('correctionSuggestedInput')?.value.trim() || '';
+        const sourceReference = document.getElementById('correctionSourceInput')?.value.trim() || '';
+        const notes = document.getElementById('correctionNotesInput')?.value.trim() || '';
+        const originalText = document.getElementById('correctionOriginalText')?.textContent.trim() || '';
+
+        if (suggestedMessage.length < 3) {
+            setCorrectionStatus('يرجى كتابة النص المصحح المقترح (3 أحرف على الأقل).', true);
+            return;
+        }
+        if (suggestedMessage === originalText) {
+            setCorrectionStatus('يرجى تعديل النص ليختلف عن النص المنشور حاليًا.', true);
+            return;
+        }
+        if (sourceReference.length < 3) {
+            setCorrectionStatus('يرجى ذكر المصدر أو المرجع الشرعي للتصحيح.', true);
+            return;
+        }
+
+        isSubmittingCorrection = true;
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.setAttribute('aria-busy', 'true');
+        }
+        setCorrectionStatus('جارٍ إرسال الاقتراح للمراجعة...');
+
+        try {
+            const response = await fetch(CORRECTION_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    submission_id: submissionId,
+                    suggested_message: suggestedMessage,
+                    source_reference: sourceReference,
+                    notes,
+                }),
+            });
+            const result = await response.json().catch(() => ({}));
+            if (!response.ok || !result.success) {
+                setCorrectionStatus(result.message || 'تعذر إرسال اقتراح التصحيح. يرجى المحاولة لاحقًا.', true);
+                return;
+            }
+            setCorrectionStatus('تم استلام اقتراح التصحيح بنجاح، وسيتم مراجعته من قِبل الإدارة.', false);
+            setTimeout(() => {
+                closeCorrectionModal();
+            }, 1400);
+        } catch {
+            setCorrectionStatus('تعذر الاتصال بالخادم. يرجى المحاولة لاحقًا.', true);
+        } finally {
+            isSubmittingCorrection = false;
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.removeAttribute('aria-busy');
+            }
+        }
+    });
+}
+
+initCorrectionModal();
 showSubmissionReviewToastIfNeeded();
 fetchSubmissions();
