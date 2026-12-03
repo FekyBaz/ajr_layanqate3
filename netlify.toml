@@ -242,6 +242,21 @@
   to = "/.netlify/functions/public-views"
   status = 200
 
+[[redirects]]
+  from = "/api/suggest-correction"
+  to = "/.netlify/functions/suggest-correction"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/submission-corrections"
+  to = "/.netlify/functions/admin-submission-corrections"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/review-submission-correction"
+  to = "/.netlify/functions/admin-review-submission-correction"
+  status = 200
+
 # Clean URLs for pages
 [[redirects]]
   from = "/poster"

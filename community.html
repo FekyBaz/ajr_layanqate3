@@ -212,6 +212,41 @@
     <script src="/lib/ga4.js" async></script>
     <script src="lib/share.js?v=20261002" defer></script>
     <script src="lib/fetch-utils.js?v=20261002" defer></script>
+    <!-- Correction Suggestion Modal -->
+    <div id="correctionModal" class="correction-modal" role="dialog" aria-modal="true" aria-labelledby="correctionModalTitle" hidden>
+        <div class="correction-modal__backdrop" data-correction-close></div>
+        <div class="correction-modal__dialog" role="document">
+            <div class="correction-modal__header">
+                <h2 id="correctionModalTitle" class="correction-modal__title">اقتراح تصحيح موثّق</h2>
+                <button id="correctionModalClose" type="button" class="correction-modal__close" aria-label="إغلاق نافذة اقتراح التصحيح">✕</button>
+            </div>
+            <form id="correctionForm" class="correction-modal__form" novalidate>
+                <input type="hidden" id="correctionSubmissionId" value="">
+                <div class="correction-modal__field">
+                    <span class="correction-modal__label">النص المنشور حاليًا (للمقارنة):</span>
+                    <blockquote id="correctionOriginalText" class="correction-modal__original"></blockquote>
+                </div>
+                <div class="correction-modal__field">
+                    <label for="correctionSuggestedInput" class="correction-modal__label">النص المصحح المقترح *</label>
+                    <textarea id="correctionSuggestedInput" class="correction-modal__textarea" rows="4" maxlength="1000" required placeholder="اكتب الصياغة الصحيحة والمضبوطة هنا..."></textarea>
+                </div>
+                <div class="correction-modal__field">
+                    <label for="correctionSourceInput" class="correction-modal__label">المصدر أو المرجع الشرعي *</label>
+                    <input id="correctionSourceInput" type="text" class="correction-modal__input" maxlength="500" required placeholder="مثال: صحيح البخاري (6018) أو سورة البقرة آية 286 أو رابط موثوق">
+                </div>
+                <div class="correction-modal__field">
+                    <label for="correctionNotesInput" class="correction-modal__label">ملاحظة إضافية للمراجع (اختياري)</label>
+                    <input id="correctionNotesInput" type="text" class="correction-modal__input" maxlength="500" placeholder="توضيح سبب التصحيح أو موضع الخطأ الإملائي...">
+                </div>
+                <p id="correctionStatus" class="correction-modal__status" role="status" aria-live="polite" hidden></p>
+                <div class="correction-modal__actions">
+                    <button id="correctionSubmitBtn" type="submit" class="btn btn-primary">إرسال الاقتراح للمراجعة</button>
+                    <button id="correctionCancelBtn" type="button" class="btn btn-ghost" data-correction-close>إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script src="community.js?v=20260227" defer></script>
     <script src="lib/escape.js?v=20261002" defer></script>
     <script src="community-posters.js?v=20260523" defer></script>

@@ -58,6 +58,11 @@
     const memoryUpdatesLoadingEl = document.getElementById('memory-updates-loading');
     const memoryUpdatesEmptyState = document.getElementById('memory-updates-empty-state');
     const memoryUpdatesNotification = document.getElementById('memory-updates-notification');
+    const submissionCorrectionsTab = document.getElementById('submission-corrections-tab');
+    const submissionCorrectionsList = document.getElementById('submission-corrections-list');
+    const submissionCorrectionsLoadingEl = document.getElementById('submission-corrections-loading');
+    const submissionCorrectionsEmptyState = document.getElementById('submission-corrections-empty-state');
+    const submissionCorrectionsNotification = document.getElementById('submission-corrections-notification');
 
     // ═══════════════════════════════════════════════════════════════════
     // API Helpers
@@ -454,16 +459,19 @@
         const tabMemories = document.getElementById('tab-memories');
         const tabFeedback = document.getElementById('tab-feedback');
         const tabMemoryUpdates = document.getElementById('tab-memory-updates');
+        const tabSubmissionCorrections = document.getElementById('tab-submission-corrections');
 
         // Hide all tabs
         submissionsTab.classList.add('hidden');
         memoriesTab.classList.add('hidden');
         if (feedbackTab) feedbackTab.classList.add('hidden');
         if (memoryUpdatesTab) memoryUpdatesTab.classList.add('hidden');
+        if (submissionCorrectionsTab) submissionCorrectionsTab.classList.add('hidden');
         tabSubmissions.className = 'btn btn-ghost btn-sm admin-tab';
         tabMemories.className = 'btn btn-ghost btn-sm admin-tab';
         if (tabFeedback) tabFeedback.className = 'btn btn-ghost btn-sm admin-tab';
         if (tabMemoryUpdates) tabMemoryUpdates.className = 'btn btn-ghost btn-sm admin-tab';
+        if (tabSubmissionCorrections) tabSubmissionCorrections.className = 'btn btn-ghost btn-sm admin-tab';
 
         if (tabName === 'submissions') {
             submissionsTab.classList.remove('hidden');
@@ -480,6 +488,10 @@
             if (memoryUpdatesTab) memoryUpdatesTab.classList.remove('hidden');
             if (tabMemoryUpdates) tabMemoryUpdates.className = 'btn btn-primary btn-sm admin-tab active';
             loadPendingMemoryUpdates();
+        } else if (tabName === 'submission-corrections') {
+            if (submissionCorrectionsTab) submissionCorrectionsTab.classList.remove('hidden');
+            if (tabSubmissionCorrections) tabSubmissionCorrections.className = 'btn btn-primary btn-sm admin-tab active';
+            loadPendingSubmissionCorrections();
         }
     }
 
@@ -632,6 +644,101 @@
     }
 
     // ═══════════════════════════════════════════════════════════════════
+    function showSubmissionCorrectionNotification(message, type = 'success') {
+        if (!submissionCorrectionsNotification) return;
+        submissionCorrectionsNotification.textContent = message;
+        submissionCorrectionsNotification.className = `notification notification--${type}`;
+        submissionCorrectionsNotification.classList.remove('hidden');
+        setTimeout(() => submissionCorrectionsNotification.classList.add('hidden'), 5000);
+    }
+
+    async function loadPendingSubmissionCorrections() {
+        if (!submissionCorrectionsList || !submissionCorrectionsLoadingEl) return;
+        submissionCorrectionsLoadingEl.classList.remove('hidden');
+        submissionCorrectionsList.classList.add('hidden');
+        if (submissionCorrectionsEmptyState) submissionCorrectionsEmptyState.classList.add('hidden');
+
+        try {
+            const result = await apiRequest('/api/admin/submission-corrections');
+            submissionCorrectionsLoadingEl.classList.add('hidden');
+
+            if (result.success && result.data && result.data.length > 0) {
+                renderSubmissionCorrections(result.data);
+                submissionCorrectionsList.classList.remove('hidden');
+            } else if (submissionCorrectionsEmptyState) {
+                submissionCorrectionsEmptyState.classList.remove('hidden');
+            }
+        } catch {
+            submissionCorrectionsLoadingEl.classList.add('hidden');
+            showSubmissionCorrectionNotification('فشل تحميل اقتراحات التصحيح', 'error');
+        }
+    }
+
+    function renderSubmissionCorrections(items) {
+        submissionCorrectionsList.innerHTML = '';
+        items.forEach((item) => {
+            const card = document.createElement('div');
+            card.className = 'submission-card';
+            card.dataset.correctionId = item.id;
+
+            const currentPublished = item.submissions?.corrected_message || item.submissions?.message || item.original_message || '';
+
+            card.innerHTML = `
+                <div class="submission-card__header">
+                    <span class="badge badge--${escapeHtml(item.submissions?.content_type || 'dhikr')}">${escapeHtml(item.submissions?.content_type || 'مشاركة')}</span>
+                    <span class="submission-card__date">${escapeHtml(new Date(item.created_at).toLocaleString('ar-EG'))}</span>
+                </div>
+                <div class="submission-card__body">
+                    <p><strong>النص المنشور حاليًا:</strong></p>
+                    <blockquote class="submission-card__message">${escapeHtml(currentPublished)}</blockquote>
+                    <p><strong>المصدر / المرجع المقترح:</strong> ${escapeHtml(item.source_reference || '')}</p>
+                    ${item.notes ? `<p><strong>ملاحظات:</strong> ${escapeHtml(item.notes)}</p>` : ''}
+                    <label class="admin-edit-label"><strong>النص النهائي بعد المراجعة:</strong></label>
+                    <textarea class="correction-final-input form-textarea" rows="3">${escapeHtml(item.suggested_message || '')}</textarea>
+                </div>
+                <div class="submission-card__actions">
+                    <button type="button" class="btn btn-primary btn-sm approve-correction-btn">اعتماد التصحيح</button>
+                    <button type="button" class="btn btn-ghost btn-sm reject-correction-btn">رفض</button>
+                </div>
+            `;
+
+            const approveBtn = card.querySelector('.approve-correction-btn');
+            const rejectBtn = card.querySelector('.reject-correction-btn');
+            const finalInput = card.querySelector('.correction-final-input');
+
+            approveBtn.addEventListener('click', () => reviewSubmissionCorrection(item.id, 'approve', finalInput.value, card));
+            rejectBtn.addEventListener('click', () => reviewSubmissionCorrection(item.id, 'reject', null, card));
+
+            submissionCorrectionsList.appendChild(card);
+        });
+    }
+
+    async function reviewSubmissionCorrection(id, action, finalMessage, cardEl) {
+        try {
+            const result = await apiRequest('/api/admin/review-submission-correction', {
+                method: 'POST',
+                body: JSON.stringify({
+                    id,
+                    action,
+                    final_message: action === 'approve' ? finalMessage : undefined,
+                }),
+            });
+
+            if (result.success) {
+                showSubmissionCorrectionNotification(result.message || 'تم تنفيذ الإجراء بنجاح', 'success');
+                if (cardEl) cardEl.remove();
+                if (submissionCorrectionsList && submissionCorrectionsList.children.length === 0) {
+                    submissionCorrectionsList.classList.add('hidden');
+                    if (submissionCorrectionsEmptyState) submissionCorrectionsEmptyState.classList.remove('hidden');
+                }
+            } else {
+                showSubmissionCorrectionNotification(result.message || 'تعذر تنفيذ الإجراء', 'error');
+            }
+        } catch {
+            showSubmissionCorrectionNotification('حدث خطأ في الاتصال بالخادم', 'error');
+        }
+    }
+
     // Proposed Edits Moderation (طلبات التعديل)
     // ═══════════════════════════════════════════════════════════════════
     async function loadPendingMemoryUpdates() {
@@ -1241,6 +1348,9 @@
     const tabMemoryUpdatesBtn = document.getElementById('tab-memory-updates');
     if (tabMemoryUpdatesBtn) tabMemoryUpdatesBtn.addEventListener('click', () => switchTab('memory-updates'));
 
+    const tabSubmissionCorrectionsBtn = document.getElementById('tab-submission-corrections');
+    if (tabSubmissionCorrectionsBtn) tabSubmissionCorrectionsBtn.addEventListener('click', () => switchTab('submission-corrections'));
+
     const tabFeedbackBtn = document.getElementById('tab-feedback');
     if (tabFeedbackBtn) tabFeedbackBtn.addEventListener('click', () => switchTab('feedback'));
 
@@ -1262,6 +1372,9 @@
 
     const refreshMemoryUpdatesBtn = document.getElementById('refresh-memory-updates-btn');
     if (refreshMemoryUpdatesBtn) refreshMemoryUpdatesBtn.addEventListener('click', loadPendingMemoryUpdates);
+
+    const refreshSubmissionCorrectionsBtn = document.getElementById('refresh-submission-corrections-btn');
+    if (refreshSubmissionCorrectionsBtn) refreshSubmissionCorrectionsBtn.addEventListener('click', loadPendingSubmissionCorrections);
 
     const refreshFeedbackBtn = document.getElementById('refresh-feedback-btn');
     if (refreshFeedbackBtn) refreshFeedbackBtn.addEventListener('click', loadFeedback);
