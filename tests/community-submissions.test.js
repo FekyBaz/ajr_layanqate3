@@ -321,7 +321,7 @@ test('community submissions selects the exact public columns and applies visibil
         dataRequest.url.searchParams.get('select'),
         'id,message,corrected_message,author_name,content_type,created_at,post_count',
     );
-    assert.equal(dataRequest.url.searchParams.get('status'), 'in.(Approved,Posted)');
+    assert.equal(dataRequest.url.searchParams.get('status'), 'in.(Approved)');
     assert.equal(dataRequest.url.searchParams.get('order'), 'created_at.desc');
     assert.equal(dataRequest.url.searchParams.get('limit'), '11');
     assert.equal(dataRequest.url.searchParams.get('offset'), '0');
@@ -329,7 +329,7 @@ test('community submissions selects the exact public columns and applies visibil
     const countRequest = requests.find((request) =>
         request.url.pathname === '/rest/v1/submissions' && request.method === 'HEAD');
     assert.ok(countRequest, 'expected a visibility count query');
-    assert.equal(countRequest.url.searchParams.get('status'), 'in.(Approved,Posted)');
+    assert.equal(countRequest.url.searchParams.get('status'), 'in.(Approved)');
     assert.equal(countRequest.headers.get('prefer'), 'count=estimated');
 });
 
