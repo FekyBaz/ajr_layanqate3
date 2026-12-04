@@ -913,6 +913,104 @@
         }
     }
 
+    function initCollectiveKhatmah(memory) {
+        if (!memory) return;
+        const gridEl = document.getElementById('khatmah-juz-grid');
+        const countEl = document.getElementById('khatmah-completed-count');
+        const progressTextEl = document.getElementById('khatmah-progress-text');
+        const progressBarEl = document.getElementById('khatmah-progress-bar');
+        const progressFillEl = document.getElementById('khatmah-progress-fill');
+        const confirmBarEl = document.getElementById('khatmah-confirm-bar');
+        const confirmTextEl = document.getElementById('khatmah-confirm-text');
+        const confirmYesBtn = document.getElementById('btn-khatmah-confirm');
+        const confirmNoBtn = document.getElementById('btn-khatmah-cancel');
+        const statusEl = document.getElementById('khatmah-status');
+
+        if (!gridEl) return;
+
+        let completedJuzs = Array.isArray(memory.khatmah_completed_juzs)
+            ? memory.khatmah_completed_juzs.slice()
+            : [];
+        let completedCount = Number(memory.khatmah_completed_count) || 0;
+        let pendingJuz = null;
+
+        function renderKhatmah() {
+            const doneCount = completedJuzs.length;
+            if (countEl) countEl.textContent = String(completedCount);
+            if (progressTextEl) {
+                progressTextEl.textContent = `تمت قراءة ${doneCount} من 30 جزءًا في الختمة الحالية`;
+            }
+            if (progressBarEl) progressBarEl.setAttribute('aria-valuenow', String(doneCount));
+            if (progressFillEl) {
+                progressFillEl.style.inlineSize = `${Math.min(100, Math.round((doneCount / 30) * 100))}%`;
+            }
+
+            gridEl.innerHTML = '';
+            for (let j = 1; j <= 30; j += 1) {
+                const isDone = completedJuzs.includes(j);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = isDone ? 'khatmah-juz khatmah-juz--done' : 'khatmah-juz';
+                btn.textContent = isDone ? `✓ الجزء ${j}` : `الجزء ${j}`;
+                btn.setAttribute('aria-pressed', isDone ? 'true' : 'false');
+                if (isDone) {
+                    btn.disabled = true;
+                } else {
+                    btn.addEventListener('click', function() {
+                        pendingJuz = j;
+                        if (confirmTextEl) {
+                            confirmTextEl.textContent = `هل أتممت قراءة الجزء ${j}؟`;
+                        }
+                        if (confirmBarEl) confirmBarEl.classList.remove('hidden');
+                    });
+                }
+                gridEl.appendChild(btn);
+            }
+        }
+
+        renderKhatmah();
+
+        if (confirmNoBtn) {
+            confirmNoBtn.addEventListener('click', function() {
+                pendingJuz = null;
+                if (confirmBarEl) confirmBarEl.classList.add('hidden');
+            });
+        }
+
+        if (confirmYesBtn) {
+            confirmYesBtn.addEventListener('click', async function() {
+                if (!pendingJuz) return;
+                const juzToSave = pendingJuz;
+                pendingJuz = null;
+                if (confirmBarEl) confirmBarEl.classList.add('hidden');
+                try {
+                    const res = await fetch(`${API_BASE}/api/memory/interact`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            memory_id: memory.id,
+                            interaction_type: 'khatmah_juz',
+                            juz: juzToSave
+                        })
+                    });
+                    const data = await res.json();
+                    if (res.ok && data.success) {
+                        completedJuzs = Array.isArray(data.completed_juzs) ? data.completed_juzs : [];
+                        completedCount = Number(data.completed_count) || 0;
+                        renderKhatmah();
+                        if (statusEl) {
+                            statusEl.textContent = data.khatmah_finished
+                                ? `ما شاء الله! اكتملت الختمة رقم ${completedCount} وبدأت ختمة جديدة 🤍`
+                                : `جزاك الله خيرًا، تم تسجيل قراءة الجزء ${juzToSave} 🤍`;
+                        }
+                    }
+                } catch {
+                    if (statusEl) statusEl.textContent = 'تعذر تسجيل الجزء حاليًا، يرجى المحاولة لاحقًا.';
+                }
+            });
+        }
+    }
+
     // ═══════════════════════════════════════════════════════════════════
     // Initialization
     // ═══════════════════════════════════════════════════════════════════
@@ -931,6 +1029,7 @@
                 memoryData = result.memory; // Store for interactions
                 renderMemory(memoryData);
                 initPersonalizedDuas(memoryData);
+                initCollectiveKhatmah(memoryData);
             } else {
                 showError(result.message || 'عذراً، لم نتمكن من إيجاد الصفحة المطلوبة');
             }

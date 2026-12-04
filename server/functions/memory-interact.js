@@ -17,7 +17,7 @@ import {
 } from './utils/shared.js';
 import { config } from './utils/config.js';
 
-const VALID_INTERACTION_TYPES = ['tasbeeh', 'dua', 'share'];
+const VALID_INTERACTION_TYPES = ['tasbeeh', 'dua', 'share', 'khatmah_juz'];
 
 export async function handler(event, context) {
     const origin = event.headers.origin || '';
@@ -41,7 +41,8 @@ export async function handler(event, context) {
             return error(400, 'طلب غير صالح', origin);
         }
 
-        const { memory_id, interaction_type } = body;
+        const { memory_id, interaction_type, type, action, juz } = body;
+        const resolvedType = interaction_type || type || action;
 
         // Validate memory_id (strict UUID — the RPC column rejects anything else)
         if (!isUuid(memory_id)) {
@@ -49,8 +50,37 @@ export async function handler(event, context) {
         }
 
         // Validate interaction_type
-        if (!interaction_type || !VALID_INTERACTION_TYPES.includes(interaction_type)) {
+        if (!resolvedType || !VALID_INTERACTION_TYPES.includes(resolvedType)) {
             return error(400, 'نوع التفاعل غير صالح', origin);
+        }
+
+        if (resolvedType === 'khatmah_juz') {
+            const juzNum = Number(juz);
+            if (!Number.isInteger(juzNum) || juzNum < 1 || juzNum > 30) {
+                return error(400, 'رقم الجزء يجب أن يكون عددًا صحيحًا بين 1 و 30', origin);
+            }
+
+            const { data: khatmahResult, error: khatmahError } = await supabaseAdmin.rpc(
+                'complete_memory_khatmah_juz',
+                {
+                    p_memory_id: memory_id,
+                    p_juz: juzNum,
+                }
+            );
+
+            if (khatmahError) {
+                logger.error('complete_memory_khatmah_juz RPC error:', khatmahError.message);
+                return error(500, 'حدث خطأ. يرجى المحاولة لاحقًا.', origin);
+            }
+
+            if (!khatmahResult?.success) {
+                if (khatmahResult?.reason === 'not_found') {
+                    return error(404, 'الصفحة غير موجودة', origin);
+                }
+                return error(400, 'تعذر تسجيل الجزء', origin);
+            }
+
+            return success(khatmahResult, origin);
         }
 
         // Hash client IP (single salted hashIP shared by all writers)
@@ -60,7 +90,7 @@ export async function handler(event, context) {
         // Call atomic RPC
         const { data: result, error: rpcError } = await supabaseAdmin.rpc('record_memory_interaction', {
             p_memory_id: memory_id,
-            p_interaction_type: interaction_type,
+            p_interaction_type: resolvedType,
             p_ip_hash: ipHash,
             p_debounce_seconds: config.memoryInteractionDebounceSeconds,
         });

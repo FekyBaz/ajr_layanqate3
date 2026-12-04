@@ -41,7 +41,7 @@ export async function handler(event, context) {
         // Explicitly filter by approved status as defense-in-depth security measure
         const { data: memory, error: queryError } = await supabasePublic
             .from('memories')
-            .select('id, slug, deceased_name, relation, message, biography, good_traits, ongoing_charity, external_links, story, total_interactions, tasbeeh_count, dua_count, share_count, created_at, approved_at, last_activity_at')
+            .select('id, slug, deceased_name, relation, message, biography, good_traits, ongoing_charity, external_links, story, total_interactions, tasbeeh_count, dua_count, share_count, khatmah_completed_juzs, khatmah_completed_count, created_at, approved_at, last_activity_at')
             .eq('slug', slug)
             .eq('status', STATUS.APPROVED)
             .maybeSingle();
@@ -59,6 +59,10 @@ export async function handler(event, context) {
         const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
         memory.is_active = !!(memory.last_activity_at &&
             (Date.now() - new Date(memory.last_activity_at).getTime()) < SEVEN_DAYS_MS);
+        memory.khatmah_completed_juzs = Array.isArray(memory.khatmah_completed_juzs)
+            ? memory.khatmah_completed_juzs
+            : [];
+        memory.khatmah_completed_count = Number(memory.khatmah_completed_count) || 0;
 
         return success({
             memory,

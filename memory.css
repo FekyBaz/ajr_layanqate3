@@ -1832,3 +1832,149 @@
 .poster-shortcut-btn:hover {
     background: var(--color-accent-light, #e8f3ed);
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Phase 2: Collective 30-Juz Khatmah Tracker
+   ═══════════════════════════════════════════════════════════════════════════ */
+.khatmah-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-block-end: 1rem;
+}
+
+.khatmah-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-text-primary, #1a202c);
+    margin: 0;
+}
+
+.khatmah-subtitle {
+    font-size: 0.92rem;
+    color: var(--color-text-secondary, #4a5568);
+    margin-block-start: 0.25rem;
+}
+
+.khatmah-badge {
+    background: var(--color-accent-light, #e8f3ed);
+    color: var(--color-accent, #146c43);
+    padding-block: 0.35rem;
+    padding-inline: 0.9rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.khatmah-progress {
+    margin-block-end: 1rem;
+}
+
+.khatmah-progress__text {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary, #4a5568);
+    margin-block-end: 0.45rem;
+}
+
+.khatmah-progress__track {
+    inline-size: 100%;
+    block-size: 10px;
+    background: var(--color-border, #e2e8f0);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.khatmah-progress__fill {
+    inline-size: 0%;
+    block-size: 100%;
+    background: var(--color-accent, #146c43);
+    transition: inline-size 0.3s ease;
+}
+
+.khatmah-confirm {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-block: 0.75rem;
+    padding-inline: 1rem;
+    margin-block-end: 0.85rem;
+    background: var(--color-accent-light, #e8f3ed);
+    border: 1px solid var(--color-accent, #146c43);
+    border-radius: 0.65rem;
+}
+
+.khatmah-confirm__text {
+    font-weight: 600;
+    color: var(--color-text-primary, #1a202c);
+}
+
+.khatmah-confirm__actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.khatmah-confirm__btn {
+    border: none;
+    border-radius: 0.5rem;
+    padding-block: 0.45rem;
+    padding-inline: 0.95rem;
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.khatmah-confirm__btn--yes {
+    background: var(--color-accent, #146c43);
+    color: #ffffff;
+}
+
+.khatmah-confirm__btn--no {
+    background: var(--color-surface, #ffffff);
+    color: var(--color-text-secondary, #4a5568);
+    border: 1px solid var(--color-border, #cbd5e1);
+}
+
+.khatmah-status {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-accent, #146c43);
+    margin-block-end: 0.75rem;
+    min-block-size: 1.25rem;
+}
+
+.khatmah-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 0.6rem;
+}
+
+.khatmah-juz {
+    background: var(--color-surface, #ffffff);
+    color: var(--color-text-primary, #1a202c);
+    border: 1px solid var(--color-border, #d8d2c3);
+    border-radius: 0.55rem;
+    padding-block: 0.55rem;
+    padding-inline: 0.5rem;
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+}
+
+.khatmah-juz:hover:not(:disabled) {
+    border-color: var(--color-accent, #146c43);
+    color: var(--color-accent, #146c43);
+}
+
+.khatmah-juz--done {
+    background: var(--color-accent-light, #e8f3ed);
+    color: var(--color-accent, #146c43);
+    border-color: var(--color-accent, #146c43);
+    cursor: default;
+}
