@@ -7,6 +7,10 @@
  */
 
 const FONT_CSS_URLS = {
+    'Amiri Quran': 'https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap',
+    'Scheherazade New': 'https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&display=swap',
+    Amiri: 'https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap',
+    Cairo: 'https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap',
     Tajawal: 'https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap',
     'Reem Kufi': 'https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;600;700&display=swap',
     'IBM Plex Sans Arabic': 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap',
@@ -14,6 +18,10 @@ const FONT_CSS_URLS = {
 
 // Representative weights per family (must cover canvas usage).
 const FONT_LOAD_SPECS = {
+    'Amiri Quran': ['400 20px "Amiri Quran"'],
+    'Scheherazade New': ['400 20px "Scheherazade New"', '700 20px "Scheherazade New"'],
+    Amiri: ['400 20px "Amiri"', '700 20px "Amiri"'],
+    Cairo: ['600 20px "Cairo"', '700 20px "Cairo"', '800 20px "Cairo"'],
     Tajawal: ['400 20px "Tajawal"', '700 20px "Tajawal"'],
     'Reem Kufi': ['400 20px "Reem Kufi"', '600 20px "Reem Kufi"'],
     'IBM Plex Sans Arabic': ['400 20px "IBM Plex Sans Arabic"', '700 20px "IBM Plex Sans Arabic"'],

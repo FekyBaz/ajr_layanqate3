@@ -36,7 +36,7 @@
     <!-- Premium Google Fonts for Arabic Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
     <!-- Tajawal / Reem Kufi / IBM Plex Sans Arabic load on demand via poster/FontLoader.js (#112) -->
     
     <!-- Base styling files -->
@@ -69,25 +69,29 @@
                 
                 <div class="themes-grid" id="themesContainer">
                     <!-- Dynamic Theme Selection Cards -->
-                    <button class="theme-card active" data-theme="night-spiritual" aria-label="ثيم سكون الليل">
-                        <div class="theme-preview night-preview"></div>
-                        <span>سكون الليل</span>
+                    <button class="theme-card active" data-theme="emerald-star" aria-label="ثيم نجمة الزمرد">
+                        <div class="theme-preview emerald-preview"></div>
+                        <span>نجمة الزمرد</span>
                     </button>
-                    <button class="theme-card" data-theme="nature-serenity" aria-label="ثيم صفاء الطبيعة">
-                        <div class="theme-preview nature-preview"></div>
-                        <span>صفاء الطبيعة</span>
+                    <button class="theme-card" data-theme="mihrab-gold" aria-label="ثيم محراب الذهب">
+                        <div class="theme-preview mihrab-preview"></div>
+                        <span>محراب الذهب</span>
                     </button>
-                    <button class="theme-card" data-theme="minimal-noor" aria-label="ثيم نور هادئ">
-                        <div class="theme-preview noor-preview"></div>
-                        <span>نور هادئ</span>
+                    <button class="theme-card" data-theme="burgundy-heritage" aria-label="ثيم عنابي تراثي">
+                        <div class="theme-preview burgundy-preview"></div>
+                        <span>عنابي تراثي</span>
                     </button>
-                    <button class="theme-card" data-theme="premium-gold" aria-label="ثيم مذهب راقٍ">
-                        <div class="theme-preview gold-preview"></div>
-                        <span>مذهب راقٍ</span>
+                    <button class="theme-card" data-theme="midnight-royal" aria-label="ثيم كحلي ملكي">
+                        <div class="theme-preview midnight-preview"></div>
+                        <span>كحلي ملكي</span>
                     </button>
-                    <button class="theme-card" data-theme="paradise-spring" aria-label="ثيم ربيع الجنة">
-                        <div class="theme-preview paradise-preview"></div>
-                        <span>ربيع الجنة</span>
+                    <button class="theme-card" data-theme="parchment-noor" aria-label="ثيم نور المخطوطة">
+                        <div class="theme-preview parchment-preview"></div>
+                        <span>نور المخطوطة</span>
+                    </button>
+                    <button class="theme-card" data-theme="olive-classic" aria-label="ثيم زيتوني كلاسيكي">
+                        <div class="theme-preview olive-preview"></div>
+                        <span>زيتوني كلاسيكي</span>
                     </button>
                 </div>
             </aside>
@@ -120,8 +124,42 @@
                     <!-- Section A: Text content input -->
                     <div class="control-group">
                         <label for="posterText">الذكر أو الدعاء *</label>
+                        <div class="quick-presets" id="quickPresets" role="group" aria-label="نصوص سريعة جاهزة">
+                            <button type="button" class="preset-chip" data-preset-text="﴿وَمَا تُقَدِّمُوا لِأَنفُسِكُم مِّنْ خَيْرٍ تَجِدُوهُ عِندَ اللَّهِ﴾" data-preset-badge="آية كريمة" data-preset-source="سورة البقرة: ١١٠">آية كريمة</button>
+                            <button type="button" class="preset-chip" data-preset-text="سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ" data-preset-badge="ذكر" data-preset-source="متفق عليه">تسبيح</button>
+                            <button type="button" class="preset-chip" data-preset-text="أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ" data-preset-badge="ذكر" data-preset-source="">استغفار</button>
+                            <button type="button" class="preset-chip" data-preset-text="اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ" data-preset-badge="ذكر" data-preset-source="">صلاة على النبي ﷺ</button>
+                            <button type="button" class="preset-chip" data-preset-text="رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ" data-preset-badge="دعاء" data-preset-source="سورة البقرة: ٢٠١">دعاء جامع</button>
+                            <button type="button" class="preset-chip" data-preset-text="اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ، وَعَافِهِ وَاعْفُ عَنْهُ، وَاجْعَلْ قَبْرَهُ رَوْضَةً مِنْ رِيَاضِ الْجَنَّةِ" data-preset-badge="دعاء" data-preset-source="">دعاء للمتوفى</button>
+                        </div>
                         <textarea id="posterText" rows="4" maxlength="320" required placeholder="اكتب هنا الآية، الذكر، أو الدعاء..."></textarea>
                         <div class="char-counter"><span id="charCount">0</span> / 320 حرفًا</div>
+                    </div>
+
+                    <div class="control-row">
+                        <div class="control-group flex-1">
+                            <label for="badgeSelect">شارة التصنيف (اختياري)</label>
+                            <select id="badgeSelect">
+                                <option value="">بدون شارة</option>
+                                <option value="آية كريمة">آية كريمة</option>
+                                <option value="حديث شريف">حديث شريف</option>
+                                <option value="ذكر">ذكر</option>
+                                <option value="دعاء">دعاء</option>
+                                <option value="فائدة">فائدة</option>
+                                <option value="صدقة جارية">صدقة جارية</option>
+                            </select>
+                        </div>
+                        <div class="control-group flex-1">
+                            <label for="posterSource">المصدر / المرجع (اختياري)</label>
+                            <input type="text" id="posterSource" maxlength="60" placeholder="مثال: سورة البقرة: ١١٠">
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label class="brand-toggle-label">
+                            <input type="checkbox" id="toggleBrand" checked>
+                            <span>إظهار توقيع أجر لا ينقطع أسفل البطاقة</span>
+                        </label>
                     </div>
                     
                     <!-- Section B: Typography adjustments -->
@@ -129,6 +167,8 @@
                         <label for="fontSelect">الخط العربي</label>
                         <select id="fontSelect">
                             <option value="Amiri" selected>الخط الأميري (روحاني كلاسيكي)</option>
+                            <option value="Amiri Quran">أميري قرآن (للرسم العثماني)</option>
+                            <option value="Scheherazade New">شهرزاد نيو (تشكيل واضح)</option>
                             <option value="Cairo">خط القاهرة (حديث وجريء)</option>
                             <option value="Tajawal">خط تجول (ناعم وأنيق)</option>
                             <option value="Reem Kufi">الخط الكوفي (هندسي متميز)</option>

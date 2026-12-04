@@ -28,7 +28,7 @@ export class ExportEngine {
      * Renders a static, pixel-perfect layout state onto any target canvas context.
      * Reused by both live preview tick loops and export builders.
      */
-    static renderStaticLayout(ctx, theme, text, width, height, baseFontSlider, time = 0, isExport = false) {
+    static renderStaticLayout(ctx, theme, text, width, height, baseFontSlider, time = 0, isExport = false, options = {}) {
         const scale = height / 1000;
 
         // 1. Clear context
@@ -68,7 +68,11 @@ export class ExportEngine {
 
         // Re-apply the computed final balanced font
         let fontStyle = `500 ${layout.fontSize}px "${theme.fontFamily}", Amiri, Tajawal, sans-serif`;
-        if (theme.fontFamily === 'Amiri') {
+        if (theme.fontFamily === 'Amiri Quran') {
+            fontStyle = `400 ${layout.fontSize}px "Amiri Quran", "Scheherazade New", "Amiri", serif`;
+        } else if (theme.fontFamily === 'Scheherazade New') {
+            fontStyle = `700 ${layout.fontSize}px "Scheherazade New", "Amiri", serif`;
+        } else if (theme.fontFamily === 'Amiri') {
             fontStyle = `700 ${layout.fontSize}px "Amiri", serif`;
         } else if (theme.fontFamily === 'Cairo') {
             fontStyle = `800 ${layout.fontSize}px "Cairo", sans-serif`;
@@ -93,13 +97,52 @@ export class ExportEngine {
             ctx.fillText(lineText, width * 0.5, lineY);
         });
 
+        // Optional source/reference line below main text
+        const sourceText = String(options.sourceText || '').trim();
+        if (sourceText) {
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = theme.accentColor;
+            ctx.font = `600 ${Math.round(22 * scale)}px "Cairo", sans-serif`;
+            const sourceY = startY + linesCount * layout.lineHeight + 18 * scale;
+            ctx.fillText(sourceText, width * 0.5, sourceY);
+        }
+
         ctx.restore();
+
+        // Optional top category badge
+        const badgeText = String(options.badgeText || '').trim();
+        if (badgeText) {
+            ctx.save();
+            const badgeFontSize = Math.round(22 * scale);
+            ctx.font = `700 ${badgeFontSize}px "Cairo", sans-serif`;
+            const textMetrics = ctx.measureText(badgeText);
+            const pillW = textMetrics.width + 48 * scale;
+            const pillH = 40 * scale;
+            const pillX = (width - pillW) * 0.5;
+            const pillY = 74 * scale;
+
+            ctx.fillStyle = theme.id === 'parchment-noor' ? 'rgba(154, 123, 62, 0.12)' : 'rgba(212, 175, 55, 0.14)';
+            ctx.strokeStyle = theme.accentColor;
+            ctx.lineWidth = 1.5 * scale;
+            ctx.beginPath();
+            ctx.roundRect(pillX, pillY, pillW, pillH, pillH * 0.5);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = theme.accentColor;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(badgeText, width * 0.5, pillY + pillH * 0.52);
+            ctx.restore();
+        }
 
         // 6. Draw theme-specific borders and geometric corners
         BackgroundSystem.drawDecorations(ctx, theme, width, height);
 
-        // 7. Draw the elegant tiny platform branding watermark
-        this.drawWatermark(ctx, theme, width, height, scale);
+        // 7. Draw the elegant platform branding watermark
+        if (options.showBrand !== false) {
+            this.drawWatermark(ctx, theme, width, height, scale);
+        }
     }
 
     /**
