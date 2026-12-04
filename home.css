@@ -136,40 +136,76 @@
 
 /* How It Works Section */
 .how-it-works {
-    padding: var(--space-3xl) 0;
+    padding-block: var(--space-2xl);
+    padding-inline: 0;
+    background-color: var(--color-surface);
+    border-block-end: 1px solid var(--color-border);
+}
+
+.how-it-works .section-title {
+    text-align: center;
+    margin-block-end: var(--space-xl);
 }
 
 .steps {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-lg);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+}
+
+@media (min-width: 768px) {
+    .steps {
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-lg);
+    }
 }
 
 .step {
     display: flex;
-    align-items: center;
-    gap: var(--space-lg);
+    align-items: flex-start;
+    gap: var(--space-md);
     padding: var(--space-lg);
-    background: linear-gradient(145deg, #fcf7ed, #f0e5cf);
+    background: var(--color-bg);
     border-radius: var(--radius-lg);
-    border: 1px solid rgba(201, 170, 113, 0.3);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-subtle);
     transition: transform var(--transition-normal);
 }
 
 .step:hover {
-    transform: translateY(-4px);
+    transform: translateY(-2px);
 }
 
 .step__icon {
-    width: 48px;
-    height: 48px;
-    background: rgba(20, 108, 67, 0.1);
-    color: #0f5a37;
-    font-size: var(--font-size-xl);
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    background: var(--color-accent-light);
+    color: var(--color-accent);
+    font-size: var(--font-size-lg);
+    font-weight: 700;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+.step__content {
+    min-inline-size: 0;
+}
+
+.step__title {
+    font-size: var(--font-size-md);
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin-block-end: var(--space-xs);
+}
+
+.step__desc {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-normal);
+    margin: 0;
 }
 
 /* Form Section - Quiet Islamic Editorial */
