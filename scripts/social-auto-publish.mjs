@@ -6,10 +6,10 @@ import { pathToFileURL } from 'node:url';
 import { createClient } from '@supabase/supabase-js';
 
 export const TEMPLATE_IDS = [
-    'night-spiritual',
-    'nature-serenity',
-    'minimal-noor',
-    'premium-gold'
+    'emerald-night',
+    'parchment-noor',
+    'midnight-royal',
+    'olive-gold'
 ];
 
 const SITE_URL = 'https://ajr-layanqate3.vercel.app';
@@ -92,6 +92,23 @@ export function buildPostCopy(kind, item) {
     return { posterText: rawText, caption, link, telegramCaption: `${caption}\n\n🔗 ${link}` };
 }
 
+export function getBadgeMeta(kind, item = {}) {
+    if (kind === 'memory') return { badgeLabel: 'صدقة جارية', isQuran: false };
+    if (kind === 'martyr') return { badgeLabel: 'شهداء غزة', isQuran: false };
+    const labels = {
+        ayah: 'آية كريمة',
+        hadith: 'حديث شريف',
+        dhikr: 'ذكر',
+        dua: 'دعاء',
+        benefit: 'فائدة'
+    };
+    const contentType = item.content_type || 'dhikr';
+    return {
+        badgeLabel: labels[contentType] || 'ذكر',
+        isQuran: contentType === 'ayah'
+    };
+}
+
 function sleep(ms) {
     return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -99,7 +116,7 @@ function sleep(ms) {
 async function fetchSubmission(supabase) {
     const { data, error } = await supabase
         .from('submissions')
-        .select('id, message, corrected_message, post_count, last_posted_at, created_at')
+        .select('id, message, corrected_message, content_type, post_count, last_posted_at, created_at')
         .eq('status', 'Approved')
         .order('post_count', { ascending: true })
         .order('last_posted_at', { ascending: true, nullsFirst: true })
@@ -166,7 +183,7 @@ function findChromeBinary() {
     return 'google-chrome';
 }
 
-async function cdpEvaluate(wsUrl, expression) {
+async function cdpCapturePoster(wsUrl, posterText, templateId, badgeLabel, isQuran) {
     const ws = new WebSocket(wsUrl);
     await new Promise((resolve, reject) => {
         ws.addEventListener('open', resolve, { once: true });
@@ -190,21 +207,27 @@ async function cdpEvaluate(wsUrl, expression) {
         });
 
     try {
-        const result = await send('Runtime.evaluate', {
-            expression,
+        const expr = `window.preparePoster(${JSON.stringify(posterText)}, ${JSON.stringify(templateId)}, ${JSON.stringify(badgeLabel)}, ${JSON.stringify(isQuran)})`;
+        const evalResult = await send('Runtime.evaluate', {
+            expression: expr,
             awaitPromise: true,
             returnByValue: true
         });
-        if (result.exceptionDetails) {
-            throw new Error(result.exceptionDetails.text || 'Poster render evaluation failed');
+        if (evalResult.exceptionDetails) {
+            throw new Error(evalResult.exceptionDetails.text || 'Poster prepare failed');
         }
-        return result.result?.value;
+        const shot = await send('Page.captureScreenshot', {
+            format: 'jpeg',
+            quality: 92,
+            clip: { x: 0, y: 0, width: 1080, height: 1080, scale: 1 }
+        });
+        return shot.data;
     } finally {
         ws.close();
     }
 }
 
-async function generatePosterJpeg(posterText, templateId, outputPath) {
+async function generatePosterJpeg(posterText, templateId, badgeLabel, isQuran, outputPath) {
     const rootDir = process.cwd();
     const { server, port } = await startStaticServer(rootDir);
     const chromeBin = findChromeBinary();
@@ -218,6 +241,7 @@ async function generatePosterJpeg(posterText, templateId, outputPath) {
             '--no-sandbox',
             '--disable-gpu',
             '--disable-dev-shm-usage',
+            '--window-size=1080,1080',
             `--remote-debugging-port=${debugPort}`,
             targetUrl
         ],
@@ -243,13 +267,10 @@ async function generatePosterJpeg(posterText, templateId, outputPath) {
         }
 
         await sleep(1000);
-        const expr = `window.renderPosterToJpeg(${JSON.stringify(posterText)}, ${JSON.stringify(templateId)})`;
-        const dataUrl = await cdpEvaluate(pageTarget.webSocketDebuggerUrl, expr);
-        if (!dataUrl || !dataUrl.startsWith('data:image/jpeg;base64,')) {
-            throw new Error('Invalid JPEG data URL returned from poster renderer');
+        const base64 = await cdpCapturePoster(pageTarget.webSocketDebuggerUrl, posterText, templateId, badgeLabel, isQuran);
+        if (!base64) {
+            throw new Error('Empty screenshot returned from Headless Chrome');
         }
-
-        const base64 = dataUrl.replace(/^data:image\/jpeg;base64,/, '');
         await fs.writeFile(outputPath, Buffer.from(base64, 'base64'));
     } finally {
         chrome.kill('SIGKILL');
@@ -439,11 +460,12 @@ async function main() {
     }
 
     const copy = buildPostCopy(kind, item);
+    const { badgeLabel, isQuran } = getBadgeMeta(kind, item);
     const templateId = pickTemplateId(now);
     const cardPath = path.resolve(process.cwd(), 'card.jpg');
 
-    console.log(`[Poster] Generating 1080x1080 JPEG (kind=${kind}, template=${templateId})...`);
-    await generatePosterJpeg(copy.posterText, templateId, cardPath);
+    console.log(`[Poster] Generating 1080x1080 JPEG (kind=${kind}, badge=${badgeLabel}, template=${templateId})...`);
+    await generatePosterJpeg(copy.posterText, templateId, badgeLabel, isQuran, cardPath);
     const cardBuffer = await fs.readFile(cardPath);
 
     if (dryRun) {
