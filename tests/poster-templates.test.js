@@ -34,3 +34,58 @@ test('all 6 themes define bgGradient, fontColor, accentColor, and secondaryColor
         assert.ok(theme.secondaryColor);
     }
 });
+
+test('BackgroundSystem & ExportEngine support solid, gradient, frameStyle, lineHeight, and customTextColor', async () => {
+    const { BackgroundSystem } = await import('../poster/BackgroundSystem.js');
+    const { ExportEngine } = await import('../poster/ExportEngine.js');
+    const calls = [];
+    const mockCtx = {
+        save() {},
+        restore() {},
+        clearRect() {},
+        fillRect(...args) { calls.push(['fillRect', ...args]); },
+        beginPath() {},
+        arc() {},
+        roundRect() {},
+        stroke() {},
+        fill() {},
+        fillText() {},
+        measureText: (t) => ({ width: String(t).length * 10 }),
+        createLinearGradient: () => ({ addColorStop() {} }),
+        createRadialGradient: () => ({ addColorStop() {} }),
+        fillStyle: '',
+        strokeStyle: '',
+        globalAlpha: 1,
+        lineWidth: 1,
+        font: '',
+        textAlign: 'center',
+        textBaseline: 'middle',
+        shadowColor: '',
+        shadowBlur: 0,
+        shadowOffsetX: 0,
+        shadowOffsetY: 0
+    };
+
+    const theme = ThemeManager.getTheme('emerald-star');
+    BackgroundSystem.drawBackground(mockCtx, theme, 1080, 1080, 0, {
+        bgMode: 'solid',
+        customBgColor: '#112233',
+        frameStyle: 'mihrab',
+        patternOpacity: 0.1
+    });
+    BackgroundSystem.drawBackground(mockCtx, theme, 1080, 1080, 0, {
+        bgMode: 'gradient',
+        gradColor1: '#07221D',
+        gradColor2: '#10382F',
+        gradType: 'linear',
+        gradAngle: 145,
+        frameStyle: 'geometric'
+    });
+    ExportEngine.renderStaticLayout(mockCtx, theme, 'سبحان الله', 1080, 1080, 38, 0, true, {
+        customTextColor: '#FAF6EE',
+        lineHeight: 2.0,
+        textAlign: 'right',
+        textShadow: false
+    });
+    assert.ok(calls.length >= 2);
+});

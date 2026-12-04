@@ -50,17 +50,51 @@ export class BackgroundSystem {
     /**
      * Renders the background gradient, horizon lights, and vignettes.
      */
-    static drawBackground(ctx, theme, width, height, time = 0) {
+    static drawBackground(ctx, theme, width, height, time = 0, options = {}) {
         const scale = height / 1000;
         ctx.save();
 
-        // 1. Draw base theme background gradient
-        if (Array.isArray(theme.bgGradient) && theme.bgGradient.length >= 2) {
-            const grad = ctx.createLinearGradient(0, 0, width * 0.4, height);
-            grad.addColorStop(0, theme.bgGradient[0]);
-            grad.addColorStop(1, theme.bgGradient[1]);
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, width, height);
+        const bgMode = options.bgMode || 'template';
+        const frameStyle = options.frameStyle || (theme.archStyle === 'mihrab' ? 'mihrab' : theme.archStyle === 'classic-linear' ? 'none' : 'double-border');
+        const accentColor = options.accentColor || theme.accentColor || '#D4AF37';
+        const patternOpacity = options.patternOpacity !== undefined ? Number(options.patternOpacity) : 0.06;
+
+        // 1. Draw base theme background (template, solid, or custom gradient)
+        if (bgMode === 'solid' || bgMode === 'gradient' || (Array.isArray(theme.bgGradient) && theme.bgGradient.length >= 2)) {
+            if (bgMode === 'solid') {
+                ctx.fillStyle = options.customBgColor || '#07221D';
+                ctx.fillRect(0, 0, width, height);
+            } else if (bgMode === 'gradient') {
+                const c1 = options.gradColor1 || '#07221D';
+                const c2 = options.gradColor2 || '#10382F';
+                if (options.gradType === 'radial') {
+                    const grad = ctx.createRadialGradient(
+                        width * 0.5, height * 0.45, 0,
+                        width * 0.5, height * 0.5, Math.max(width, height) * 0.72
+                    );
+                    grad.addColorStop(0, c1);
+                    grad.addColorStop(1, c2);
+                    ctx.fillStyle = grad;
+                } else {
+                    const angleRad = ((Number(options.gradAngle) || 145) * Math.PI) / 180;
+                    const dx = Math.cos(angleRad) * width * 0.5;
+                    const dy = Math.sin(angleRad) * height * 0.5;
+                    const grad = ctx.createLinearGradient(
+                        width * 0.5 - dx, height * 0.5 - dy,
+                        width * 0.5 + dx, height * 0.5 + dy
+                    );
+                    grad.addColorStop(0, c1);
+                    grad.addColorStop(1, c2);
+                    ctx.fillStyle = grad;
+                }
+                ctx.fillRect(0, 0, width, height);
+            } else {
+                const grad = ctx.createLinearGradient(0, 0, width * 0.4, height);
+                grad.addColorStop(0, theme.bgGradient[0]);
+                grad.addColorStop(1, theme.bgGradient[1]);
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, width, height);
+            }
 
             // Subtle top radial glow
             const glow = ctx.createRadialGradient(
@@ -73,53 +107,57 @@ export class BackgroundSystem {
             ctx.fillRect(0, 0, width, height);
 
             // Subtle 8-point Islamic geometric pattern
-            ctx.save();
-            ctx.strokeStyle = theme.accentColor;
-            ctx.globalAlpha = 0.06;
-            ctx.lineWidth = 1.2 * scale;
-            const step = 120 * scale;
-            for (let y = 0; y < height + step; y += step) {
-                for (let x = 0; x < width + step; x += step) {
-                    const cx = x + step * 0.5;
-                    const cy = y + step * 0.5;
-                    const r = step * 0.18;
-                    ctx.beginPath();
-                    ctx.arc(cx, cy, r, 0, Math.PI * 2);
-                    ctx.stroke();
+            if (patternOpacity > 0) {
+                ctx.save();
+                ctx.strokeStyle = accentColor;
+                ctx.globalAlpha = Math.max(0, Math.min(0.25, patternOpacity));
+                ctx.lineWidth = 1.2 * scale;
+                const step = 120 * scale;
+                for (let y = 0; y < height + step; y += step) {
+                    for (let x = 0; x < width + step; x += step) {
+                        const cx = x + step * 0.5;
+                        const cy = y + step * 0.5;
+                        const r = step * 0.18;
+                        ctx.beginPath();
+                        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+                        ctx.stroke();
+                    }
                 }
+                ctx.restore();
             }
-            ctx.restore();
 
             // Architectural frame
-            const padOuter = 32 * scale;
-            const padInner = 44 * scale;
-            ctx.save();
-            ctx.strokeStyle = theme.accentColor;
-            ctx.globalAlpha = 0.52;
-            ctx.lineWidth = 2 * scale;
-            if (theme.archStyle === 'mihrab') {
-                const archR = Math.min(width, height) * 0.24;
-                ctx.beginPath();
-                ctx.roundRect(padOuter, padOuter, width - padOuter * 2, height - padOuter * 2, [archR, archR, 20 * scale, 20 * scale]);
-                ctx.stroke();
-                ctx.globalAlpha = 0.26;
-                ctx.lineWidth = 1 * scale;
-                ctx.beginPath();
-                ctx.roundRect(padInner, padInner, width - padInner * 2, height - padInner * 2, [archR - 12 * scale, archR - 12 * scale, 14 * scale, 14 * scale]);
-                ctx.stroke();
-            } else {
-                ctx.beginPath();
-                ctx.roundRect(padOuter, padOuter, width - padOuter * 2, height - padOuter * 2, 20 * scale);
-                ctx.stroke();
-                if (theme.archStyle !== 'classic-linear') {
+            if (frameStyle !== 'none') {
+                const padOuter = 32 * scale;
+                const padInner = 44 * scale;
+                ctx.save();
+                ctx.strokeStyle = accentColor;
+                ctx.globalAlpha = 0.52;
+                ctx.lineWidth = 2 * scale;
+                if (frameStyle === 'mihrab') {
+                    const archR = Math.min(width, height) * 0.24;
+                    ctx.beginPath();
+                    ctx.roundRect(padOuter, padOuter, width - padOuter * 2, height - padOuter * 2, [archR, archR, 20 * scale, 20 * scale]);
+                    ctx.stroke();
                     ctx.globalAlpha = 0.26;
                     ctx.lineWidth = 1 * scale;
                     ctx.beginPath();
-                    ctx.roundRect(padInner, padInner, width - padInner * 2, height - padInner * 2, 14 * scale);
+                    ctx.roundRect(padInner, padInner, width - padInner * 2, height - padInner * 2, [archR - 12 * scale, archR - 12 * scale, 14 * scale, 14 * scale]);
                     ctx.stroke();
+                } else {
+                    ctx.beginPath();
+                    ctx.roundRect(padOuter, padOuter, width - padOuter * 2, height - padOuter * 2, frameStyle === 'geometric' ? 6 * scale : 20 * scale);
+                    ctx.stroke();
+                    if (frameStyle === 'double-border' || frameStyle === 'geometric') {
+                        ctx.globalAlpha = 0.26;
+                        ctx.lineWidth = 1 * scale;
+                        ctx.beginPath();
+                        ctx.roundRect(padInner, padInner, width - padInner * 2, height - padInner * 2, frameStyle === 'geometric' ? 2 * scale : 14 * scale);
+                        ctx.stroke();
+                    }
                 }
+                ctx.restore();
             }
-            ctx.restore();
             ctx.restore();
             return;
         }
