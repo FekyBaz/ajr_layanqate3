@@ -513,3 +513,16 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* Editorial Hero & How-It-Works Polish */
+.hero {
+    padding-block: var(--space-3xl);
+}
+
+.how-it-works .step {
+    box-shadow: var(--shadow-card);
+}
+
+.how-it-works .step:hover {
+    box-shadow: var(--shadow-soft);
+}
