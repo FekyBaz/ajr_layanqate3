@@ -284,13 +284,28 @@ async function generatePosterJpeg(posterText, templateId, badgeLabel, isQuran, o
     }
 }
 
+async function resolvePageAccessToken(pageId, token) {
+    if (!pageId || !token) return token;
+    try {
+        const res = await fetch(
+            `https://graph.facebook.com/v21.0/${pageId}?fields=access_token&access_token=${encodeURIComponent(token)}`
+        );
+        if (!res.ok) return token;
+        const data = await res.json();
+        return data.access_token || token;
+    } catch {
+        return token;
+    }
+}
+
 async function publishToFacebook(cardBuffer, copy) {
     const pageId = process.env.FB_PAGE_ID;
-    const token = process.env.META_PAGE_ACCESS_TOKEN;
-    if (!pageId || !token) {
+    const rawToken = process.env.META_PAGE_ACCESS_TOKEN;
+    if (!pageId || !rawToken) {
         console.log('[Facebook] Skipped: FB_PAGE_ID or META_PAGE_ACCESS_TOKEN not set.');
         return false;
     }
+    const token = await resolvePageAccessToken(pageId, rawToken);
 
     const form = new FormData();
     form.append('source', new Blob([cardBuffer], { type: 'image/jpeg' }), 'card.jpg');
