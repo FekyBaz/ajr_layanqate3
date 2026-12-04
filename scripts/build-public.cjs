@@ -70,7 +70,6 @@ const PUBLIC_FILES = [
   'lib/calculateStats.js',
   'lib/config.js',
   'lib/consent.css',
-  'lib/consent.js',
   'lib/escape.js',
   'lib/fetch-utils.js',
   'lib/fetchMartyrs.js',
