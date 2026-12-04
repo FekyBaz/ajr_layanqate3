@@ -6,10 +6,12 @@ import { pathToFileURL } from 'node:url';
 import { createClient } from '@supabase/supabase-js';
 
 export const TEMPLATE_IDS = [
-    'emerald-night',
+    'emerald-star',
+    'mihrab-gold',
     'parchment-noor',
     'midnight-royal',
-    'olive-gold'
+    'olive-classic',
+    'burgundy-heritage'
 ];
 
 const SITE_URL = 'https://ajr-layanqate3.vercel.app';
@@ -39,13 +41,22 @@ export function pickDailyContentType(date = new Date(), contentSource = 'auto') 
     return 'submission';
 }
 
-export function pickTemplateId(date = new Date()) {
+export function pickTemplateId(date = new Date(), item = {}, overrideTemplate = '') {
+    if (overrideTemplate && TEMPLATE_IDS.includes(overrideTemplate)) {
+        return overrideTemplate;
+    }
     const dayOfYear = Math.floor(
         (Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()) -
             Date.UTC(date.getUTCFullYear(), 0, 0)) /
             86400000
     );
-    return TEMPLATE_IDS[dayOfYear % TEMPLATE_IDS.length];
+    const idStr = String(item?.id || '');
+    let hash = 0;
+    for (let i = 0; i < idStr.length; i += 1) {
+        hash = (hash * 31 + idStr.charCodeAt(i)) >>> 0;
+    }
+    const postCount = Number(item?.post_count ?? item?.post_count_social ?? 0) || 0;
+    return TEMPLATE_IDS[(dayOfYear + hash + postCount) % TEMPLATE_IDS.length];
 }
 
 export function selectFairRotationItem(items = []) {
@@ -482,7 +493,7 @@ async function main() {
 
     const copy = buildPostCopy(kind, item);
     const { badgeLabel, isQuran } = getBadgeMeta(kind, item);
-    const templateId = pickTemplateId(now);
+    const templateId = pickTemplateId(now, item, process.env.POSTER_TEMPLATE || '');
     const cardPath = path.resolve(process.cwd(), 'card.jpg');
 
     console.log(`[Poster] Generating 1080x1080 JPEG (kind=${kind}, badge=${badgeLabel}, template=${templateId})...`);
