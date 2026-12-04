@@ -16,6 +16,7 @@
         html, body {
             width: 1080px;
             height: 1080px;
+            margin: 0;
             overflow: hidden;
             direction: rtl;
         }
@@ -136,6 +137,7 @@
             font-family: 'Amiri', 'Noto Naskh Arabic', serif;
             font-size: 46px;
             line-height: 2.05;
+            max-width: 880px;
             color: var(--text-color);
             text-align: center;
             word-break: break-word;
@@ -217,11 +219,11 @@
 
     <script>
         function computeFontSize(textLength) {
-            if (textLength <= 60) return 58;
-            if (textLength <= 110) return 50;
-            if (textLength <= 170) return 44;
-            if (textLength <= 240) return 38;
-            return 34;
+            if (textLength <= 60) return 66;
+            if (textLength <= 110) return 56;
+            if (textLength <= 170) return 50;
+            if (textLength <= 240) return 42;
+            return 36;
         }
 
         window.preparePoster = async (text, templateId = 'emerald-night', badgeLabel = 'ذكر', isQuran = false) => {
