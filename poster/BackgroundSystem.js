@@ -55,6 +55,75 @@ export class BackgroundSystem {
         ctx.save();
 
         // 1. Draw base theme background gradient
+        if (Array.isArray(theme.bgGradient) && theme.bgGradient.length >= 2) {
+            const grad = ctx.createLinearGradient(0, 0, width * 0.4, height);
+            grad.addColorStop(0, theme.bgGradient[0]);
+            grad.addColorStop(1, theme.bgGradient[1]);
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, width, height);
+
+            // Subtle top radial glow
+            const glow = ctx.createRadialGradient(
+                width * 0.5, height * 0.15, 0,
+                width * 0.5, height * 0.25, Math.max(width, height) * 0.65
+            );
+            glow.addColorStop(0, `rgba(212, 175, 55, ${theme.glowIntensity || 0.12})`);
+            glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = glow;
+            ctx.fillRect(0, 0, width, height);
+
+            // Subtle 8-point Islamic geometric pattern
+            ctx.save();
+            ctx.strokeStyle = theme.accentColor;
+            ctx.globalAlpha = 0.06;
+            ctx.lineWidth = 1.2 * scale;
+            const step = 120 * scale;
+            for (let y = 0; y < height + step; y += step) {
+                for (let x = 0; x < width + step; x += step) {
+                    const cx = x + step * 0.5;
+                    const cy = y + step * 0.5;
+                    const r = step * 0.18;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
+            }
+            ctx.restore();
+
+            // Architectural frame
+            const padOuter = 32 * scale;
+            const padInner = 44 * scale;
+            ctx.save();
+            ctx.strokeStyle = theme.accentColor;
+            ctx.globalAlpha = 0.52;
+            ctx.lineWidth = 2 * scale;
+            if (theme.archStyle === 'mihrab') {
+                const archR = Math.min(width, height) * 0.24;
+                ctx.beginPath();
+                ctx.roundRect(padOuter, padOuter, width - padOuter * 2, height - padOuter * 2, [archR, archR, 20 * scale, 20 * scale]);
+                ctx.stroke();
+                ctx.globalAlpha = 0.26;
+                ctx.lineWidth = 1 * scale;
+                ctx.beginPath();
+                ctx.roundRect(padInner, padInner, width - padInner * 2, height - padInner * 2, [archR - 12 * scale, archR - 12 * scale, 14 * scale, 14 * scale]);
+                ctx.stroke();
+            } else {
+                ctx.beginPath();
+                ctx.roundRect(padOuter, padOuter, width - padOuter * 2, height - padOuter * 2, 20 * scale);
+                ctx.stroke();
+                if (theme.archStyle !== 'classic-linear') {
+                    ctx.globalAlpha = 0.26;
+                    ctx.lineWidth = 1 * scale;
+                    ctx.beginPath();
+                    ctx.roundRect(padInner, padInner, width - padInner * 2, height - padInner * 2, 14 * scale);
+                    ctx.stroke();
+                }
+            }
+            ctx.restore();
+            ctx.restore();
+            return;
+        }
+
         if (theme.id === 'night-spiritual') {
             // Try loading/drawing the beautiful watercolor night background image
             const bgImg = BackgroundSystem.getThemeImage('poster/night-serenity-bg.png');

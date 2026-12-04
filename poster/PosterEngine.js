@@ -22,11 +22,14 @@ export class PosterEngine {
         BackgroundSystem.getThemeImage('poster/premium-gold-bg.png');
 
         // 1. Initialize State Parameters
-        this.activeThemeId = 'night-spiritual';
+        this.activeThemeId = 'emerald-star';
         this.ratio = 'square';
         this.fontSizeSliderValue = 38;
         this.text = '';
         this.selectedFontColor = 'theme';
+        this.badgeText = '';
+        this.sourceText = '';
+        this.showBrand = true;
         
         this.startTime = Date.now();
         this.pausedTimeOffset = 0;
@@ -72,6 +75,10 @@ export class PosterEngine {
         this.shareBtn = document.getElementById('shareBtn');
         this.publishBtn = document.getElementById('publishBtn');
         this.toast = document.getElementById('posterToast');
+        this.badgeSelect = document.getElementById('badgeSelect');
+        this.posterSource = document.getElementById('posterSource');
+        this.toggleBrand = document.getElementById('toggleBrand');
+        this.quickPresets = document.getElementById('quickPresets');
     }
 
     /**
@@ -109,6 +116,41 @@ export class PosterEngine {
      * Binds user control updates to render states.
      */
     bindEvents() {
+        if (this.badgeSelect) {
+            this.badgeSelect.addEventListener('change', () => {
+                this.badgeText = this.badgeSelect.value;
+                this.needsRedraw = true;
+            });
+        }
+        if (this.posterSource) {
+            this.posterSource.addEventListener('input', () => {
+                this.sourceText = this.posterSource.value;
+                this.needsRedraw = true;
+            });
+        }
+        if (this.toggleBrand) {
+            this.toggleBrand.addEventListener('change', () => {
+                this.showBrand = this.toggleBrand.checked;
+                this.needsRedraw = true;
+            });
+        }
+        if (this.quickPresets) {
+            this.quickPresets.addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-preset-text]');
+                if (!btn) return;
+                const presetText = btn.getAttribute('data-preset-text') || '';
+                const presetBadge = btn.getAttribute('data-preset-badge') || '';
+                const presetSource = btn.getAttribute('data-preset-source') || '';
+                this.text = presetText;
+                if (this.textInput) this.textInput.value = presetText;
+                if (this.charCountSpan) this.charCountSpan.textContent = String(presetText.length);
+                this.badgeText = presetBadge;
+                if (this.badgeSelect) this.badgeSelect.value = presetBadge;
+                this.sourceText = presetSource;
+                if (this.posterSource) this.posterSource.value = presetSource;
+                this.needsRedraw = true;
+            });
+        }
         // Text changes
         this.textInput.addEventListener('input', (e) => {
             this.text = e.target.value;
@@ -308,7 +350,21 @@ export class PosterEngine {
                 }
 
                 // Renders the background, dawn lights, mountains, balanced text, vignettes, borders, watermarks
-                ExportEngine.renderStaticLayout(this.previewCtx, theme, this.text, cssWidth, cssHeight, this.fontSizeSliderValue, time, false);
+                ExportEngine.renderStaticLayout(
+                    this.previewCtx,
+                    theme,
+                    this.text,
+                    cssWidth,
+                    cssHeight,
+                    this.fontSizeSliderValue,
+                    time,
+                    false,
+                    {
+                        badgeText: this.badgeText,
+                        sourceText: this.sourceText,
+                        showBrand: this.showBrand
+                    }
+                );
                 
                 // Overlay float-breathing spiritual fireflies/star twinkles in preview mode only
                 this.motionPreview.updateAndDrawParticles(this.previewCtx, theme, cssWidth, cssHeight);

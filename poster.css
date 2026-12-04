@@ -690,3 +690,44 @@ body.poster-page-root .btn-primary:hover {
     opacity: 1;
     transform: translateX(-50%) translateY(-2px);
 }
+
+/* Luxury Islamic Editorial Studio Swatches & Controls */
+.emerald-preview { background: linear-gradient(145deg, #07221D, #0D352E); border: 1px solid #D4AF37; }
+.mihrab-preview { background: linear-gradient(145deg, #061B17, #10342C); border: 1px solid #E0BC6A; }
+.burgundy-preview { background: linear-gradient(145deg, #260C12, #3D141D); border: 1px solid #DFBE7A; }
+.midnight-preview { background: linear-gradient(145deg, #0B1626, #16263E); border: 1px solid #DFC078; }
+.parchment-preview { background: linear-gradient(145deg, #FBF7EE, #EFE5D1); border: 1px solid #9A7B3E; }
+.olive-preview { background: linear-gradient(145deg, #182117, #253123); border: 1px solid #D6B778; }
+
+.quick-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-block-end: 0.6rem;
+}
+
+.preset-chip {
+    background: rgba(14, 53, 44, 0.06);
+    color: #0E352C;
+    border: 1px solid rgba(14, 53, 44, 0.22);
+    border-radius: 999px;
+    padding-block: 0.25rem;
+    padding-inline: 0.7rem;
+    font-size: 0.8rem;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.preset-chip:hover {
+    background: #0E352C;
+    color: #FFFFFF;
+}
+
+.brand-toggle-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+    cursor: pointer;
+}
