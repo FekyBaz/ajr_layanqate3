@@ -5,31 +5,239 @@
     <title>Poster Renderer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Cairo:wght@600;700;800&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 1080px;
+            height: 1080px;
+            overflow: hidden;
+            direction: rtl;
+        }
+
+        .card {
+            position: relative;
+            width: 1080px;
+            height: 1080px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 72px 84px;
+            text-align: center;
+            background: var(--bg-gradient);
+            color: var(--text-color);
+        }
+
+        .card[data-theme="emerald-night"] {
+            --bg-gradient: linear-gradient(155deg, #07221D 0%, #0D352E 100%);
+            --accent-color: #D4AF37;
+            --text-color: #FAF6EE;
+            --muted-color: #E6D8B8;
+            --badge-bg: rgba(212, 175, 55, 0.14);
+        }
+
+        .card[data-theme="parchment-noor"] {
+            --bg-gradient: linear-gradient(155deg, #FBF7EE 0%, #EFE5D1 100%);
+            --accent-color: #9A7B3E;
+            --text-color: #102A24;
+            --muted-color: #2D4A43;
+            --badge-bg: rgba(154, 123, 62, 0.12);
+        }
+
+        .card[data-theme="midnight-royal"] {
+            --bg-gradient: linear-gradient(155deg, #0B1626 0%, #16263E 100%);
+            --accent-color: #DFC078;
+            --text-color: #F8F9FA;
+            --muted-color: #D5DCE6;
+            --badge-bg: rgba(223, 192, 120, 0.14);
+        }
+
+        .card[data-theme="olive-gold"] {
+            --bg-gradient: linear-gradient(155deg, #182117 0%, #253123 100%);
+            --accent-color: #D6B778;
+            --text-color: #FCFBF7;
+            --muted-color: #DFD9C8;
+            --badge-bg: rgba(214, 183, 120, 0.14);
+        }
+
+        .pattern-layer {
+            position: absolute;
+            inset: 0;
+            opacity: 0.06;
+            pointer-events: none;
+            color: var(--accent-color);
+        }
+
+        .frame-outer {
+            position: absolute;
+            inset: 32px;
+            border: 2px solid var(--accent-color);
+            border-radius: 24px;
+            opacity: 0.55;
+            pointer-events: none;
+        }
+
+        .frame-inner {
+            position: absolute;
+            inset: 44px;
+            border: 1px solid var(--accent-color);
+            border-radius: 18px;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .card__top {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+            margin-top: 8px;
+        }
+
+        .badge {
+            font-family: 'Cairo', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent-color);
+            background: var(--badge-bg);
+            border: 1.5px solid var(--accent-color);
+            padding: 8px 30px;
+            border-radius: 999px;
+            letter-spacing: 0;
+        }
+
+        .ornament {
+            width: 160px;
+            height: 16px;
+            color: var(--accent-color);
+            opacity: 0.85;
+        }
+
+        .card__body {
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding-inline: 18px;
+        }
+
+        .poster-text {
+            font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+            font-size: 46px;
+            line-height: 2.05;
+            color: var(--text-color);
+            text-align: center;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .poster-text.is-quran {
+            font-family: 'Amiri Quran', 'Amiri', 'Noto Naskh Arabic', serif;
+        }
+
+        .card__bottom {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .divider {
+            width: 220px;
+            height: 1.5px;
+            background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+            opacity: 0.7;
+        }
+
+        .signature {
+            font-family: 'Cairo', sans-serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--muted-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .signature__dot {
+            color: var(--accent-color);
+        }
+    </style>
 </head>
 <body>
-    <canvas id="renderCanvas" width="1080" height="1080"></canvas>
-    <script type="module">
-        import { TemplateSystem } from '/poster/TemplateSystem.js';
-        import { ExportEngine } from '/poster/ExportEngine.js';
-        import { BackgroundSystem } from '/poster/BackgroundSystem.js';
-        import { ensureFontFamilyLoaded } from '/poster/FontLoader.js';
+    <div id="card" class="card" data-theme="emerald-night">
+        <svg class="pattern-layer" width="1080" height="1080" viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+                <pattern id="islamic-geo" width="120" height="120" patternUnits="userSpaceOnUse">
+                    <path d="M60 0 L75 45 L120 60 L75 75 L60 120 L45 75 L0 60 L45 45 Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                    <circle cx="60" cy="60" r="22" fill="none" stroke="currentColor" stroke-width="1.2"/>
+                </pattern>
+            </defs>
+            <rect width="1080" height="1080" fill="url(#islamic-geo)"/>
+        </svg>
 
-        window.renderPosterToJpeg = async (text, templateId = 'night-spiritual') => {
-            const template = TemplateSystem.getTemplateById(templateId);
-            const theme = template.theme;
+        <div class="frame-outer" aria-hidden="true"></div>
+        <div class="frame-inner" aria-hidden="true"></div>
 
-            if (theme.bgImage) {
-                await BackgroundSystem.getThemeImage(theme.bgImage);
-            }
-            await ensureFontFamilyLoaded(theme.fontFamily);
+        <header class="card__top">
+            <span id="badge" class="badge">ذكر</span>
+            <svg class="ornament" viewBox="0 0 160 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M0 8 H64 M96 8 H160" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M80 2 L86 8 L80 14 L74 8 Z" fill="currentColor"/>
+            </svg>
+        </header>
+
+        <main class="card__body">
+            <p id="posterText" class="poster-text"></p>
+        </main>
+
+        <footer class="card__bottom">
+            <div class="divider" aria-hidden="true"></div>
+            <div class="signature">
+                <span>أجر لا ينقطع</span>
+                <span class="signature__dot" aria-hidden="true">•</span>
+                <span dir="ltr">ajr-layanqate3.vercel.app</span>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function computeFontSize(textLength) {
+            if (textLength <= 60) return 58;
+            if (textLength <= 110) return 50;
+            if (textLength <= 170) return 44;
+            if (textLength <= 240) return 38;
+            return 34;
+        }
+
+        window.preparePoster = async (text, templateId = 'emerald-night', badgeLabel = 'ذكر', isQuran = false) => {
+            const card = document.getElementById('card');
+            const badge = document.getElementById('badge');
+            const posterText = document.getElementById('posterText');
+
+            card.setAttribute('data-theme', templateId);
+            badge.textContent = badgeLabel;
+            posterText.textContent = text;
+            posterText.classList.toggle('is-quran', Boolean(isQuran));
+            posterText.style.fontSize = `${computeFontSize(text.length)}px`;
+
             await document.fonts.ready;
-
-            const canvas = document.getElementById('renderCanvas');
-            const ctx = canvas.getContext('2d');
-            ExportEngine.renderStaticLayout(ctx, theme, text, 1080, 1080, 38, 0, true);
-
-            return canvas.toDataURL('image/jpeg', 0.92);
+            await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+            return true;
         };
     </script>
 </body>

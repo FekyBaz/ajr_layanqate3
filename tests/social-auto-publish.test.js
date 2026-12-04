@@ -47,7 +47,7 @@ test('buildPostCopy formats submission, memory, and martyr copy with links', () 
 
 test('pickTemplateId cycles through the 4 poster templates', () => {
     const id = pickTemplateId(new Date('2026-12-04T07:00:00Z'));
-    assert.ok(['night-spiritual', 'nature-serenity', 'minimal-noor', 'premium-gold'].includes(id));
+    assert.ok(['emerald-night', 'parchment-noor', 'midnight-royal', 'olive-gold'].includes(id));
 });
 
 test('social-auto-publish.mjs never sets submission status to Posted', async () => {
