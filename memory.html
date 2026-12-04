@@ -171,6 +171,34 @@
                 </div>
             </div>
 
+            <!-- Section: Collective 30-Juz Khatmah -->
+            <div class="memory-section khatmah-section" id="section-khatmah">
+                <div class="khatmah-header">
+                    <div>
+                        <h2 class="khatmah-title">الختمة الجماعية (30 جزءًا)</h2>
+                        <p class="khatmah-subtitle">شارك في قراءة جزء من القرآن الكريم بنية إهداء ثوابه لروح الفقيد</p>
+                    </div>
+                    <div class="khatmah-badge">
+                        الختمات المكتملة: <strong id="khatmah-completed-count">0</strong>
+                    </div>
+                </div>
+                <div class="khatmah-progress">
+                    <p class="khatmah-progress__text" id="khatmah-progress-text">تمت قراءة 0 من 30 جزءًا في الختمة الحالية</p>
+                    <div class="khatmah-progress__track" role="progressbar" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" id="khatmah-progress-bar">
+                        <div class="khatmah-progress__fill" id="khatmah-progress-fill"></div>
+                    </div>
+                </div>
+                <div class="khatmah-confirm hidden" id="khatmah-confirm-bar">
+                    <span class="khatmah-confirm__text" id="khatmah-confirm-text"></span>
+                    <div class="khatmah-confirm__actions">
+                        <button type="button" class="khatmah-confirm__btn khatmah-confirm__btn--yes" id="btn-khatmah-confirm">نعم، تمت القراءة</button>
+                        <button type="button" class="khatmah-confirm__btn khatmah-confirm__btn--no" id="btn-khatmah-cancel">إلغاء</button>
+                    </div>
+                </div>
+                <p class="khatmah-status" id="khatmah-status" aria-live="polite"></p>
+                <div class="khatmah-grid" id="khatmah-juz-grid" role="group" aria-label="أجزاء الختمة الجماعية"></div>
+            </div>
+
             <!-- Section: Fixed Duas for the Deceased -->
             <div class="memory-section dua-section" id="section-fixed-duas">
                 <div class="dua-section__header">
