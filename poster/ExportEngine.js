@@ -35,7 +35,7 @@ export class ExportEngine {
         ctx.clearRect(0, 0, width, height);
 
         // 2. Draw atmospheric backing
-        BackgroundSystem.drawBackground(ctx, theme, width, height, time);
+        BackgroundSystem.drawBackground(ctx, theme, width, height, time, options);
         BackgroundSystem.drawAtmosphere(ctx, theme, width, height, time);
 
         // 3. Render a static distribution of particles for exports to preserve starry dust
@@ -44,16 +44,22 @@ export class ExportEngine {
         }
 
         // 4. Calculate smart typography bounds and wraps
-        const layout = TypographySystem.computeOptimalLayout(ctx, text, width, height, theme, baseFontSlider);
+        const effectiveTheme = options.lineHeight ? { ...theme, lineHeight: Number(options.lineHeight) } : theme;
+        const layout = TypographySystem.computeOptimalLayout(ctx, text, width, height, effectiveTheme, baseFontSlider);
 
         // 5. Draw text lines centered with subtle drop shadow
         ctx.save();
-        ctx.fillStyle = theme.fontColor;
-        ctx.textAlign = 'center';
+        ctx.fillStyle = options.customTextColor || theme.fontColor;
+        const align = options.textAlign || 'center';
+        ctx.textAlign = align;
         ctx.textBaseline = 'middle';
+        const textX = align === 'right' ? width * 0.88 : align === 'left' ? width * 0.12 : width * 0.5;
 
         // Apply elegant drop shadow for readable contrast against atmospheric lights
-        if (theme.id !== 'minimal-noor') {
+        if (options.textShadow === false) {
+            ctx.shadowBlur = 0;
+            ctx.shadowColor = 'transparent';
+        } else if (theme.id !== 'minimal-noor' && theme.id !== 'parchment-noor') {
             ctx.shadowColor = theme.shadowColor;
             ctx.shadowBlur = 10 * scale;
             ctx.shadowOffsetX = 0;
@@ -88,13 +94,13 @@ export class ExportEngine {
         // Draw each line beautifully aligned vertically
         const linesCount = layout.lines.length;
         const totalTextHeight = linesCount * layout.lineHeight;
-        
+
         // Vertically center-aligned offset baseline calculation
         const startY = (height - totalTextHeight) / 2 + layout.lineHeight / 2;
 
         layout.lines.forEach((lineText, idx) => {
             const lineY = startY + idx * layout.lineHeight;
-            ctx.fillText(lineText, width * 0.5, lineY);
+            ctx.fillText(lineText, textX, lineY);
         });
 
         // Optional source/reference line below main text
@@ -188,12 +194,12 @@ export class ExportEngine {
         ctx.textBaseline = 'middle';
         ctx.fillStyle = theme.secondaryColor;
         ctx.globalAlpha = theme.id === 'minimal-noor' ? 0.7 : 0.45;
-        
+
         ctx.font = `500 ${11 * scale}px "Cairo", Tajawal, sans-serif`;
-        
+
         const watermarkText = 'أجر لا ينقطع 🤍 ajr.layanqate3';
         const insetY = theme.id === 'premium-gold' ? 68 * scale : 60 * scale;
-        
+
         ctx.fillText(watermarkText, width * 0.5, height - insetY);
         ctx.restore();
     }
@@ -203,7 +209,7 @@ export class ExportEngine {
      */
     static async downloadPoster(exportCanvas, theme, text, ratio, baseFontSlider) {
         const resolution = this.getResolutionByRatio(ratio);
-        
+
         // 1. Force the hidden canvas dimensions to matches high-DPI bounds
         exportCanvas.width = resolution.width;
         exportCanvas.height = resolution.height;
@@ -227,7 +233,7 @@ export class ExportEngine {
                 a.download = `ajr_dhikr_${ratio}_${Date.now()}.png`;
                 document.body.appendChild(a);
                 a.click();
-                
+
                 // Cleanup resource
                 setTimeout(() => {
                     document.body.removeChild(a);

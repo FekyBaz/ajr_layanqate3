@@ -121,6 +121,110 @@
                 
                 <div class="controls-sections-wrap">
                     
+                    <div class="studio-tabs" role="tablist" aria-label="أقسام التحكم">
+                        <button type="button" role="tab" aria-selected="true" class="studio-tab is-active" data-studio-tab="text">النص</button>
+                        <button type="button" role="tab" aria-selected="false" class="studio-tab" data-studio-tab="colors">الألوان والتدريجات</button>
+                        <button type="button" role="tab" aria-selected="false" class="studio-tab" data-studio-tab="typography">الخط والمقاس</button>
+                    </div>
+
+                    <div class="studio-panel" data-studio-panel="colors" hidden>
+                        <div class="control-group">
+                            <label>وضع الخلفية</label>
+                            <div class="bg-mode-switch" role="group" aria-label="وضع الخلفية">
+                                <button type="button" class="preset-chip is-active" data-bg-mode="template">قوالب جاهزة</button>
+                                <button type="button" class="preset-chip" data-bg-mode="solid">لون موحد</button>
+                                <button type="button" class="preset-chip" data-bg-mode="gradient">تدرج لوني</button>
+                            </div>
+                        </div>
+                        <div data-bg-panel="solid" hidden>
+                            <div class="control-group">
+                                <label for="solidBgPicker">اختر لون الخلفية</label>
+                                <input type="color" id="solidBgPicker" value="#07221D">
+                            </div>
+                            <div class="quick-presets">
+                                <button type="button" class="swatch-btn" data-solid-color="#07221D" style="background:#07221D" aria-label="زمردي"></button>
+                                <button type="button" class="swatch-btn" data-solid-color="#0B1626" style="background:#0B1626" aria-label="كحلي"></button>
+                                <button type="button" class="swatch-btn" data-solid-color="#260C12" style="background:#260C12" aria-label="عنابي"></button>
+                                <button type="button" class="swatch-btn" data-solid-color="#182117" style="background:#182117" aria-label="زيتوني"></button>
+                                <button type="button" class="swatch-btn" data-solid-color="#FBF7EE" style="background:#FBF7EE" aria-label="كريمي"></button>
+                                <button type="button" class="swatch-btn" data-solid-color="#1A1A1A" style="background:#1A1A1A" aria-label="فحمي"></button>
+                            </div>
+                        </div>
+                        <div data-bg-panel="gradient" hidden>
+                            <div class="control-row">
+                                <div class="control-group flex-1">
+                                    <label for="gradColor1">اللون الأول</label>
+                                    <input type="color" id="gradColor1" value="#07221D">
+                                </div>
+                                <div class="control-group flex-1">
+                                    <label for="gradColor2">اللون الثاني</label>
+                                    <input type="color" id="gradColor2" value="#10382F">
+                                </div>
+                            </div>
+                            <div class="control-row">
+                                <button type="button" class="preset-chip is-active" data-grad-type="linear">خطي</button>
+                                <button type="button" class="preset-chip" data-grad-type="radial">دائري</button>
+                            </div>
+                            <div class="control-group">
+                                <label for="gradAngleSlider">زاوية التدرج (<span id="gradAngleValue">145°</span>)</label>
+                                <input type="range" id="gradAngleSlider" min="0" max="360" value="145">
+                            </div>
+                            <div class="quick-presets">
+                                <button type="button" class="preset-chip" data-grad-preset="#07221D,#10382F">زمردي</button>
+                                <button type="button" class="preset-chip" data-grad-preset="#0B1626,#1B3458">كحلي ملكي</button>
+                                <button type="button" class="preset-chip" data-grad-preset="#260C12,#4A1824">عنابي</button>
+                                <button type="button" class="preset-chip" data-grad-preset="#FBF7EE,#EAE0C8">مخطوطة</button>
+                            </div>
+                        </div>
+                        <div class="control-row">
+                            <div class="control-group flex-1">
+                                <label for="frameStyleSelect">الإطار والزخرفة</label>
+                                <select id="frameStyleSelect">
+                                    <option value="">افتراضي القالب</option>
+                                    <option value="double-border">إطار مزدوج</option>
+                                    <option value="mihrab">قوس محراب</option>
+                                    <option value="geometric">هندسي</option>
+                                    <option value="none">بدون إطار</option>
+                                </select>
+                            </div>
+                            <div class="control-group flex-1">
+                                <label for="accentColorPicker">لون الإطار</label>
+                                <input type="color" id="accentColorPicker" value="#D4AF37">
+                            </div>
+                        </div>
+                        <div class="control-group">
+                            <label for="patternOpacitySlider">شفافية النقشة الهندسية</label>
+                            <input type="range" id="patternOpacitySlider" min="0" max="0.25" step="0.01" value="0.06">
+                        </div>
+                    </div>
+
+                    <div class="studio-panel" data-studio-panel="typography" hidden>
+                        <div class="control-group">
+                            <label for="lineHeightSlider">تباعد الأسطر</label>
+                            <input type="range" id="lineHeightSlider" min="1.5" max="2.4" step="0.05" value="1.75">
+                        </div>
+                        <div class="control-group">
+                            <label>محاذاة النص</label>
+                            <div class="quick-presets">
+                                <button type="button" class="preset-chip is-active" data-text-align="center">توسيط</button>
+                                <button type="button" class="preset-chip" data-text-align="right">يمين</button>
+                                <button type="button" class="preset-chip" data-text-align="left">يسار</button>
+                            </div>
+                        </div>
+                        <div class="control-row">
+                            <div class="control-group flex-1">
+                                <label for="customTextColorPicker">لون خط حر</label>
+                                <input type="color" id="customTextColorPicker" value="#FAF6EE">
+                            </div>
+                            <div class="control-group flex-1">
+                                <label class="brand-toggle-label">
+                                    <input type="checkbox" id="toggleTextShadow" checked>
+                                    <span>ظل نص ناعم</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- Section A: Text content input -->
                     <div class="control-group">
                         <label for="posterText">الذكر أو الدعاء *</label>

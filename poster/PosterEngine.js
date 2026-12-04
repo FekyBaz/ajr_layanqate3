@@ -30,6 +30,19 @@ export class PosterEngine {
         this.badgeText = '';
         this.sourceText = '';
         this.showBrand = true;
+        this.bgMode = 'template';
+        this.customBgColor = '#07221D';
+        this.gradColor1 = '#07221D';
+        this.gradColor2 = '#10382F';
+        this.gradType = 'linear';
+        this.gradAngle = 145;
+        this.frameStyle = '';
+        this.accentColor = '';
+        this.patternOpacity = 0.06;
+        this.customTextColor = '';
+        this.textShadow = true;
+        this.lineHeight = 1.75;
+        this.textAlign = 'center';
         
         this.startTime = Date.now();
         this.pausedTimeOffset = 0;
@@ -151,6 +164,8 @@ export class PosterEngine {
                 this.needsRedraw = true;
             });
         }
+
+        this.bindStudioProControls();
         // Text changes
         this.textInput.addEventListener('input', (e) => {
             this.text = e.target.value;
@@ -362,7 +377,20 @@ export class PosterEngine {
                     {
                         badgeText: this.badgeText,
                         sourceText: this.sourceText,
-                        showBrand: this.showBrand
+                        showBrand: this.showBrand,
+                        bgMode: this.bgMode,
+                        customBgColor: this.customBgColor,
+                        gradColor1: this.gradColor1,
+                        gradColor2: this.gradColor2,
+                        gradType: this.gradType,
+                        gradAngle: this.gradAngle,
+                        frameStyle: this.frameStyle,
+                        accentColor: this.accentColor,
+                        patternOpacity: this.patternOpacity,
+                        customTextColor: this.customTextColor,
+                        textShadow: this.textShadow,
+                        lineHeight: this.lineHeight,
+                        textAlign: this.textAlign
                     }
                 );
                 
@@ -459,6 +487,112 @@ export class PosterEngine {
             this.toast.classList.remove('is-visible');
             this.toast.hidden = true;
         }, 2200);
+    }
+
+    bindStudioProControls() {
+        // 3-tab switching
+        const tabButtons = document.querySelectorAll('[data-studio-tab]');
+        const tabPanels = document.querySelectorAll('[data-studio-panel]');
+        tabButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const target = btn.getAttribute('data-studio-tab');
+                tabButtons.forEach((b) => {
+                    const active = b === btn;
+                    b.classList.toggle('is-active', active);
+                    b.setAttribute('aria-selected', active ? 'true' : 'false');
+                });
+                tabPanels.forEach((p) => {
+                    p.hidden = p.getAttribute('data-studio-panel') !== target;
+                });
+            });
+        });
+
+        // Background mode switcher
+        const bgModeBtns = document.querySelectorAll('[data-bg-mode]');
+        const bgModePanels = document.querySelectorAll('[data-bg-panel]');
+        bgModeBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                this.bgMode = btn.getAttribute('data-bg-mode') || 'template';
+                bgModeBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+                bgModePanels.forEach((p) => {
+                    p.hidden = p.getAttribute('data-bg-panel') !== this.bgMode;
+                });
+                this.needsRedraw = true;
+            });
+        });
+
+        const solidPicker = document.getElementById('solidBgPicker');
+        if (solidPicker) {
+            solidPicker.addEventListener('input', () => {
+                this.bgMode = 'solid';
+                this.customBgColor = solidPicker.value;
+                this.needsRedraw = true;
+            });
+        }
+        document.querySelectorAll('[data-solid-color]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const c = btn.getAttribute('data-solid-color');
+                this.bgMode = 'solid';
+                this.customBgColor = c;
+                if (solidPicker) solidPicker.value = c;
+                this.needsRedraw = true;
+            });
+        });
+
+        const grad1 = document.getElementById('gradColor1');
+        const grad2 = document.getElementById('gradColor2');
+        const gradAngle = document.getElementById('gradAngleSlider');
+        const gradAngleVal = document.getElementById('gradAngleValue');
+        if (grad1) grad1.addEventListener('input', () => { this.bgMode = 'gradient'; this.gradColor1 = grad1.value; this.needsRedraw = true; });
+        if (grad2) grad2.addEventListener('input', () => { this.bgMode = 'gradient'; this.gradColor2 = grad2.value; this.needsRedraw = true; });
+        if (gradAngle) {
+            gradAngle.addEventListener('input', () => {
+                this.gradAngle = Number(gradAngle.value);
+                if (gradAngleVal) gradAngleVal.textContent = `${this.gradAngle}°`;
+                this.needsRedraw = true;
+            });
+        }
+        document.querySelectorAll('[data-grad-type]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                this.gradType = btn.getAttribute('data-grad-type') || 'linear';
+                document.querySelectorAll('[data-grad-type]').forEach((b) => b.classList.toggle('is-active', b === btn));
+                this.needsRedraw = true;
+            });
+        });
+        document.querySelectorAll('[data-grad-preset]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const [c1, c2] = (btn.getAttribute('data-grad-preset') || '').split(',');
+                if (c1 && c2) {
+                    this.bgMode = 'gradient';
+                    this.gradColor1 = c1;
+                    this.gradColor2 = c2;
+                    if (grad1) grad1.value = c1;
+                    if (grad2) grad2.value = c2;
+                    this.needsRedraw = true;
+                }
+            });
+        });
+
+        const frameSelect = document.getElementById('frameStyleSelect');
+        const accentPicker = document.getElementById('accentColorPicker');
+        const patternSlider = document.getElementById('patternOpacitySlider');
+        if (frameSelect) frameSelect.addEventListener('change', () => { this.frameStyle = frameSelect.value; this.needsRedraw = true; });
+        if (accentPicker) accentPicker.addEventListener('input', () => { this.accentColor = accentPicker.value; this.needsRedraw = true; });
+        if (patternSlider) patternSlider.addEventListener('input', () => { this.patternOpacity = Number(patternSlider.value); this.needsRedraw = true; });
+
+        const lineHeightSlider = document.getElementById('lineHeightSlider');
+        const customTextPicker = document.getElementById('customTextColorPicker');
+        const toggleShadow = document.getElementById('toggleTextShadow');
+        if (lineHeightSlider) lineHeightSlider.addEventListener('input', () => { this.lineHeight = Number(lineHeightSlider.value); this.needsRedraw = true; });
+        if (customTextPicker) customTextPicker.addEventListener('input', () => { this.customTextColor = customTextPicker.value; this.needsRedraw = true; });
+        if (toggleShadow) toggleShadow.addEventListener('change', () => { this.textShadow = toggleShadow.checked; this.needsRedraw = true; });
+        document.querySelectorAll('[data-text-align]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                this.textAlign = btn.getAttribute('data-text-align') || 'center';
+                document.querySelectorAll('[data-text-align]').forEach((b) => b.classList.toggle('is-active', b === btn));
+                this.needsRedraw = true;
+            });
+        });
     }
 }
 

@@ -731,3 +731,46 @@ body.poster-page-root .btn-primary:hover {
     font-size: 0.88rem;
     cursor: pointer;
 }
+
+/* Pro Studio Tabs, Sticky Preview & Swatches */
+.studio-tabs {
+    display: flex;
+    gap: 0.45rem;
+    margin-block-end: 1rem;
+    border-block-end: 1px solid rgba(14, 53, 44, 0.14);
+    padding-block-end: 0.6rem;
+}
+
+.studio-tab {
+    flex: 1;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding-block: 0.45rem;
+    padding-inline: 0.5rem;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-text-secondary, #524a42);
+    cursor: pointer;
+}
+
+.studio-tab.is-active {
+    background: #0E352C;
+    color: #FFFFFF;
+}
+
+.swatch-btn {
+    inline-size: 28px;
+    block-size: 28px;
+    border-radius: 50%;
+    border: 2px solid rgba(14, 53, 44, 0.25);
+    cursor: pointer;
+}
+
+@media (min-width: 960px) {
+    .canvas-viewport {
+        position: sticky;
+        inset-block-start: 5rem;
+    }
+}
