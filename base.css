@@ -388,3 +388,16 @@ p {
 .btn-ghost {
     transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
 }
+
+/* Explicit [hidden] guarantee so display:grid/flex never overrides hidden */
+[hidden] {
+    display: none !important;
+}
+
+/* Brand Logo Polish */
+.site-brand,
+.site-header__brand,
+.nav-brand {
+    color: #0E352C;
+    font-weight: 800;
+}
