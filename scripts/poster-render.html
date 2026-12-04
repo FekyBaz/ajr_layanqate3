@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>Poster Renderer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <canvas id="renderCanvas" width="1080" height="1080"></canvas>
+    <script type="module">
+        import { TemplateSystem } from '/poster/TemplateSystem.js';
+        import { ExportEngine } from '/poster/ExportEngine.js';
+        import { BackgroundSystem } from '/poster/BackgroundSystem.js';
+        import { ensureFontFamilyLoaded } from '/poster/FontLoader.js';
+
+        window.renderPosterToJpeg = async (text, templateId = 'night-spiritual') => {
+            const template = TemplateSystem.getTemplateById(templateId);
+            const theme = template.theme;
+
+            if (theme.bgImage) {
+                await BackgroundSystem.getThemeImage(theme.bgImage);
+            }
+            await ensureFontFamilyLoaded(theme.fontFamily);
+            await document.fonts.ready;
+
+            const canvas = document.getElementById('renderCanvas');
+            const ctx = canvas.getContext('2d');
+            ExportEngine.renderStaticLayout(ctx, theme, text, 1080, 1080, 38, 0, true);
+
+            return canvas.toDataURL('image/jpeg', 0.92);
+        };
+    </script>
+</body>
+</html>
