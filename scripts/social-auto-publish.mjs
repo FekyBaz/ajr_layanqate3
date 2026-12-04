@@ -216,6 +216,12 @@ async function cdpCapturePoster(wsUrl, posterText, templateId, badgeLabel, isQur
         if (evalResult.exceptionDetails) {
             throw new Error(evalResult.exceptionDetails.text || 'Poster prepare failed');
         }
+        await send('Emulation.setDeviceMetricsOverride', {
+            width: 1080,
+            height: 1080,
+            deviceScaleFactor: 1,
+            mobile: false
+        });
         const shot = await send('Page.captureScreenshot', {
             format: 'jpeg',
             quality: 92,
