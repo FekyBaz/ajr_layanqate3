@@ -477,6 +477,50 @@
             btnOpen.focus();
         }
 
+        const QURAN_SELECTIONS = {
+            fatiha: {
+                title: 'سورة الفاتحة',
+                text: 'ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ (1) ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ (2) مَٰلِكِ يَوۡمِ ٱلدِّينِ (3) إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ (4) ٱهۡدِنَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ (5) صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ غَيۡرِ ٱلۡمَغۡضُوبِ عَلَيۡهِمۡ وَلَا ٱلضَّآلِّينَ (6)'
+            },
+            ikhlas: {
+                title: 'سورة الإخلاص',
+                text: 'قُلۡ هُوَ ٱللَّهُ أَحَدٌ (1) ٱللَّهُ ٱلصَّمَدُ (2) لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ (3) وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدٌ (4)'
+            },
+            kursi: {
+                title: 'آية الكرسي',
+                text: 'ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلۡحَيُّ ٱلۡقَيُّومُۚ لَا تَأۡخُذُهُۥ سِنَةٌ وَلَا نَوۡمٌۚ لَّهُۥ مَا فِي ٱلسَّمَٰوَٰتِ وَمَا فِي ٱلۡأَرۡضِۗ مَن ذَا ٱلَّذِي يَشۡفَعُ عِندَهُۥٓ إِلَّا بِإِذۡنِهِۦۚ يَعۡلَمُ مَا بَيۡنَ أَيۡدِيهِمۡ وَمَا خَلۡفَهُمۡۖ وَلَا يُحِيطُونَ بِشَيۡءٍ مِّنۡ عِلۡمِهِۦٓ إِلَّا بِمَا شَآءَۚ وَسِعَ كُرۡسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضَۖ وَلَا يَـُٔودُهُۥ حِفۡظُهُمَاۚ وَهُوَ ٱلۡعَلِيُّ ٱلْعَظِيمُ'
+            },
+            mulk: {
+                title: 'سورة الملك (الآيات ١–٥)',
+                text: 'تَبَٰرَكَ ٱلَّذِي بِيَدِهِ ٱلۡمُلۡكُ وَهُوَ عَلَىٰ كُلِّ شَيۡءٍ قَدِيرٌ (1) ٱلَّذِي خَلَقَ ٱلۡمَوۡتَ وَٱلۡحَيَوٰةَ لِيَبۡلُوَكُمۡ أَيُّكُمۡ أَحۡسَنُ عَمَلًاۚ وَهُوَ ٱلۡعَزِيزُ ٱلۡغَفُورُ (2) ٱلَّذِي خَلَقَ سَبۡعَ سَمَٰوَٰتٍ طِبَاقًاۖ مَّا تَرَىٰ فِي خَلۡقِ ٱلرَّحۡمَٰنِ مِن تَفَٰوُتٍۖ فَٱرۡجِعِ ٱلۡبَصَرَ هَلۡ تَرَىٰ مِن فُطُورٍ (3) ثُمَّ ٱرۡجِعِ ٱلۡبَصَرَ كَرَّتَيۡنِ يَنقَلِبۡ إِلَيۡكَ ٱلۡبَصَرُ خَاسِئًا وَهُوَ حَسِيرٌ (4) وَلَقَدۡ زَيَّنَّا ٱلسَّمَآءَ ٱلدُّنۡيَا بِمَصَٰبِيحَ وَجَعَلۡنَٰهَا رُجُومًا لِّلشَّيَٰطِينِۖ وَأَعۡتَدۡنَا لَهُمۡ عَذَابَ ٱلسَّعِيرِ (5)'
+            }
+        };
+
+        const titleEl = document.getElementById('yaseen-modal-title');
+        const textEl = modal ? modal.querySelector('.yaseen-text') : null;
+        const originalYaseenTitle = titleEl ? titleEl.textContent : 'سورة يس';
+        const originalYaseenText = textEl ? textEl.textContent : '';
+        const quranButtons = document.querySelectorAll('[data-quran-key]');
+
+        quranButtons.forEach((btn) => {
+            btn.addEventListener('click', function(e) {
+                const key = btn.getAttribute('data-quran-key');
+                if (titleEl && textEl) {
+                    if (key && key !== 'yaseen' && QURAN_SELECTIONS[key]) {
+                        titleEl.textContent = QURAN_SELECTIONS[key].title;
+                        textEl.textContent = QURAN_SELECTIONS[key].text;
+                    } else {
+                        titleEl.textContent = originalYaseenTitle;
+                        textEl.textContent = originalYaseenText;
+                    }
+                }
+                if (btn !== btnOpen) {
+                    createRipple(btn, e);
+                    openModal();
+                }
+            });
+        });
+
         btnOpen.addEventListener('click', function(e) {
             createRipple(btnOpen, e);
             openModal();
@@ -774,6 +818,101 @@
         }
     }
 
+    function detectMemoryGender(memory) {
+        const relation = String(memory?.relation || '').trim();
+        const name = String(memory?.deceased_name || '').trim();
+        const combined = `${relation} ${name}`;
+        const femaleKeywords = [
+            'أم', 'ام', 'والدة', 'والدتي', 'جدة', 'جدتي', 'أخت', 'اخت', 'أختي',
+            'زوجة', 'زوجتي', 'ابنة', 'بنت', 'خالة', 'خالتي', 'عمة', 'عمتي',
+            'سيدة', 'حاجة', 'الحاجة', 'المرحومة', 'الفقيدة', 'الشهيدة', 'المغفور لها'
+        ];
+        return femaleKeywords.some((kw) => combined.includes(kw)) ? 'female' : 'male';
+    }
+
+    function formatPersonalizedDuas(name, gender) {
+        const safeName = String(name || 'الفقيد').trim();
+        const f = gender === 'female';
+        return [
+            `«اللهم اغفر لـ ${safeName} ${f ? 'وارحمها، وعافها واعفُ عنها، وأكرم نزلها، ووسّع مدخلها، واغسلها بالماء والثلج والبرد، ونقّها' : 'وارحمه، وعافه واعفُ عنه، وأكرم نزله، ووسّع مدخله، واغسله بالماء والثلج والبرد، ونقّه'} من الخطايا كما يُنقّى الثوب الأبيض من الدنس.»`,
+            `«اللهم ${f ? 'أبدلها داراً خيراً من دارها، وأهلاً خيراً من أهلها، وأدخلها الجنة، وأعذها' : 'أبدله داراً خيراً من داره، وأهلاً خيراً من أهله، وأدخله الجنة، وأعذه'} من عذاب القبر ومن عذاب النار.»`,
+            `«اللهم إن ${f ? 'كانت محسنةً فزد في حسناتها، وإن كانت مسيئةً فتجاوز عن سيئاتها، اللهم آنسها في وحدتها وفي وحشتها وفي غربتها.' : 'كان محسناً فزد في حسناته، وإن كان مسيئاً فتجاوز عن سيئاته، اللهم آنسه في وحدته وفي وحشته وفي غربته.'}»`,
+            `«اللهم ${f ? 'أنزلها' : 'أنزله'} منازل الصديقين والشهداء والصالحين، وحسن أولئك رفيقاً، واجعل ${f ? 'قبرها' : 'قبره'} روضةً من رياض الجنة.»`,
+            `«اللهم ${f ? 'عاملها' : 'عامله'} بما أنت أهله، ولا ${f ? 'تعاملها بما هي أهله، واجزها' : 'تعامله بما هو أهله، واجزه'} عن الإحسان إحساناً وعن الإساءة عفواً وغفراناً.»`,
+            `«اللهم انظر ${f ? 'إليها' : 'إليه'} نظرة رضا، فإن من تنظر إليه نظرة رضا لا تعذبه أبداً، ${f ? 'وأسكنها فسيح الجنان واغفر لها' : 'وأسكنه فسيح الجنان واغفر له'} يا رحمن.»`
+        ];
+    }
+
+    function buildPrayerPosterUrl(name, gender) {
+        const safeName = String(name || 'الفقيد').trim();
+        const f = gender === 'female';
+        const text = `اللهم اغفر لـ ${safeName} ${f ? 'وارحمها واجعل قبرها' : 'وارحمه واجعل قبره'} روضةً من رياض الجنة`;
+        return `/poster.html?text=${encodeURIComponent(text)}`;
+    }
+
+    if (typeof window !== 'undefined') {
+        window.MemoryHelpers = {
+            detectMemoryGender,
+            formatPersonalizedDuas,
+            buildPrayerPosterUrl
+        };
+    }
+
+    function initPersonalizedDuas(memory) {
+        if (!memory) return;
+        let currentGender = detectMemoryGender(memory);
+        const listEl = document.getElementById('dua-cards-list');
+        const toggleBtn = document.getElementById('btn-toggle-gender');
+        const toggleLabel = document.getElementById('gender-toggle-label');
+        const ameenBtn = document.getElementById('btn-ameen-dua');
+        const feedbackEl = document.getElementById('dua-feedback');
+        const posterBtn = document.getElementById('btn-prayer-poster');
+
+        function renderDuas() {
+            const duas = formatPersonalizedDuas(memory.deceased_name, currentGender);
+            if (listEl) {
+                listEl.innerHTML = '';
+                duas.forEach((text) => {
+                    const card = document.createElement('div');
+                    card.className = 'dua-card';
+                    const p = document.createElement('p');
+                    p.className = 'dua-card__text';
+                    p.textContent = text;
+                    card.appendChild(p);
+                    listEl.appendChild(card);
+                });
+            }
+            if (toggleLabel) {
+                toggleLabel.textContent = currentGender === 'female' ? 'لها' : 'له';
+            }
+            if (ameenBtn) {
+                ameenBtn.textContent = currentGender === 'female' ? 'آمين — دعوتُ لها' : 'آمين — دعوتُ له';
+            }
+            if (posterBtn) {
+                posterBtn.setAttribute('href', buildPrayerPosterUrl(memory.deceased_name, currentGender));
+            }
+        }
+
+        renderDuas();
+
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', function() {
+                currentGender = currentGender === 'female' ? 'male' : 'female';
+                renderDuas();
+            });
+        }
+
+        if (ameenBtn) {
+            ameenBtn.addEventListener('click', function(e) {
+                createRipple(ameenBtn, e);
+                if (feedbackEl) {
+                    feedbackEl.textContent = 'تقبّل الله دعاءكم وبارك فيكم 🤍';
+                }
+                sendInteraction(memory.id, 'dua').catch(() => {});
+            });
+        }
+    }
+
     // ═══════════════════════════════════════════════════════════════════
     // Initialization
     // ═══════════════════════════════════════════════════════════════════
@@ -791,6 +930,7 @@
             if (result.success && result.memory) {
                 memoryData = result.memory; // Store for interactions
                 renderMemory(memoryData);
+                initPersonalizedDuas(memoryData);
             } else {
                 showError(result.message || 'عذراً، لم نتمكن من إيجاد الصفحة المطلوبة');
             }
