@@ -143,28 +143,43 @@
 
             <!-- Section: Quran Reading (Surah Yaseen) -->
             <div class="memory-section quran-section" id="section-quran">
-                <div class="quran-card">
+                <div class="quran-card quran-card--expanded">
                     <div class="quran-card__content">
-                        
                         <div class="quran-card__info">
-                            <h2 class="quran-card__title">قراءة سورة يس</h2>
-                            <p class="quran-card__desc">اقرأ سورة يس بنية إهداء ثوابها ورحمتها ونورها لروح المتوفى</p>
+                            <h2 class="quran-card__title">قراءة من القرآن الكريم</h2>
+                            <p class="quran-card__desc">اقرأ ما تيسّر بنية إهداء ثوابه للمتوفى؛ وتذكّر أن <strong>الدعاء والاستغفار والصدقة الجارية</strong> هي أعظم ما يصل للميت.</p>
                         </div>
                     </div>
-                    <button class="quran-btn" id="btn-open-yaseen" type="button">
-                        <span class="quran-btn__text">قراءة السورة</span>
-                        <span class="quran-btn__icon" aria-hidden="true">←</span>
-                    </button>
+                    <div class="quran-actions" role="group" aria-label="اختر سورة أو آية للقراءة">
+                        <button class="quran-btn quran-btn--alt" type="button" data-quran-key="fatiha">
+                            <span class="quran-btn__text">سورة الفاتحة</span>
+                        </button>
+                        <button class="quran-btn quran-btn--alt" type="button" data-quran-key="ikhlas">
+                            <span class="quran-btn__text">سورة الإخلاص</span>
+                        </button>
+                        <button class="quran-btn quran-btn--alt" type="button" data-quran-key="kursi">
+                            <span class="quran-btn__text">آية الكرسي</span>
+                        </button>
+                        <button class="quran-btn quran-btn--alt" type="button" data-quran-key="mulk">
+                            <span class="quran-btn__text">سورة الملك</span>
+                        </button>
+                        <button class="quran-btn" id="btn-open-yaseen" type="button" data-quran-key="yaseen">
+                            <span class="quran-btn__text">سورة يس</span>
+                            <span class="quran-btn__icon" aria-hidden="true">←</span>
+                        </button>
+                    </div>
                 </div>
             </div>
 
             <!-- Section: Fixed Duas for the Deceased -->
             <div class="memory-section dua-section" id="section-fixed-duas">
                 <div class="dua-section__header">
-                    <h2 class="dua-section__title">أدعية للمتوفى</h2>
-
+                    <h2 class="dua-section__title" id="dua-section-title">أدعية للمتوفى</h2>
+                    <button class="dua-gender-toggle" id="btn-toggle-gender" type="button" aria-label="تبديل صيغة الدعاء بين المذكر والمؤنث">
+                        الصيغة: <span id="gender-toggle-label">له</span>
+                    </button>
                 </div>
-                <div class="dua-cards">
+                <div class="dua-cards" id="dua-cards-list">
                     <div class="dua-card">
                         <p class="dua-card__text">"اللهم اغفر له وارحمه، وعافه واعف عنه، وأكرم نزله، ووسّع مدخله، واغسله
                             بالماء والثلج والبرد، ونقّه من الخطايا كما يُنقى الثوب الأبيض من الدنس."</p>
@@ -190,12 +205,21 @@
                             وأسكنه فسيح الجنان واغفر له يا رحمن."</p>
                     </div>
                 </div>
+                <div class="dua-ameen-bar">
+                    <button class="dua-ameen-btn" id="btn-ameen-dua" type="button">
+                        آمين — دعوتُ له
+                    </button>
+                    <span class="dua-feedback" id="dua-feedback" aria-live="polite"></span>
+                </div>
             </div>
 
 
 
             <!-- Share Page Bottom Button -->
             <div class="share-bottom-section">
+                <a class="share-bottom-btn poster-shortcut-btn" id="btn-prayer-poster" href="/poster.html">
+                    <span class="share-bottom-btn__label">صمّم بطاقة دعاء للواتساب والستوري</span>
+                </a>
                 <button class="share-bottom-btn" id="btn-share-page" type="button">
                     
                     <span class="share-bottom-btn__label">مشاركة الصفحة واحتساب الأجر</span>

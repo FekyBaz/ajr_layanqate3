@@ -1732,3 +1732,103 @@
     color: white;
     border: none;
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Phase 1 Enhancements: Quran Quick Actions, Gender Toggle, Ameen & Poster
+   ═══════════════════════════════════════════════════════════════════════════ */
+.quran-card--expanded {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+}
+
+.quran-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+
+.quran-btn--alt {
+    background: var(--color-surface, #ffffff);
+    color: var(--color-accent, #146c43);
+    border: 1px solid var(--color-border, #d8d2c3);
+}
+
+.quran-btn--alt:hover {
+    background: var(--color-accent-light, #e8f3ed);
+    border-color: var(--color-accent, #146c43);
+}
+
+.dua-section__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.dua-gender-toggle {
+    background: var(--color-surface, #ffffff);
+    color: var(--color-text-secondary, #4a5568);
+    border: 1px solid var(--color-border, #d8d2c3);
+    border-radius: 999px;
+    padding-block: 0.35rem;
+    padding-inline: 0.9rem;
+    font-size: 0.875rem;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.dua-gender-toggle:hover {
+    border-color: var(--color-accent, #146c43);
+    color: var(--color-accent, #146c43);
+}
+
+.dua-ameen-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+    margin-block-start: 1.25rem;
+}
+
+.dua-ameen-btn {
+    background: var(--color-accent, #146c43);
+    color: #ffffff;
+    border: none;
+    border-radius: 0.65rem;
+    padding-block: 0.7rem;
+    padding-inline: 1.4rem;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.dua-ameen-btn:hover {
+    background: var(--color-accent-hover, #0f5a37);
+}
+
+.dua-feedback {
+    font-size: 0.92rem;
+    color: var(--color-accent, #146c43);
+    font-weight: 500;
+}
+
+.share-bottom-section {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.85rem;
+}
+
+.poster-shortcut-btn {
+    text-decoration: none;
+    background: var(--color-surface, #ffffff);
+    color: var(--color-accent, #146c43);
+    border: 1px solid var(--color-accent, #146c43);
+}
+
+.poster-shortcut-btn:hover {
+    background: var(--color-accent-light, #e8f3ed);
+}
