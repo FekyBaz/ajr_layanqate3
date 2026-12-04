@@ -1,0 +1,500 @@
+import fs from 'node:fs/promises';
+import http from 'node:http';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
+import { createClient } from '@supabase/supabase-js';
+
+export const TEMPLATE_IDS = [
+    'night-spiritual',
+    'nature-serenity',
+    'minimal-noor',
+    'premium-gold'
+];
+
+const SITE_URL = 'https://ajr-layanqate3.vercel.app';
+const MARTYRS_API_URL = 'https://data.techforpalestine.org/api/v3/killed-in-gaza.min.json';
+const STORAGE_BUCKET = 'social-posters';
+const STORAGE_PATH = 'latest.jpg';
+
+const MIME_TYPES = {
+    '.html': 'text/html; charset=utf-8',
+    '.js': 'application/javascript; charset=utf-8',
+    '.mjs': 'application/javascript; charset=utf-8',
+    '.css': 'text/css; charset=utf-8',
+    '.png': 'image/png',
+    '.jpg': 'image/jpeg',
+    '.jpeg': 'image/jpeg',
+    '.svg': 'image/svg+xml',
+    '.json': 'application/json; charset=utf-8'
+};
+
+export function pickDailyContentType(date = new Date(), contentSource = 'auto') {
+    if (contentSource && contentSource !== 'auto') {
+        return contentSource;
+    }
+    const utcDay = date.getUTCDay();
+    if (utcDay === 1) return 'memory';
+    if (utcDay === 4) return 'martyr';
+    return 'submission';
+}
+
+export function pickTemplateId(date = new Date()) {
+    const dayOfYear = Math.floor(
+        (Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()) -
+            Date.UTC(date.getUTCFullYear(), 0, 0)) /
+            86400000
+    );
+    return TEMPLATE_IDS[dayOfYear % TEMPLATE_IDS.length];
+}
+
+export function selectFairRotationItem(items = []) {
+    if (!Array.isArray(items) || items.length === 0) return null;
+    return items[0];
+}
+
+export function selectDailyMartyr(rows = [], date = new Date()) {
+    const valid = rows.filter((row) => Array.isArray(row) && typeof row[1] === 'string' && row[1].trim());
+    if (valid.length === 0) return null;
+    const dayOfYear = Math.floor(
+        (Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()) -
+            Date.UTC(date.getUTCFullYear(), 0, 0)) /
+            86400000
+    );
+    const index = (date.getUTCFullYear() * 366 + dayOfYear) % valid.length;
+    const row = valid[index];
+    return {
+        id: row[0],
+        name: row[1].trim()
+    };
+}
+
+export function buildPostCopy(kind, item) {
+    if (kind === 'memory') {
+        const name = item.deceased_name || 'فقيدنا';
+        const link = `${SITE_URL}/memory/${encodeURIComponent(item.slug)}`;
+        const posterText = `اللهم اغفر لـ ${name} وارحمه، واجعل ما قدّمناه صدقةً جاريةً له لا ينقطع أجرها.`;
+        const caption = `🤍 صدقة جارية على روح: ${name}\n\nشاركنا الدعاء والتسبيح له عبر صفحته في مشروع أجر لا ينقطع.`;
+        return { posterText, caption, link, telegramCaption: `${caption}\n\n🔗 ${link}` };
+    }
+
+    if (kind === 'martyr') {
+        const name = item.name || 'أحد شهداء غزة';
+        const link = `${SITE_URL}/martyrs`;
+        const posterText = `اللهم تقبّل الشهيد ${name} في عليّين، واغفر له وارحمه، وألهم أهله الصبر والسلوان.`;
+        const caption = `🇵🇸 اذكروا الشهيد: ${name} بدعوةٍ صادقة وقراءة الفاتحة.\n\nاللهم ارحم شهداء غزة وتقبّلهم عندك.`;
+        return { posterText, caption, link, telegramCaption: `${caption}\n\n🔗 ${link}` };
+    }
+
+    const rawText = (item.corrected_message || item.message || '').trim();
+    const link = `${SITE_URL}/`;
+    const caption = `${rawText}\n\n🤍 شارك ذكرك ليبقى أثره صدقةً جاريةً بإذن الله.`;
+    return { posterText: rawText, caption, link, telegramCaption: `${caption}\n\n🔗 ${link}` };
+}
+
+function sleep(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function fetchSubmission(supabase) {
+    const { data, error } = await supabase
+        .from('submissions')
+        .select('id, message, corrected_message, post_count, last_posted_at, created_at')
+        .eq('status', 'Approved')
+        .order('post_count', { ascending: true })
+        .order('last_posted_at', { ascending: true, nullsFirst: true })
+        .order('created_at', { ascending: true })
+        .limit(1);
+
+    if (error) throw new Error(`Failed to fetch submission: ${error.message}`);
+    return selectFairRotationItem(data);
+}
+
+async function fetchMemory(supabase) {
+    const { data, error } = await supabase
+        .from('memories')
+        .select('id, deceased_name, slug, post_count_social, last_social_post_at, created_at')
+        .eq('status', 'Approved')
+        .order('post_count_social', { ascending: true })
+        .order('last_social_post_at', { ascending: true, nullsFirst: true })
+        .order('created_at', { ascending: true })
+        .limit(1);
+
+    if (error) throw new Error(`Failed to fetch memory: ${error.message}`);
+    return selectFairRotationItem(data);
+}
+
+async function fetchMartyr(date) {
+    const response = await fetch(MARTYRS_API_URL);
+    if (!response.ok) {
+        throw new Error(`Martyrs API returned ${response.status}`);
+    }
+    const payload = await response.json();
+    const rows = Array.isArray(payload) ? payload.slice(1) : [];
+    return selectDailyMartyr(rows, date);
+}
+
+function startStaticServer(rootDir) {
+    return new Promise((resolve, reject) => {
+        const server = http.createServer(async (req, res) => {
+            try {
+                const reqPath = (req.url || '/').split('?')[0];
+                const safePath = path.normalize(reqPath).replace(/^(\.\.[/\\])+/, '');
+                const filePath = path.join(rootDir, safePath === '/' ? 'index.html' : safePath);
+                const data = await fs.readFile(filePath);
+                const ext = path.extname(filePath).toLowerCase();
+                res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
+                res.end(data);
+            } catch {
+                res.writeHead(404);
+                res.end('Not found');
+            }
+        });
+        server.on('error', reject);
+        server.listen(0, '127.0.0.1', () => {
+            const addr = server.address();
+            resolve({ server, port: addr.port });
+        });
+    });
+}
+
+function findChromeBinary() {
+    if (process.env.CHROME_PATH) return process.env.CHROME_PATH;
+    if (process.platform === 'win32') {
+        return 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+    }
+    return 'google-chrome';
+}
+
+async function cdpEvaluate(wsUrl, expression) {
+    const ws = new WebSocket(wsUrl);
+    await new Promise((resolve, reject) => {
+        ws.addEventListener('open', resolve, { once: true });
+        ws.addEventListener('error', reject, { once: true });
+    });
+
+    let msgId = 1;
+    const send = (method, params = {}) =>
+        new Promise((resolve, reject) => {
+            const id = msgId++;
+            const onMessage = (event) => {
+                const msg = JSON.parse(event.data);
+                if (msg.id === id) {
+                    ws.removeEventListener('message', onMessage);
+                    if (msg.error) reject(new Error(msg.error.message));
+                    else resolve(msg.result);
+                }
+            };
+            ws.addEventListener('message', onMessage);
+            ws.send(JSON.stringify({ id, method, params }));
+        });
+
+    try {
+        const result = await send('Runtime.evaluate', {
+            expression,
+            awaitPromise: true,
+            returnByValue: true
+        });
+        if (result.exceptionDetails) {
+            throw new Error(result.exceptionDetails.text || 'Poster render evaluation failed');
+        }
+        return result.result?.value;
+    } finally {
+        ws.close();
+    }
+}
+
+async function generatePosterJpeg(posterText, templateId, outputPath) {
+    const rootDir = process.cwd();
+    const { server, port } = await startStaticServer(rootDir);
+    const chromeBin = findChromeBinary();
+    const debugPort = 9222 + Math.floor(Math.random() * 500);
+    const targetUrl = `http://127.0.0.1:${port}/scripts/poster-render.html`;
+
+    const chrome = spawn(
+        chromeBin,
+        [
+            '--headless=new',
+            '--no-sandbox',
+            '--disable-gpu',
+            '--disable-dev-shm-usage',
+            `--remote-debugging-port=${debugPort}`,
+            targetUrl
+        ],
+        { stdio: 'ignore' }
+    );
+
+    try {
+        let pageTarget = null;
+        for (let i = 0; i < 30; i += 1) {
+            await sleep(500);
+            try {
+                const res = await fetch(`http://127.0.0.1:${debugPort}/json/list`);
+                const targets = await res.json();
+                pageTarget = targets.find((t) => t.type === 'page' && t.url.includes('poster-render.html'));
+                if (pageTarget?.webSocketDebuggerUrl) break;
+            } catch {
+                // Chrome still starting
+            }
+        }
+
+        if (!pageTarget?.webSocketDebuggerUrl) {
+            throw new Error('Could not connect to Headless Chrome DevTools');
+        }
+
+        await sleep(1000);
+        const expr = `window.renderPosterToJpeg(${JSON.stringify(posterText)}, ${JSON.stringify(templateId)})`;
+        const dataUrl = await cdpEvaluate(pageTarget.webSocketDebuggerUrl, expr);
+        if (!dataUrl || !dataUrl.startsWith('data:image/jpeg;base64,')) {
+            throw new Error('Invalid JPEG data URL returned from poster renderer');
+        }
+
+        const base64 = dataUrl.replace(/^data:image\/jpeg;base64,/, '');
+        await fs.writeFile(outputPath, Buffer.from(base64, 'base64'));
+    } finally {
+        chrome.kill('SIGKILL');
+        server.close();
+    }
+}
+
+async function publishToFacebook(cardBuffer, copy) {
+    const pageId = process.env.FB_PAGE_ID;
+    const token = process.env.META_PAGE_ACCESS_TOKEN;
+    if (!pageId || !token) {
+        console.log('[Facebook] Skipped: FB_PAGE_ID or META_PAGE_ACCESS_TOKEN not set.');
+        return false;
+    }
+
+    const form = new FormData();
+    form.append('source', new Blob([cardBuffer], { type: 'image/jpeg' }), 'card.jpg');
+    form.append('message', copy.caption);
+    form.append('access_token', token);
+
+    const res = await fetch(`https://graph.facebook.com/v21.0/${pageId}/photos`, {
+        method: 'POST',
+        body: form
+    });
+    const data = await res.json();
+    if (!res.ok || !data.post_id) {
+        throw new Error(`Facebook photo upload failed: ${JSON.stringify(data)}`);
+    }
+
+    const commentRes = await fetch(`https://graph.facebook.com/v21.0/${data.post_id}/comments`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ message: copy.link, access_token: token })
+    });
+    if (!commentRes.ok) {
+        console.warn('[Facebook] First comment failed:', await commentRes.text());
+    }
+    console.log('[Facebook] Published successfully:', data.post_id);
+    return true;
+}
+
+async function ensurePublicBucket(supabase) {
+    const { data: buckets } = await supabase.storage.listBuckets();
+    const exists = (buckets || []).some((b) => b.name === STORAGE_BUCKET);
+    if (!exists) {
+        const { error } = await supabase.storage.createBucket(STORAGE_BUCKET, { public: true });
+        if (error) throw new Error(`Failed to create storage bucket: ${error.message}`);
+    }
+}
+
+async function publishToInstagram(supabase, cardBuffer, copy) {
+    const igUserId = process.env.IG_USER_ID;
+    const token = process.env.META_PAGE_ACCESS_TOKEN;
+    if (!igUserId || !token) {
+        console.log('[Instagram] Skipped: IG_USER_ID or META_PAGE_ACCESS_TOKEN not set.');
+        return false;
+    }
+
+    await ensurePublicBucket(supabase);
+    const { error: uploadError } = await supabase.storage
+        .from(STORAGE_BUCKET)
+        .upload(STORAGE_PATH, cardBuffer, { contentType: 'image/jpeg', upsert: true });
+    if (uploadError) throw new Error(`Supabase Storage upload failed: ${uploadError.message}`);
+
+    const { data: publicUrlData } = supabase.storage.from(STORAGE_BUCKET).getPublicUrl(STORAGE_PATH);
+    const imageUrl = `${publicUrlData.publicUrl}?t=${Date.now()}`;
+
+    const createRes = await fetch(`https://graph.facebook.com/v21.0/${igUserId}/media`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ image_url: imageUrl, caption: copy.caption, access_token: token })
+    });
+    const createData = await createRes.json();
+    if (!createRes.ok || !createData.id) {
+        throw new Error(`Instagram container creation failed: ${JSON.stringify(createData)}`);
+    }
+
+    let statusCode = 'IN_PROGRESS';
+    for (let i = 0; i < 15; i += 1) {
+        await sleep(2000);
+        const statusRes = await fetch(
+            `https://graph.facebook.com/v21.0/${createData.id}?fields=status_code&access_token=${encodeURIComponent(token)}`
+        );
+        const statusData = await statusRes.json();
+        statusCode = statusData.status_code;
+        if (statusCode === 'FINISHED') break;
+        if (statusCode === 'ERROR') {
+            throw new Error(`Instagram container processing error: ${JSON.stringify(statusData)}`);
+        }
+    }
+    if (statusCode !== 'FINISHED') {
+        throw new Error(`Instagram container timed out with status: ${statusCode}`);
+    }
+
+    const publishRes = await fetch(`https://graph.facebook.com/v21.0/${igUserId}/media_publish`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ creation_id: createData.id, access_token: token })
+    });
+    const publishData = await publishRes.json();
+    if (!publishRes.ok || !publishData.id) {
+        throw new Error(`Instagram media_publish failed: ${JSON.stringify(publishData)}`);
+    }
+
+    const commentRes = await fetch(`https://graph.facebook.com/v21.0/${publishData.id}/comments`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+            message: 'شاركنا الأجر... رابط الموقع في البايو 🔗🤍',
+            access_token: token
+        })
+    });
+    if (!commentRes.ok) {
+        console.warn('[Instagram] First comment failed:', await commentRes.text());
+    }
+    console.log('[Instagram] Published successfully:', publishData.id);
+    return true;
+}
+
+async function publishToTelegram(cardBuffer, copy) {
+    const botToken = process.env.TELEGRAM_BOT_TOKEN;
+    const chatId = process.env.TELEGRAM_CHAT_ID;
+    if (!botToken || !chatId) {
+        console.log('[Telegram] Skipped: TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID not set.');
+        return false;
+    }
+
+    const form = new FormData();
+    form.append('chat_id', chatId);
+    form.append('photo', new Blob([cardBuffer], { type: 'image/jpeg' }), 'card.jpg');
+    form.append('caption', copy.telegramCaption);
+
+    const res = await fetch(`https://api.telegram.org/bot${botToken}/sendPhoto`, {
+        method: 'POST',
+        body: form
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+        throw new Error(`Telegram sendPhoto failed: ${JSON.stringify(data)}`);
+    }
+    console.log('[Telegram] Published successfully:', data.result?.message_id);
+    return true;
+}
+
+async function main() {
+    const dryRun = process.env.DRY_RUN === 'true';
+    const contentSource = process.env.CONTENT_SOURCE || 'auto';
+    const eventName = process.env.GITHUB_EVENT_NAME || '';
+
+    if (eventName === 'schedule' && !dryRun) {
+        const jitterMs = Math.floor(Math.random() * 90 * 60 * 1000);
+        console.log(`[Jitter] Waiting ${Math.round(jitterMs / 60000)} minutes before publishing...`);
+        await sleep(jitterMs);
+    }
+
+    const supabaseUrl = process.env.SUPABASE_URL;
+    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    if (!supabaseUrl || !supabaseKey) {
+        throw new Error('SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required.');
+    }
+
+    const supabase = createClient(supabaseUrl, supabaseKey);
+    const now = new Date();
+    let kind = pickDailyContentType(now, contentSource);
+    let item = null;
+
+    if (kind === 'memory') {
+        item = await fetchMemory(supabase);
+        if (!item) {
+            console.log('[Rotation] No approved memory found, falling back to submission.');
+            kind = 'submission';
+        }
+    } else if (kind === 'martyr') {
+        try {
+            item = await fetchMartyr(now);
+        } catch (err) {
+            console.warn('[Rotation] Martyr fetch failed, falling back to submission:', err.message);
+        }
+        if (!item) kind = 'submission';
+    }
+
+    if (kind === 'submission') {
+        item = await fetchSubmission(supabase);
+    }
+    if (!item) {
+        throw new Error('No approved content available to publish.');
+    }
+
+    const copy = buildPostCopy(kind, item);
+    const templateId = pickTemplateId(now);
+    const cardPath = path.resolve(process.cwd(), 'card.jpg');
+
+    console.log(`[Poster] Generating 1080x1080 JPEG (kind=${kind}, template=${templateId})...`);
+    await generatePosterJpeg(copy.posterText, templateId, cardPath);
+    const cardBuffer = await fs.readFile(cardPath);
+
+    if (dryRun) {
+        console.log('[DRY_RUN] Poster generated at card.jpg');
+        console.log('[DRY_RUN] Caption:', copy.caption);
+        console.log('[DRY_RUN] Link:', copy.link);
+        return;
+    }
+
+    let anySuccess = false;
+    for (const [name, fn] of [
+        ['Facebook', () => publishToFacebook(cardBuffer, copy)],
+        ['Instagram', () => publishToInstagram(supabase, cardBuffer, copy)],
+        ['Telegram', () => publishToTelegram(cardBuffer, copy)]
+    ]) {
+        try {
+            const ok = await fn();
+            if (ok) anySuccess = true;
+        } catch (err) {
+            console.error(`[${name}] Publish error:`, err.message);
+        }
+    }
+
+    if (!anySuccess) {
+        console.warn('[Rotation] No platform succeeded; skipping fair-rotation update.');
+        return;
+    }
+
+    if (kind === 'submission') {
+        const { error: rpcErr } = await supabase.rpc('increment_post_count', { p_submission_id: item.id });
+        if (rpcErr) console.error('[Rotation] increment_post_count error:', rpcErr.message);
+        const { error: updErr } = await supabase
+            .from('submissions')
+            .update({ last_posted_at: new Date().toISOString() })
+            .eq('id', item.id);
+        if (updErr) console.error('[Rotation] last_posted_at update error:', updErr.message);
+    } else if (kind === 'memory') {
+        const { error: memErr } = await supabase
+            .from('memories')
+            .update({
+                post_count_social: (item.post_count_social || 0) + 1,
+                last_social_post_at: new Date().toISOString()
+            })
+            .eq('id', item.id);
+        if (memErr) console.error('[Rotation] memory social update error:', memErr.message);
+    }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+    main().catch((err) => {
+        console.error('[Fatal]', err);
+        process.exit(1);
+    });
+}
