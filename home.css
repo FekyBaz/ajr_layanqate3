@@ -719,3 +719,203 @@
     background: #154A3E;
     border-color: #154A3E;
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Homepage Layout & Footer Polish (PR #225)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* A) Wider Hero & Balanced 3-Column How-It-Works */
+.hero .site-container {
+    max-width: 1120px;
+}
+
+.how-it-works .site-container {
+    inline-size: 100%;
+    max-width: 1120px;
+}
+
+.how-it-works .steps {
+    inline-size: 100%;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .how-it-works .steps {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.how-it-works .step {
+    max-inline-size: none;
+    inline-size: 100%;
+}
+
+/* B) Inline Compact Date Pill (#dailyChangeLine) */
+#dailyChangeLine {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding-block: 0.65rem;
+    padding-inline: 1.5rem;
+}
+
+#dailyChangeLine > * {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+}
+
+/* C) Posters Grid, CTA Links & Badge Contrast */
+#homePostersSection .site-container {
+    inline-size: 100%;
+    max-width: 1120px;
+}
+
+#homePostersGrid {
+    inline-size: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    #homePostersGrid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+#homePostersGrid a,
+.poster-card__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #0E352C;
+    background: rgba(14, 53, 44, 0.06);
+    border: 1px solid rgba(14, 53, 44, 0.25);
+    border-radius: 10px;
+    padding-block: 0.5rem;
+    padding-inline: 1.1rem;
+    font-weight: 700;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+#homePostersGrid a:hover,
+.poster-card__cta:hover {
+    background: #0E352C;
+    border-color: #0E352C;
+    color: #FFFFFF;
+}
+
+.poster-card__badge,
+.poster-template-badge,
+#homePostersGrid [class*="badge"] {
+    background: rgba(7, 29, 24, 0.85);
+    color: #FAF6EE;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+/* D) Recent Memories Actions */
+.recent-memories__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-block-start: 1.75rem;
+}
+
+.recent-memories__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    border-radius: 10px;
+    padding-block: 0.65rem;
+    padding-inline: 1.35rem;
+    font-weight: 700;
+    border: 1px solid #0E352C;
+    color: #0E352C;
+    background: #FFFFFF;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.recent-memories__cta:hover {
+    background: rgba(14, 53, 44, 0.08);
+}
+
+.recent-memories__cta--primary {
+    background: #0E352C;
+    color: #FFFFFF;
+}
+
+.recent-memories__cta--primary:hover {
+    background: #164B3F;
+    border-color: #164B3F;
+    color: #FFFFFF;
+}
+
+/* E) Martyrs & Project Share Emerald Buttons */
+.martyrs-preview .btn-primary,
+.martyrs-callout .btn-primary,
+#project-share .btn-primary {
+    background: #0E352C;
+    border-color: #0E352C;
+    color: #FFFFFF;
+}
+
+.martyrs-preview .btn-primary:hover,
+.martyrs-callout .btn-primary:hover,
+#project-share .btn-primary:hover {
+    background: #164B3F;
+    border-color: #164B3F;
+}
+
+.project-share__actions button,
+.project-share__actions a {
+    border-radius: 999px;
+    border: 1px solid rgba(14, 53, 44, 0.28);
+    color: #0E352C;
+    background: #FFFFFF;
+}
+
+.project-share__actions button:hover,
+.project-share__actions a:hover {
+    background: #0E352C;
+    border-color: #0E352C;
+    color: #FFFFFF;
+}
+
+/* F) Deep Emerald Footer */
+.footer {
+    background: linear-gradient(180deg, #09251F 0%, #061A16 100%);
+    border-block-start: 1px solid rgba(212, 175, 55, 0.25);
+    color: #FAF6EE;
+}
+
+.footer__text,
+.footer__copyright {
+    color: rgba(250, 246, 238, 0.8);
+}
+
+.footer__links a {
+    color: rgba(250, 246, 238, 0.78);
+}
+
+.footer__links a:hover {
+    color: #E5C573;
+}
+
+.footer__social .social-link {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(212, 175, 55, 0.28);
+    color: #FAF6EE;
+}
+
+.footer__social .social-link:hover {
+    background: rgba(212, 175, 55, 0.18);
+    border-color: #E5C573;
+    color: #E5C573;
+}
