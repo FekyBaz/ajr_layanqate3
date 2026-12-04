@@ -526,3 +526,196 @@
 .how-it-works .step:hover {
     box-shadow: var(--shadow-soft);
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Homepage Visual Overhaul: Deep Emerald Sanctuary Hero & Editorial Sections
+   ═══════════════════════════════════════════════════════════════════════════ */
+[hidden] {
+    display: none !important;
+}
+
+/* Deep Emerald Sanctuary Hero */
+.hero {
+    background: transparent;
+    border-block-end: none;
+    padding-block: var(--space-xl) var(--space-2xl);
+}
+
+.hero .site-container {
+    position: relative;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.16), transparent 55%),
+        linear-gradient(145deg, #09251F 0%, #10382F 55%, #071D18 100%);
+    border-radius: 24px;
+    border: 1px solid rgba(212, 175, 55, 0.28);
+    padding-block: var(--space-3xl);
+    padding-inline: var(--space-xl);
+    box-shadow: 0 18px 42px rgba(7, 29, 24, 0.18);
+    overflow: hidden;
+}
+
+.hero .site-container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.06;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M60 0 L75 45 L120 60 L75 75 L60 120 L45 75 L0 60 L45 45 Z' fill='none' stroke='%23D4AF37' stroke-width='1.5'/%3E%3Ccircle cx='60' cy='60' r='22' fill='none' stroke='%23D4AF37' stroke-width='1.2'/%3E%3C/svg%3E");
+}
+
+.hero__badge {
+    position: relative;
+    z-index: 1;
+    background: rgba(212, 175, 55, 0.14);
+    color: #F0D58C;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    box-shadow: none;
+}
+
+.hero__title {
+    position: relative;
+    z-index: 1;
+    font-size: clamp(2rem, 4.2vw, 3.1rem);
+    font-weight: 800;
+    color: #FAF6EE;
+}
+
+.hero__subtitle {
+    position: relative;
+    z-index: 1;
+    color: rgba(250, 246, 238, 0.86);
+    max-width: 680px;
+}
+
+.hero__ayah {
+    position: relative;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(212, 175, 55, 0.28);
+    border-inline-start: 3px solid #D4AF37;
+    border-radius: 14px;
+    padding-block: var(--space-md);
+    padding-inline: var(--space-lg);
+}
+
+.hero__ayah p {
+    font-family: 'Amiri', var(--font-quran);
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+    color: #FAF6EE;
+}
+
+.hero__ayah cite {
+    color: #E5C573;
+}
+
+.hero__actions {
+    position: relative;
+    z-index: 1;
+}
+
+.hero .btn-primary {
+    background: #D4AF37;
+    color: #071D18;
+    border-color: #D4AF37;
+    font-weight: 700;
+}
+
+.hero .btn-primary:hover {
+    background: #E2BE4C;
+    color: #071D18;
+    border-color: #E2BE4C;
+}
+
+.hero .btn-secondary {
+    background: transparent;
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.hero .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #FFFFFF;
+    color: #FFFFFF;
+}
+
+.hero__trust-strip {
+    position: relative;
+    z-index: 1;
+    color: rgba(250, 246, 238, 0.72);
+}
+
+.hero__trust-sep {
+    color: rgba(212, 175, 55, 0.45);
+}
+
+/* How It Works - Balanced 3-Column Editorial Cards */
+.how-it-works .site-container {
+    max-width: 1100px;
+}
+
+.how-it-works .step {
+    background: #FFFFFF;
+    border: 1px solid #E5DDD0;
+    border-block-start: 3px solid #0E352C;
+    text-align: start;
+    align-items: flex-start;
+}
+
+.how-it-works .step__icon {
+    background: rgba(14, 53, 44, 0.08);
+    color: #0E352C;
+}
+
+/* Daily Rhythm & Feature Card */
+.daily-rhythm__dates,
+#dailyChangeLine {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    background: #FFFFFF;
+    border: 1px solid #E5DDD0;
+    border-radius: 999px;
+    padding-block: 0.45rem;
+    padding-inline: 1.15rem;
+}
+
+#dailyFeatureCard {
+    background: #FFFFFF;
+    border: 1px solid #E5DDD0;
+    border-block-start: 3px solid #D4AF37;
+    border-radius: 16px;
+    box-shadow: var(--shadow-soft);
+}
+
+#dailyFeatureText {
+    font-family: 'Amiri', var(--font-quran);
+    font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+    line-height: 1.95;
+    color: #1E1B18;
+}
+
+/* Form Section Polish */
+.submission-form {
+    max-width: 780px;
+    margin-inline: auto;
+}
+
+.form-trust-banner {
+    max-width: 780px;
+    background: rgba(14, 53, 44, 0.05);
+    border: 1px solid rgba(14, 53, 44, 0.14);
+    border-inline-start: 3px solid #0E352C;
+}
+
+#submit-btn {
+    background: #0E352C;
+    border-color: #0E352C;
+    color: #FFFFFF;
+}
+
+#submit-btn:hover {
+    background: #154A3E;
+    border-color: #154A3E;
+}
