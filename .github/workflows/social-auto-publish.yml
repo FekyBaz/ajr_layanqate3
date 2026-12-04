@@ -18,6 +18,18 @@ on:
           - submission
           - memory
           - martyr
+      template:
+        description: 'Optional poster template override'
+        type: choice
+        default: ''
+        options:
+          - ''
+          - emerald-star
+          - mihrab-gold
+          - parchment-noor
+          - midnight-royal
+          - olive-classic
+          - burgundy-heritage
 
 permissions:
   contents: read
@@ -42,6 +54,7 @@ jobs:
         env:
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
           CONTENT_SOURCE: ${{ github.event_name == 'workflow_dispatch' && inputs.content_source || 'auto' }}
+          POSTER_TEMPLATE: ${{ github.event_name == 'workflow_dispatch' && inputs.template || '' }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
