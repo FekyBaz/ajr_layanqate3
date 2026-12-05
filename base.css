@@ -30,37 +30,45 @@
     --shadow-md: var(--shadow-card);
     --shadow-lg: var(--shadow-soft);
 
-    /* Quiet Islamic Editorial Palette (Paper & Warm Ink) */
-    --color-bg: #f9f7f2;
-    --color-surface: #ffffff;
-    --color-surface-subtle: #fcfbfa;
-    --color-muted: #f2eee6;
-    
-    --color-text-primary: #1e1b18;
-    --color-text-secondary: #524a42;
-    --color-text-muted: #7d7266;
+    /* Mamluk Mishkat Night Palette (Single Source of Truth) */
+    --color-bg: #07090f;
+    --color-bg-deep: #05070c;
+    --color-surface: #0f141f;
+    --color-surface-elevated: #161e2e;
+    --color-surface-subtle: #121826;
+    --color-muted: #121826;
+
+    --color-text-primary: #f5f0e6;
+    --color-text-secondary: #b8c0ce;
+    --color-text-muted: #8b95a7;
 
     --color-bg-primary: var(--color-bg);
-    --color-bg-secondary: #f2ede4;
-    --color-bg-accent: #eae3d6;
+    --color-bg-secondary: #0b0f18;
+    --color-bg-accent: #161e2e;
 
-    /* Restrained, dignified deep moss / forest green accent */
-    --color-accent: #2c4c3b;
-    --color-accent-primary: #2c4c3b;
-    --color-accent-hover: #1f382a;
-    --color-accent-light: rgba(44, 76, 59, 0.08);
+    /* Mamluk Gold & Mishkat Glow */
+    --color-gold: #d4a853;
+    --color-gold-bright: #f2d28b;
+    --color-gold-soft: rgba(212, 168, 83, 0.14);
+    --color-amber-glow: rgba(232, 157, 60, 0.2);
+    --color-beam-cool: rgba(74, 130, 210, 0.12);
 
-    /* Muted antiquarian gold for sacred quotation accents */
-    --color-gold: #9e7d47;
-    --color-gold-soft: #f4ecdf;
-    
-    /* Fine-line editorial borders */
-    --color-border: #e2dad0;
-    --color-border-subtle: #ece5dc;
-    --color-border-focus: #2c4c3b;
-    
-    --color-error: #9b2c2c;
-    --color-success: #246945;
+    --color-accent: #d4a853;
+    --color-accent-primary: #d4a853;
+    --color-accent-hover: #e5be6d;
+    --color-accent-light: rgba(212, 168, 83, 0.14);
+
+    /* Hairline Gold Editorial Borders & Shadows */
+    --color-border: rgba(212, 168, 83, 0.22);
+    --color-border-strong: rgba(212, 168, 83, 0.42);
+    --color-border-subtle: rgba(212, 168, 83, 0.12);
+    --color-border-focus: #d4a853;
+
+    --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(242, 210, 139, 0.08);
+    --shadow-glow: 0 0 28px rgba(212, 168, 83, 0.16);
+
+    --color-error: #f87171;
+    --color-success: #4ade80;
 
     /* Typography: Distinct roles for sacred text, headings, and interface */
     --font-primary: 'Noto Naskh Arabic', 'Amiri', 'Traditional Arabic', serif;
@@ -400,4 +408,81 @@ p {
 .nav-brand {
     color: #0E352C;
     font-weight: 800;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Mamluk Mishkat Night Unified Components (Phase 1)
+   ═══════════════════════════════════════════════════════════════════════════ */
+.site-header,
+.header {
+    background: rgba(7, 9, 15, 0.86);
+    backdrop-filter: blur(14px);
+    border-block-end: 1px solid var(--color-border);
+}
+
+.site-brand,
+.site-header__brand,
+.nav-brand {
+    color: var(--color-gold-bright);
+    font-family: 'Amiri', var(--font-display);
+    font-weight: 700;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #d4a853, #e8c474);
+    color: #07090f;
+    border: 1px solid var(--color-gold-bright);
+    font-weight: 700;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #e5be6d, #f2d28b);
+    color: #07090f;
+    box-shadow: var(--shadow-glow);
+}
+
+.btn-secondary {
+    background: rgba(212, 168, 83, 0.08);
+    border: 1px solid var(--color-border-strong);
+    color: var(--color-text-primary);
+}
+
+.btn-secondary:hover {
+    background: var(--color-gold-soft);
+    border-color: var(--color-gold-bright);
+    color: var(--color-gold-bright);
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--color-gold-bright);
+    border: 1px solid transparent;
+}
+
+.btn-ghost:hover {
+    background: var(--color-gold-soft);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="url"],
+input[type="search"],
+textarea,
+select {
+    background: #0b0f18;
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--color-text-muted);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--color-gold);
+    box-shadow: 0 0 0 3px rgba(212, 168, 83, 0.22);
+    outline: none;
 }
