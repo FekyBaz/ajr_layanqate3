@@ -919,3 +919,209 @@
     border-color: #E5C573;
     color: #E5C573;
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Mamluk Mishkat Night — Homepage Overhaul (Phase 1)
+   ═══════════════════════════════════════════════════════════════════════════ */
+body {
+    background-color: var(--color-bg);
+    background-image:
+        radial-gradient(1px 1px at 15% 22%, rgba(242, 210, 139, 0.28), transparent),
+        radial-gradient(1px 1px at 42% 12%, rgba(245, 240, 230, 0.22), transparent),
+        radial-gradient(1.5px 1.5px at 78% 18%, rgba(212, 168, 83, 0.25), transparent),
+        radial-gradient(1px 1px at 88% 45%, rgba(245, 240, 230, 0.18), transparent),
+        radial-gradient(1px 1px at 26% 68%, rgba(242, 210, 139, 0.2), transparent),
+        radial-gradient(1.5px 1.5px at 64% 82%, rgba(212, 168, 83, 0.18), transparent);
+    color: var(--color-text-primary);
+}
+
+/* Mamluk Sanctuary Hero */
+.hero {
+    background: transparent;
+    border-block-end: none;
+}
+
+.hero .site-container {
+    max-width: 1140px;
+    background:
+        radial-gradient(circle at 50% 0%, var(--color-amber-glow), transparent 52%),
+        radial-gradient(ellipse at 18% 20%, var(--color-beam-cool), transparent 50%),
+        linear-gradient(160deg, #0d1322 0%, #090d17 60%, #111521 100%);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-card);
+}
+
+.hero .site-container::before {
+    opacity: 0.18;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='420' viewBox='0 0 900 420'%3E%3Cg fill='none' stroke='%23d4a853' stroke-width='1.2'%3E%3Cpath d='M90 420 V190 Q90 80 180 40 Q270 80 270 190 V420'/%3E%3Cpath d='M360 420 V170 Q360 50 450 15 Q540 50 540 170 V420'/%3E%3Cpath d='M630 420 V190 Q630 80 720 40 Q810 80 810 190 V420'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: cover;
+}
+
+.hero__badge {
+    background: var(--color-gold-soft);
+    color: var(--color-gold-bright);
+    border: 1px solid var(--color-border-strong);
+}
+
+.hero__title {
+    font-size: clamp(2.1rem, 4.4vw, 3.3rem);
+    color: var(--color-text-primary);
+}
+
+.hero__subtitle {
+    color: var(--color-text-secondary);
+}
+
+.hero__ayah {
+    background: rgba(15, 20, 31, 0.72);
+    border: 1px solid var(--color-border);
+    border-inline-start: 3px solid var(--color-gold);
+}
+
+.hero__ayah p {
+    color: var(--color-text-primary);
+}
+
+.hero__ayah cite {
+    color: var(--color-gold-bright);
+}
+
+.hero .btn-primary {
+    background: linear-gradient(135deg, #d4a853, #e8c474);
+    color: #07090f;
+    border-color: var(--color-gold-bright);
+}
+
+.hero .btn-primary:hover {
+    background: linear-gradient(135deg, #e5be6d, #f2d28b);
+    color: #07090f;
+}
+
+.hero .btn-secondary {
+    background: rgba(212, 168, 83, 0.08);
+    border: 1px solid var(--color-border-strong);
+    color: var(--color-text-primary);
+}
+
+.hero .btn-secondary:hover {
+    background: var(--color-gold-soft);
+    border-color: var(--color-gold-bright);
+    color: var(--color-gold-bright);
+}
+
+.hero__trust-strip {
+    color: var(--color-text-muted);
+}
+
+/* Obsidian Glass Sections & Cards */
+.how-it-works,
+.form-section,
+.community-preview,
+.adhkar-callout,
+.martyrs-preview,
+.recent-memories,
+.project-share {
+    background: transparent;
+    border-color: var(--color-border-subtle);
+}
+
+.how-it-works .step,
+#dailyFeatureCard,
+.submission-form,
+#communityPreviewList .card,
+.community-card,
+.poster-card,
+.adhkar-callout .card,
+.martyrs-preview .card,
+#recent-memories .card,
+#project-share {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-card);
+    color: var(--color-text-primary);
+}
+
+.how-it-works .step {
+    border-block-start: 3px solid var(--color-gold);
+}
+
+.how-it-works .step__icon {
+    background: var(--color-gold-soft);
+    color: var(--color-gold-bright);
+}
+
+#dailyChangeLine {
+    background: var(--color-surface-elevated);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+}
+
+#dailyFeatureCard {
+    border-block-start: 3px solid var(--color-gold);
+}
+
+#dailyFeatureText {
+    color: var(--color-text-primary);
+}
+
+.form-trust-banner {
+    background: var(--color-surface-elevated);
+    border: 1px solid var(--color-border);
+    border-inline-start: 3px solid var(--color-gold);
+}
+
+#submit-btn {
+    background: linear-gradient(135deg, #d4a853, #e8c474);
+    border-color: var(--color-gold-bright);
+    color: #07090f;
+}
+
+#submit-btn:hover {
+    background: linear-gradient(135deg, #e5be6d, #f2d28b);
+    color: #07090f;
+}
+
+#homePostersGrid a,
+.poster-card__cta,
+.recent-memories__cta,
+.project-share__actions button,
+.project-share__actions a {
+    background: rgba(212, 168, 83, 0.08);
+    border: 1px solid var(--color-border-strong);
+    color: var(--color-text-primary);
+}
+
+#homePostersGrid a:hover,
+.poster-card__cta:hover,
+.recent-memories__cta:hover,
+.project-share__actions button:hover,
+.project-share__actions a:hover {
+    background: var(--color-gold-soft);
+    border-color: var(--color-gold-bright);
+    color: var(--color-gold-bright);
+}
+
+.recent-memories__cta--primary,
+.martyrs-preview .btn-primary,
+.martyrs-callout .btn-primary,
+#project-share .btn-primary {
+    background: linear-gradient(135deg, #d4a853, #e8c474);
+    border-color: var(--color-gold-bright);
+    color: #07090f;
+}
+
+.recent-memories__cta--primary:hover,
+.martyrs-preview .btn-primary:hover,
+.martyrs-callout .btn-primary:hover,
+#project-share .btn-primary:hover {
+    background: linear-gradient(135deg, #e5be6d, #f2d28b);
+    color: #07090f;
+}
+
+.footer {
+    background: var(--color-bg-deep);
+    border-block-start: 1px solid var(--color-border);
+    color: var(--color-text-primary);
+}
