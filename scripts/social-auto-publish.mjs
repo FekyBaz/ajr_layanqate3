@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { createClient } from '@supabase/supabase-js';
 
 export const TEMPLATE_IDS = [
+    'mamluk-mishkat',
     'emerald-star',
     'mihrab-gold',
     'parchment-noor',

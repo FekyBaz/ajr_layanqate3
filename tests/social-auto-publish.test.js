@@ -45,8 +45,8 @@ test('buildPostCopy formats submission, memory, and martyr copy with links', () 
     assert.equal(martyr.link, 'https://ajr-layanqate3.vercel.app/martyrs');
 });
 
-test('pickTemplateId cycles through the 6 poster templates and supports override', () => {
-    const valid = ['emerald-star', 'mihrab-gold', 'parchment-noor', 'midnight-royal', 'olive-classic', 'burgundy-heritage'];
+test('pickTemplateId cycles through the 7 poster templates and supports override', () => {
+    const valid = ['mamluk-mishkat', 'emerald-star', 'mihrab-gold', 'parchment-noor', 'midnight-royal', 'olive-classic', 'burgundy-heritage'];
     const id = pickTemplateId(new Date('2026-12-04T07:00:00Z'), { id: 'abc-123', post_count: 2 });
     assert.ok(valid.includes(id));
     assert.equal(pickTemplateId(new Date(), {}, 'mihrab-gold'), 'mihrab-gold');

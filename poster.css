@@ -774,3 +774,29 @@ body.poster-page-root .btn-primary:hover {
         inset-block-start: 5rem;
     }
 }
+
+/* Mamluk Mishkat Night — Poster Studio Unification */
+.poster-page,
+.studio-layout {
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+}
+
+.studio-sidebar,
+.studio-controls {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-card);
+}
+
+.studio-tab.is-active,
+.preset-chip:hover {
+    background: var(--color-gold);
+    color: #07090f;
+}
+
+.preset-chip {
+    background: var(--color-gold-soft);
+    color: var(--color-gold-bright);
+    border-color: var(--color-border-strong);
+}

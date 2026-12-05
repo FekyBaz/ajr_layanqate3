@@ -4,6 +4,7 @@ import { THEMES, ThemeManager } from '../poster/ThemeManager.js';
 import { TemplateSystem } from '../poster/TemplateSystem.js';
 
 const EXPECTED_IDS = [
+    'mamluk-mishkat',
     'emerald-star',
     'mihrab-gold',
     'burgundy-heritage',
@@ -12,9 +13,9 @@ const EXPECTED_IDS = [
     'olive-classic'
 ];
 
-test('TemplateSystem provides all 6 luxury Islamic editorial templates', () => {
+test('TemplateSystem provides all 7 luxury Islamic editorial templates', () => {
     const templates = TemplateSystem.getTemplates();
-    assert.equal(templates.length, 6);
+    assert.equal(templates.length, 7);
     assert.deepEqual(templates.map((t) => t.id), EXPECTED_IDS);
 });
 

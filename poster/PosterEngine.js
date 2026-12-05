@@ -22,7 +22,7 @@ export class PosterEngine {
         BackgroundSystem.getThemeImage('poster/premium-gold-bg.png');
 
         // 1. Initialize State Parameters
-        this.activeThemeId = 'emerald-star';
+        this.activeThemeId = 'mamluk-mishkat';
         this.ratio = 'square';
         this.fontSizeSliderValue = 38;
         this.text = '';

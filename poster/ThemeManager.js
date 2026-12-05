@@ -4,6 +4,22 @@
  */
 
 export const THEMES = {
+    'mamluk-mishkat': {
+        id: 'mamluk-mishkat',
+        name: 'المشكاة المملوكية',
+        bgGradient: ['#07090f', '#0e1422'],
+        archStyle: 'mihrab',
+        fontColor: '#f5f0e6',
+        accentColor: '#d4a853',
+        secondaryColor: '#f2d28b',
+        shadowColor: 'rgba(0, 0, 0, 0.65)',
+        particleColor: 'rgba(242, 210, 139, 0.34)',
+        particleCount: 28,
+        fontFamily: 'Amiri',
+        lineHeight: 1.75,
+        glowIntensity: 0.2,
+        defaultFontSize: 40
+    },
     'emerald-star': {
         id: 'emerald-star',
         name: 'نجمة الزمرد',
@@ -104,7 +120,7 @@ export const THEMES = {
 
 export class ThemeManager {
     static getTheme(id) {
-        return THEMES[id] || THEMES['emerald-star'];
+        return THEMES[id] || THEMES['mamluk-mishkat'];
     }
 
     static getAllThemes() {

@@ -31,3 +31,9 @@
     color: #3E7B5C;
     font-weight: 700;
 }
+
+/* Mamluk Mishkat Night — Offline Unification */
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+}
