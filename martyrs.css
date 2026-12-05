@@ -175,3 +175,24 @@ body {
 .martyrs-back {
     text-decoration: none;
 }
+
+/* Mamluk Mishkat Night — Martyrs Unification */
+.martyrs-page {
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+}
+
+.martyrs-nav {
+    background: rgba(7, 9, 15, 0.86);
+    backdrop-filter: blur(14px);
+    border-block-end: 1px solid var(--color-border);
+}
+
+.martyr-card,
+.stats-card,
+.chart-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-card);
+    color: var(--color-text-primary);
+}

@@ -1109,3 +1109,29 @@ body.community-focus-mode .tree-card {
     color: #3E7B5C;
     text-decoration: none;
 }
+
+/* Mamluk Mishkat Night — Community & Memories Unification */
+.community-body,
+.community-page,
+.memories-page {
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+}
+
+.community-nav {
+    background: rgba(7, 9, 15, 0.86);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.community-card,
+.memory-card-item,
+.memories-card,
+.filter-bar,
+.stats-bar {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-card);
+    color: var(--color-text-primary);
+}

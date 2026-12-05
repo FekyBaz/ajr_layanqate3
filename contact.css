@@ -160,3 +160,16 @@
 .contact-required {
     color: var(--color-error);
 }
+
+/* Mamluk Mishkat Night — Contact & Offline Unification */
+.contact-page,
+.contact-card {
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+}
+
+.contact-form-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-card);
+}

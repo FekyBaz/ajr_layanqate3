@@ -27,6 +27,7 @@ on:
         default: ''
         options:
           - ''
+          - mamluk-mishkat
           - emerald-star
           - mihrab-gold
           - parchment-noor

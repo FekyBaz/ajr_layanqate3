@@ -9,6 +9,12 @@ export class TemplateSystem {
     static getTemplates() {
         return [
             {
+                id: 'mamluk-mishkat',
+                name: 'المشكاة المملوكية',
+                subtitle: 'ليل مخملي عميق مع قوس مملوكي ذهبي ووهج مشكاة دافئ',
+                theme: ThemeManager.getTheme('mamluk-mishkat')
+            },
+            {
                 id: 'emerald-star',
                 name: 'نجمة الزمرد',
                 subtitle: 'زمردي داكن مع نقشة هندسية وإطار ذهبي مزدوج',
