@@ -2,10 +2,10 @@ name: Social Auto-Publish
 
 on:
   schedule:
-    - cron: '0 17 * * 0,2'    # Sun & Tue: 7:00-8:30 PM Cairo (with 0-90m jitter)
-    - cron: '0 18 * * 1,3'    # Mon (Memories) & Wed: 8:00-9:30 PM Cairo
-    - cron: '30 18 * * 4,6'   # Thu (Gaza Martyrs) & Sat: 8:30-10:00 PM Cairo
-    - cron: '30 12 * * 5'     # Fri: 2:30-4:00 PM Cairo (post-Jumu'ah / Asr window)
+    - cron: '13 16 * * 0,2'    # Sun & Tue: 6:13 PM winter / 7:13 PM summer Cairo (+ 0-45m jitter)
+    - cron: '17 17 * * 1,3'    # Mon (Memories) & Wed: 7:17 PM winter / 8:17 PM summer Cairo (+ 0-45m jitter)
+    - cron: '23 17 * * 4,6'    # Thu (Gaza Martyrs) & Sat: 7:23 PM winter / 8:23 PM summer Cairo (+ 0-45m jitter)
+    - cron: '19 12 * * 5'      # Fri: 2:19 PM winter / 3:19 PM summer Cairo (post-Jumu'ah)
   workflow_dispatch:
     inputs:
       dry_run:
@@ -41,7 +41,7 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 110
+    timeout-minutes: 70
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7

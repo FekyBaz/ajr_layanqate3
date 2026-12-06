@@ -19,6 +19,31 @@ const SITE_URL = 'https://ajr-layanqate3.vercel.app';
 const MARTYRS_API_URL = 'https://data.techforpalestine.org/api/v3/killed-in-gaza.min.json';
 const STORAGE_BUCKET = 'social-posters';
 const STORAGE_PATH = 'latest.jpg';
+const MAX_JITTER_MINUTES = 45;
+
+export function getCairoHour(date = new Date()) {
+    const formatted = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Africa/Cairo',
+        hour: 'numeric',
+        hour12: false
+    }).format(date);
+    const hour = Number(formatted);
+    return hour === 24 ? 0 : hour;
+}
+
+export function isCairoQuietHour(date = new Date()) {
+    const hour = getCairoHour(date);
+    return hour >= 23 || hour < 8;
+}
+
+function formatCairoTime(date = new Date()) {
+    return new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Africa/Cairo',
+        dateStyle: 'short',
+        timeStyle: 'medium',
+        hour12: false
+    }).format(date);
+}
 
 const MIME_TYPES = {
     '.html': 'text/html; charset=utf-8',
@@ -453,10 +478,20 @@ async function main() {
     const contentSource = process.env.CONTENT_SOURCE || 'auto';
     const eventName = process.env.GITHUB_EVENT_NAME || '';
 
+    console.log(`[Time] Africa/Cairo start time: ${formatCairoTime(new Date())}`);
+
     if (eventName === 'schedule' && !dryRun) {
-        const jitterMs = Math.floor(Math.random() * 90 * 60 * 1000);
+        if (isCairoQuietHour(new Date())) {
+            console.log(`[QuietHours] Skipping scheduled publish during Africa/Cairo quiet hours (23:00-08:00): ${formatCairoTime(new Date())}`);
+            return;
+        }
+        const jitterMs = Math.floor(Math.random() * MAX_JITTER_MINUTES * 60 * 1000);
         console.log(`[Jitter] Waiting ${Math.round(jitterMs / 60000)} minutes before publishing...`);
         await sleep(jitterMs);
+        if (isCairoQuietHour(new Date())) {
+            console.log(`[QuietHours] Skipping scheduled publish after jitter during Africa/Cairo quiet hours: ${formatCairoTime(new Date())}`);
+            return;
+        }
     }
 
     const supabaseUrl = process.env.SUPABASE_URL;
@@ -508,6 +543,7 @@ async function main() {
         return;
     }
 
+    console.log(`[Time] Africa/Cairo publish time: ${formatCairoTime(new Date())}`);
     let anySuccess = false;
     for (const [name, fn] of [
         ['Facebook', () => publishToFacebook(cardBuffer, copy)],
