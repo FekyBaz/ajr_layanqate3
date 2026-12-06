@@ -7,7 +7,8 @@ import {
     pickTemplateId,
     selectFairRotationItem,
     selectDailyMartyr,
-    buildPostCopy
+    buildPostCopy,
+    isCairoQuietHour
 } from '../scripts/social-auto-publish.mjs';
 
 test('pickDailyContentType routes Monday to memory, Thursday to martyr, and other days to submission', () => {
@@ -55,4 +56,13 @@ test('pickTemplateId cycles through the 7 poster templates and supports override
 test('social-auto-publish.mjs never sets submission status to Posted', async () => {
     const src = await fs.readFile(path.resolve(process.cwd(), 'scripts/social-auto-publish.mjs'), 'utf8');
     assert.equal(/status\s*:\s*['"]Posted['"]/i.test(src), false);
+});
+
+test('isCairoQuietHour blocks 23:00-07:59 Africa/Cairo and allows daytime/evening', () => {
+    // 00:30 UTC = 02:30 Cairo (winter UTC+2) -> quiet
+    assert.equal(isCairoQuietHour(new Date('2026-12-06T00:30:00Z')), true);
+    // 21:30 UTC = 23:30 Cairo (winter UTC+2) -> quiet
+    assert.equal(isCairoQuietHour(new Date('2026-12-06T21:30:00Z')), true);
+    // 17:23 UTC = 19:23 Cairo (winter UTC+2) -> allowed
+    assert.equal(isCairoQuietHour(new Date('2026-12-06T17:23:00Z')), false);
 });
