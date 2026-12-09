@@ -55,7 +55,7 @@ test('pickTemplateId cycles through the 7 poster templates and supports override
 
 test('social-auto-publish.mjs never sets submission status to Posted', async () => {
     const src = await fs.readFile(path.resolve(process.cwd(), 'scripts/social-auto-publish.mjs'), 'utf8');
-    assert.equal(/status\\s*:\\s*['"]Posted['"]/i.test(src), false);
+    assert.equal(/status\s*:\s*['"]Posted['"]/i.test(src), false);
 });
 
 test('isCairoQuietHour blocks 23:00-07:59 Africa/Cairo and allows daytime/evening', () => {
@@ -66,18 +66,17 @@ test('isCairoQuietHour blocks 23:00-07:59 Africa/Cairo and allows daytime/evenin
 
 test('all scheduled cron starts are outside Cairo quiet hours in winter and summer', async () => {
     const workflow = await fs.readFile(path.resolve(process.cwd(), '.github/workflows/social-auto-publish.yml'), 'utf8');
-    const cronLines = workflow.split(/\\r?\\n/).filter((line) => /^\\s*- cron:/.test(line));
+    const cronLines = workflow.split(/\r?\n/).filter((line) => /^\s*- cron:/.test(line));
     assert.equal(cronLines.length, 4, 'expected four schedule entries');
 
     for (const line of cronLines) {
-        const match = line.match(/cron:\\s*['"]?(\\d+)\\s+(\\d+)\\s+\\*\\s+\\*\\s+([0-6,]+)['"]?/);
+        const match = line.match(/cron:\s*['"]?(\d+)\s+(\d+)\s+\*\s+\*\s+([0-6,]+)['"]?/);
         assert.ok(match, `could not parse schedule: ${line}`);
         const utcMinute = Number(match[1]);
         const utcHour = Number(match[2]);
         const utcDays = match[3].split(',').map(Number);
 
         for (const day of utcDays) {
-            // Test both Cairo UTC offsets used by the winter/summer schedule.
             for (const offsetHours of [2, 3]) {
                 const cairoHour = (utcHour + offsetHours) % 24;
                 assert.ok(
