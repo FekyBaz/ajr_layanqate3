@@ -59,10 +59,31 @@ test('social-auto-publish.mjs never sets submission status to Posted', async () 
 });
 
 test('isCairoQuietHour blocks 23:00-07:59 Africa/Cairo and allows daytime/evening', () => {
-    // 00:30 UTC = 02:30 Cairo (winter UTC+2) -> quiet
     assert.equal(isCairoQuietHour(new Date('2026-12-06T00:30:00Z')), true);
-    // 21:30 UTC = 23:30 Cairo (winter UTC+2) -> quiet
     assert.equal(isCairoQuietHour(new Date('2026-12-06T21:30:00Z')), true);
-    // 17:23 UTC = 19:23 Cairo (winter UTC+2) -> allowed
     assert.equal(isCairoQuietHour(new Date('2026-12-06T17:23:00Z')), false);
+});
+
+test('all scheduled cron starts are outside Cairo quiet hours in winter and summer', async () => {
+    const workflow = await fs.readFile(path.resolve(process.cwd(), '.github/workflows/social-auto-publish.yml'), 'utf8');
+    const cronLines = workflow.split(/\r?\n/).filter((line) => /^\s*- cron:/.test(line));
+    assert.equal(cronLines.length, 4, 'expected four schedule entries');
+
+    for (const line of cronLines) {
+        const match = line.match(/cron:\s*['"]?(\d+)\s+(\d+)\s+\*\s+\*\s+([0-6,]+)['"]?/);
+        assert.ok(match, `could not parse schedule: ${line}`);
+        const utcMinute = Number(match[1]);
+        const utcHour = Number(match[2]);
+        const utcDays = match[3].split(',').map(Number);
+
+        for (const day of utcDays) {
+            for (const offsetHours of [2, 3]) {
+                const cairoHour = (utcHour + offsetHours) % 24;
+                assert.ok(
+                    cairoHour >= 8 && cairoHour < 23,
+                    `cron ${line.trim()} starts at quiet hour ${String(cairoHour).padStart(2, '0')}:${String(utcMinute).padStart(2, '0')} Cairo (UTC+${offsetHours}) on UTC day ${day}`
+                );
+            }
+        }
+    }
 });
