@@ -1,11 +1,13 @@
 name: Social Auto-Publish
 
 on:
+  # GitHub Actions cron uses UTC. Keep starts inside the Cairo daytime/evening window
+  # in both winter (UTC+2) and summer (UTC+3). Jitter is applied after this gate.
   schedule:
-    - cron: '13 16 * * 0,2'    # Sun & Tue: 6:13 PM winter / 7:13 PM summer Cairo (+ 0-45m jitter)
-    - cron: '17 17 * * 1,3'    # Mon (Memories) & Wed: 7:17 PM winter / 8:17 PM summer Cairo (+ 0-45m jitter)
-    - cron: '23 17 * * 4,6'    # Thu (Gaza Martyrs) & Sat: 7:23 PM winter / 8:23 PM summer Cairo (+ 0-45m jitter)
-    - cron: '19 12 * * 5'      # Fri: 2:19 PM winter / 3:19 PM summer Cairo (post-Jumu'ah)
+    - cron: '13 16 * * 0,2'    # Sun & Tue: 6:13 PM winter / 7:13 PM summer Cairo
+    - cron: '17 16 * * 1,3'    # Mon (Memories) & Wed: 6:17 PM winter / 7:17 PM summer Cairo
+    - cron: '23 16 * * 4,6'    # Thu (Gaza Martyrs) & Sat: 6:23 PM winter / 7:23 PM summer Cairo
+    - cron: '19 12 * * 5'      # Fri: 2:19 PM winter / 3:19 PM summer Cairo
   workflow_dispatch:
     inputs:
       dry_run:
