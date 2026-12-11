@@ -46,7 +46,7 @@ export async function sendTelegramNotification(submission) {
 
             // Format a beautiful spiritual HTML post matching the Telegram channel style
             // Site link follows FRONTEND_URL (canonical domain), not a hardcoded preview host.
-            const siteLink = (config.frontendUrl || 'https://ajr-la-yanqati.com').replace(/\/+$/, '');
+            const siteLink = (config.frontendUrl || 'https://ajr-layanqate3.vercel.app').replace(/\/+$/, '');
             const messageText = 
 `<b>مشاركة جديدة من المجتمع</b>
 

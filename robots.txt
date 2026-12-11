@@ -13,4 +13,4 @@ Disallow: /api/
 # Block design prototypes (experiments, not indexed)
 Disallow: /prototypes/
 
-Sitemap: https://ajr-la-yanqati.com/sitemap.xml
+Sitemap: https://ajr-layanqate3.vercel.app/sitemap.xml
