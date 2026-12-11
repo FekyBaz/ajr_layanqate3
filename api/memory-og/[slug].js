@@ -55,27 +55,29 @@ async function fetchApprovedMemory(slug) {
     }
 }
 
+/**
+ * Replace the content attribute of one meta tag, in place.
+ *
+ * Each tag is matched on its own on purpose: memory.html's head is not a
+ * fixed block, and any tag added between them (og:image, og:image:alt,
+ * twitter:card, twitter:image) used to break a single contiguous-block
+ * regex silently, leaving the generic fallback tags in place for crawlers.
+ */
+function replaceMetaContent(html, selector, value) {
+    const pattern = new RegExp('<meta ' + selector + '[^>]*>');
+    return html.replace(pattern, '<meta ' + selector + ' content="' + escapeHtml(value) + '">');
+}
+
 function injectHead(html, pageUrl, title, description) {
-    const safeTitle = escapeHtml(title);
-    const safeDescription = escapeHtml(description);
     const safeUrl = escapeHtml(pageUrl);
     let out = html;
-    out = out.replace(/<title>[^<]*<\/title>/, '<title>' + safeTitle + '</title>');
-
-    const tags = '<meta property="og:title" content="' + safeTitle + '">' +
-        '\n    <meta property="og:description" content="' + safeDescription + '">' +
-        '\n    <meta property="og:url" content="' + safeUrl + '">' +
-        '\n    <meta name="twitter:title" content="' + safeTitle + '">' +
-        '\n    <meta name="twitter:description" content="' + safeDescription + '">';
-
-    out = out.replace(
-        /<meta property="og:title"[^>]*>\s*<meta property="og:description"[^>]*>\s*<meta property="og:url"[^>]*>\s*<meta name="twitter:title"[^>]*>\s*<meta name="twitter:description"[^>]*>/,
-        tags,
-    );
-    out = out.replace(
-        /<meta name="description" content="[^"]*">/,
-        '<meta name="description" content="' + safeDescription + '">',
-    );
+    out = out.replace(/<title>[^<]*<\/title>/, '<title>' + escapeHtml(title) + '</title>');
+    out = replaceMetaContent(out, 'property="og:title"', title);
+    out = replaceMetaContent(out, 'property="og:description"', description);
+    out = replaceMetaContent(out, 'property="og:url"', pageUrl);
+    out = replaceMetaContent(out, 'name="twitter:title"', title);
+    out = replaceMetaContent(out, 'name="twitter:description"', description);
+    out = replaceMetaContent(out, 'name="description"', description);
     out = out.replace(
         /<link rel="canonical" href="[^"]*">/,
         '<link rel="canonical" href="' + safeUrl + '">',
@@ -132,3 +134,5 @@ export default async function memoryOg(req, res) {
         res.end('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>أجر لا ينقطع</title><body>أجر لا ينقطع</body></html>');
     }
 }
+
+export { injectHead };
