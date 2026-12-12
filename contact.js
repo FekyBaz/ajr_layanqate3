@@ -70,7 +70,7 @@
 
         const email = emailInput.value.trim();
         if (email !== '' && !EMAIL_PATTERN.test(email)) {
-            setFieldError(emailInput, emailError, 'صيغة البريد الإلكتروني غير صحيحة');
+            setFieldError(emailInput, emailError, 'البريد الإلكتروني غير صحيح');
             firstInvalid = firstInvalid || emailInput;
         }
 
@@ -86,7 +86,7 @@
         }
 
         submitBtn.disabled = true;
-        submitBtn.textContent = 'جاري الإرسال...';
+        submitBtn.textContent = 'جارٍ الإرسال...';
 
         try {
             const response = await timedFetch(`${API_BASE}/api/contact`, {

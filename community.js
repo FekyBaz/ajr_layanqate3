@@ -227,7 +227,7 @@ function createCardTop(item, avgPostCount) {
     if (isTrending) {
         const trendingBadge = document.createElement('span');
         trendingBadge.className = 'trending-badge';
-        trendingBadge.textContent = 'مختارات متداولة';
+        trendingBadge.textContent = 'الأكثر تداولًا';
         top.appendChild(trendingBadge);
     }
 
@@ -274,7 +274,7 @@ function createCard(item, avgPostCount = 0) {
     const shares = document.createElement('p');
     shares.className = 'shares';
     shares.dataset.shareCountId = String(item.id);
-    shares.textContent = `تمت المشاركة ${formatNumber(item.post_count)} مرة`;
+    shares.textContent = `المشاركات: ${formatNumber(item.post_count)}`;
     meta.appendChild(shares);
 
     card.appendChild(meta);
@@ -294,7 +294,7 @@ function createCard(item, avgPostCount = 0) {
     posterButton.className = 'poster-btn btn';
     posterButton.href = `/poster?text=${encodeURIComponent(resolveMessage(item))}&type=${encodeURIComponent(item.content_type || 'dhikr')}`;
     posterButton.innerHTML = 'تصميم بطاقة';
-    posterButton.title = 'تحويل هذا الذكر إلى لوحة فنية ومشاركته كصدقة جارية';
+    posterButton.title = 'اجعل هذا الذكر بطاقة وشاركها';
     actions.appendChild(posterButton);
 
     const correctionButton = document.createElement('button');
@@ -556,12 +556,12 @@ function incrementLocalShareMetrics(submissionId) {
     item.post_count = Math.max(Number(item.post_count) || 0, 0) + 1;
 
     document.querySelectorAll(`[data-share-count-id="${CSS.escape(normalizedId)}"]`).forEach((element) => {
-        element.textContent = `تمت المشاركة ${formatNumber(item.post_count)} مرة`;
+        element.textContent = `المشاركات: ${formatNumber(item.post_count)}`;
     });
 
     state.stats.totalPostCount = Math.max(Number(state.stats.totalPostCount) || 0, 0) + 1;
     if (elements.totalSharesCount) {
-        elements.totalSharesCount.textContent = `تم نشر الأذكار ${formatNumber(state.stats.totalPostCount)} مرة`;
+        elements.totalSharesCount.textContent = `${formatNumber(state.stats.totalPostCount)}`;
     }
 
     // Trigger dynamic Tree of Goodness growth + shooting particle effect
@@ -797,10 +797,10 @@ function renderStats(stats = {}, pagination = {}) {
     state.stats.totalPostCount = totalShares;
 
     if (elements.approvedCount) {
-        elements.approvedCount.textContent = `${formatNumber(totalApproved)} مشاركة معتمدة`;
+        elements.approvedCount.textContent = `${formatNumber(totalApproved)}`;
     }
     if (elements.totalSharesCount) {
-        elements.totalSharesCount.textContent = `تم نشر الأذكار ${formatNumber(totalShares)} مرة`;
+        elements.totalSharesCount.textContent = `${formatNumber(totalShares)}`;
     }
     if (elements.mobileApprovedCount) {
         elements.mobileApprovedCount.textContent = `${formatNumber(totalApproved)} مشاركة`;
@@ -843,7 +843,7 @@ function renderResponse(result) {
             return;
         }
 
-        elements.stateMessage.textContent = 'جارٍ إعادة ضبط الصفحة تلقائيًا...';
+        elements.stateMessage.textContent = 'جارٍ تحديث الصفحة...';
         elements.pagination.hidden = true;
         return;
     }
@@ -1058,7 +1058,7 @@ function setupFeedbackForm() {
         
         // Dynamic spiritual start toast
         const spiritualStarts = [
-            'جاري إرسال مقترحكم... نسأل الله القبول والتوفيق',
+            'جارٍ إرسال مقترحكم... نسأل الله القبول والتوفيق',
             'في طريق الإرسال... شكر الله سعيكم الطيب',
             'يرسل الآن... نسأل الله النفع واليسر'
         ];
@@ -1119,7 +1119,7 @@ function setupFeedbackForm() {
             console.error('[Feedback] failed to send', err);
             submitBtn.disabled = false;
             
-            elements.shareToast.textContent = 'حدث خطأ غير متوقع أثناء الإرسال، نسأل الله التيسير.';
+            elements.shareToast.textContent = 'تعذر الإرسال، جرّب مرة أخرى.';
             showToast();
         }
     });
@@ -1248,7 +1248,7 @@ function initCorrectionModal() {
                 setCorrectionStatus(result.message || 'تعذر إرسال اقتراح التصحيح. يرجى المحاولة لاحقًا.', true);
                 return;
             }
-            setCorrectionStatus('تم استلام اقتراح التصحيح بنجاح، وسيتم مراجعته من قِبل الإدارة.', false);
+            setCorrectionStatus('وصلنا اقتراحك، وستراجعه الإدارة.', false);
             setTimeout(() => {
                 closeCorrectionModal();
             }, 1400);

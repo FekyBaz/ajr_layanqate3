@@ -242,7 +242,7 @@ export class PosterEngine {
         // Download Action
         this.downloadBtn.addEventListener('click', async () => {
             try {
-                this.setLoadingState(true, 'جاري تصدير الملف الفني...');
+                this.setLoadingState(true, 'جارٍ تصدير الملف الفني...');
                 const theme = this.getCombinedTheme();
                 // Await the selected family so exports never bake fallback glyphs
                 await ensureFontFamilyLoaded(theme.fontFamily);
@@ -259,7 +259,7 @@ export class PosterEngine {
         // Share Action
         this.shareBtn.addEventListener('click', async () => {
             try {
-                this.setLoadingState(true, 'جاري تحضير اللوحة للمشاركة...');
+                this.setLoadingState(true, 'جارٍ تحضير اللوحة للمشاركة...');
                 const theme = this.getCombinedTheme();
                 await ensureFontFamilyLoaded(theme.fontFamily);
                 await ShareSystem.sharePoster(
