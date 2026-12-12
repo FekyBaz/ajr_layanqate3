@@ -1,3 +1,5 @@
+import { cssToken, cssColor } from '../tree/palette.js?v=20260523';
+
 let genderChart = null;
 let ageChart = null;
 let decadeChart = null;
@@ -62,9 +64,9 @@ export function renderChartsSection(container, stats) {
   if (ageChart) ageChart.destroy();
   if (decadeChart) decadeChart.destroy();
 
-  const accentPrimary = getThemeColor('--color-accent-primary', '#8c6a35');
-  const accentHover = getThemeColor('--color-accent-hover', '#74562b');
-  const gold = getThemeColor('--color-gold', '#c8a673');
+  const accentPrimary = getThemeColor('--color-accent-primary', cssToken('--color-gold', '#d4a853'));
+  const accentHover = getThemeColor('--color-accent-hover', cssToken('--color-gold', '#d4a853'));
+  const gold = getThemeColor('--color-gold', cssToken('--color-gold-bright', '#f2d28b'));
 
   genderChart = new Chart(genderCtx, {
     type: 'pie',

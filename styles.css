@@ -3277,7 +3277,13 @@ body.community-focus-mode .submission-message {
 
 @media (min-width: 640px) {
     .memories-grid {
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* An odd number of cards leaves the last one alone on its row: let it
+       span both columns instead of leaving a hole in the grid. */
+    .memories-grid > .memory-premium-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
     }
 }
 
@@ -3335,7 +3341,9 @@ body.community-focus-mode .submission-message {
 }
 
 .memory-premium-card__date {
-    color: var(--color-text-muted);
+    /* The muted token lands at 4.03:1 on the card surface; the secondary
+       token keeps the date quiet without dropping under 4.5:1. */
+    color: var(--color-text-secondary);
 }
 
 .memory-premium-card__body {
@@ -3352,7 +3360,9 @@ body.community-focus-mode .submission-message {
     font-weight: 700;
     color: var(--color-text-primary);
     margin: 0;
-    line-height: 1.3;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
 }
 
 .memory-premium-card__dua {

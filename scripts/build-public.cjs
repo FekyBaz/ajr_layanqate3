@@ -106,6 +106,7 @@ const PUBLIC_FILES = [
 
   'tree/GlowEffects.js',
   'tree/LeafSystem.js',
+  'tree/palette.js',
   'tree/RealtimeEngine.js',
   'tree/TreeAnimations.js',
   'tree/TreePhysics.js',
