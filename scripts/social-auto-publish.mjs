@@ -150,18 +150,52 @@ function sleep(ms) {
     return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-async function fetchSubmission(supabase) {
-    const { data, error } = await supabase
-        .from('submissions')
-        .select('id, message, corrected_message, content_type, post_count, last_posted_at, created_at')
-        .eq('status', 'Approved')
-        .order('post_count', { ascending: true })
-        .order('last_posted_at', { ascending: true, nullsFirst: true })
+const SUBMISSION_COLUMNS = 'id, message, corrected_message, content_type, social_post_count, last_social_posted_at, created_at';
+
+// The rotation key is social_post_count / last_social_posted_at, which only the publisher
+// writes. post_count belongs to community shares and must stay out of this ordering.
+export function submissionRotationQuery(query, excludeContentType = null) {
+    let ordered = query.eq('status', 'Approved');
+    if (excludeContentType) {
+        ordered = ordered.neq('content_type', excludeContentType);
+    }
+    return ordered
+        .order('social_post_count', { ascending: true })
+        .order('last_social_posted_at', { ascending: true, nullsFirst: true })
         .order('created_at', { ascending: true })
         .limit(1);
+}
 
+async function fetchSubmission(supabase, excludeContentType = null) {
+    const runQuery = (exclude) =>
+        submissionRotationQuery(supabase.from('submissions').select(SUBMISSION_COLUMNS), exclude);
+
+    let { data, error } = await runQuery(excludeContentType);
     if (error) throw new Error(`Failed to fetch submission: ${error.message}`);
+
+    if (excludeContentType && (!data || data.length === 0)) {
+        // Nothing of another type is left in the queue; take the next one regardless.
+        ({ data, error } = await runQuery(null));
+        if (error) throw new Error(`Failed to fetch submission: ${error.message}`);
+    }
+
     return selectFairRotationItem(data);
+}
+
+async function fetchLastPostedContentType(supabase) {
+    const { data, error } = await supabase
+        .from('submissions')
+        .select('content_type')
+        .not('last_social_posted_at', 'is', null)
+        .order('last_social_posted_at', { ascending: false })
+        .limit(1);
+
+    if (error) {
+        console.error('[Rotation] last content type lookup error:', error.message);
+        return null;
+    }
+
+    return data?.[0]?.content_type || null;
 }
 
 async function fetchMemory(supabase) {
@@ -521,7 +555,10 @@ async function main() {
     }
 
     if (kind === 'submission') {
-        item = await fetchSubmission(supabase);
+        // Prefer a type different from the last post so a batch approved together does not
+        // go out as a run of one type. Falls back to any type when that is all there is.
+        const lastContentType = await fetchLastPostedContentType(supabase);
+        item = await fetchSubmission(supabase, lastContentType);
     }
     if (!item) {
         throw new Error('No approved content available to publish.');
@@ -564,13 +601,8 @@ async function main() {
     }
 
     if (kind === 'submission') {
-        const { error: rpcErr } = await supabase.rpc('increment_post_count', { p_submission_id: item.id });
-        if (rpcErr) console.error('[Rotation] increment_post_count error:', rpcErr.message);
-        const { error: updErr } = await supabase
-            .from('submissions')
-            .update({ last_posted_at: new Date().toISOString() })
-            .eq('id', item.id);
-        if (updErr) console.error('[Rotation] last_posted_at update error:', updErr.message);
+        const { error: rpcErr } = await supabase.rpc('increment_social_post_count', { p_submission_id: item.id });
+        if (rpcErr) console.error('[Rotation] increment_social_post_count error:', rpcErr.message);
     } else if (kind === 'memory') {
         const { error: memErr } = await supabase
             .from('memories')
