@@ -2147,3 +2147,17 @@
     border-radius: 50%;
     background: var(--color-gold-bright);
 }
+
+/* ── Contrast fixes: three roles on the night surface ──────────────────── */
+/* The error state's back link carried no colour of its own, so it fell back
+   to the browser default link blue (#0000ee) on the night background: 2.12:1. */
+.memory-error .back-link {
+    color: var(--color-gold);
+}
+
+/* Both actions were white ink on the gold fill: 2.20:1. The night system's
+   ink on gold is --color-bg, the same pairing .btn-primary uses. */
+.khatmah-confirm__btn--yes,
+.dua-ameen-btn {
+    color: var(--color-bg);
+}
