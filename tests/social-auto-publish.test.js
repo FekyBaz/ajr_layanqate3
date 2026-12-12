@@ -8,7 +8,9 @@ import {
     selectFairRotationItem,
     selectDailyMartyr,
     buildPostCopy,
-    isCairoQuietHour
+    isCairoQuietHour,
+    publishedRecently,
+    PUBLISH_LOOKBACK_HOURS
 } from '../scripts/social-auto-publish.mjs';
 
 test('pickDailyContentType routes Monday to memory, Thursday to martyr, and other days to submission', () => {
@@ -64,17 +66,50 @@ test('isCairoQuietHour blocks 23:00-07:59 Africa/Cairo and allows daytime/evenin
     assert.equal(isCairoQuietHour(new Date('2026-12-06T17:23:00Z')), false);
 });
 
-test('all scheduled cron starts are outside Cairo quiet hours in winter and summer', async () => {
+test('publishedRecently treats a post inside the lookback window as already done', () => {
+    const now = new Date('2026-12-12T07:54:00Z');
+    assert.equal(PUBLISH_LOOKBACK_HOURS, 20);
+    assert.equal(publishedRecently(null, now), false);
+    assert.equal(publishedRecently('not-a-date', now), false);
+    assert.equal(publishedRecently('2026-12-11T18:23:00Z', now), true);   // ~13.5h ago
+    assert.equal(publishedRecently('2026-12-12T03:00:00Z', now), true);   // 4.9h ago
+    assert.equal(publishedRecently('2026-12-11T09:00:00Z', now), false);  // 22.9h ago
+});
+
+test('a scheduled run that lands inside quiet hours no longer returns before publishing', async () => {
+    const src = await fs.readFile(path.resolve(process.cwd(), 'scripts/social-auto-publish.mjs'), 'utf8');
+    assert.equal(/Skipping scheduled publish/.test(src), false, 'quiet hours must not silently drop the run');
+    assert.match(src, /publishing anyway/, 'a late run inside quiet hours should log that it publishes anyway');
+    assert.match(src, /publishedRecently\(lastPublishedAt\)/, 'the run should decide on the last post, not on the clock');
+});
+
+test('every successful publish is recorded in social_publish_log', async () => {
+    const src = await fs.readFile(path.resolve(process.cwd(), 'scripts/social-auto-publish.mjs'), 'utf8');
+    assert.match(src, /from\('social_publish_log'\)/, 'the gate must read the publish log');
+    assert.match(src, /recordPublish\(supabase/, 'a successful publish must be logged');
+});
+
+test('a run where no platform succeeded fails instead of reporting green', async () => {
+    const src = await fs.readFile(path.resolve(process.cwd(), 'scripts/social-auto-publish.mjs'), 'utf8');
+    const branch = src.slice(src.indexOf('if (publishedTo.length === 0)'));
+    assert.match(branch.slice(0, 600), /throw new Error/, 'no-platform-succeeded must fail the run');
+    assert.match(branch.slice(0, 600), /sendFailureAlert/, 'and should try to alert on Telegram');
+});
+
+test('every day has more than one scheduled fire, and all starts are outside Cairo quiet hours in winter and summer', async () => {
     const workflow = await fs.readFile(path.resolve(process.cwd(), '.github/workflows/social-auto-publish.yml'), 'utf8');
     const cronLines = workflow.split(/\r?\n/).filter((line) => /^\s*- cron:/.test(line));
-    assert.equal(cronLines.length, 4, 'expected four schedule entries');
+    assert.equal(cronLines.length, 6, 'expected six schedule entries');
+
+    const daysCovered = new Set();
 
     for (const line of cronLines) {
-        const match = line.match(/cron:\s*['"]?(\d+)\s+(\d+)\s+\*\s+\*\s+([0-6,]+)['"]?/);
+        const match = line.match(/cron:\s*['"]?(\d+)\s+(\d+)\s+\*\s+\*\s+([0-6,*]+)['"]?/);
         assert.ok(match, `could not parse schedule: ${line}`);
         const utcMinute = Number(match[1]);
         const utcHour = Number(match[2]);
-        const utcDays = match[3].split(',').map(Number);
+        const utcDays = match[3] === '*' ? [0, 1, 2, 3, 4, 5, 6] : match[3].split(',').map(Number);
+        utcDays.forEach((day) => daysCovered.add(day));
 
         for (const day of utcDays) {
             for (const offsetHours of [2, 3]) {
@@ -86,4 +121,6 @@ test('all scheduled cron starts are outside Cairo quiet hours in winter and summ
             }
         }
     }
+
+    assert.equal(daysCovered.size, 7, 'every weekday needs at least one fire');
 });
