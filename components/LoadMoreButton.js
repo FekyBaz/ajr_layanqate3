@@ -6,7 +6,7 @@ export function renderLoadMoreButton(container, { isVisible, isLoading, onClick 
 
   container.innerHTML = `
     <button class="load-more-button" type="button" ${isLoading ? 'disabled' : ''}>
-      ${isLoading ? 'جاري التحميل...' : 'عرض المزيد'}
+      ${isLoading ? 'جارٍ التحميل...' : 'عرض المزيد'}
     </button>
   `;
 

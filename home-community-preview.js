@@ -128,7 +128,7 @@
                 <article class="community-preview-card card card-outline">
                     <div class="community-preview-card__top">
                         <span class="content-badge badge-${safeType}">${badge}</span>
-                        ${isTrending ? '<span class="trending-badge">مختارات متداولة</span>' : ''}
+                        ${isTrending ? '<span class="trending-badge">الأكثر تداولًا</span>' : ''}
                     </div>
                     <p>${safeMessage}</p>
                     <a class="community-preview-card__full-link" href="/community.html#submission-${safeId}">عرض كامل ←</a>
@@ -195,7 +195,7 @@
 
             if (!submissions.length) {
                 elements.empty.hidden = false;
-                elements.empty.textContent = 'لا تتوفر عناصر في هذه الصفحة حاليًا.';
+                elements.empty.textContent = 'لا توجد مشاركات هنا بعد.';
                 return;
             }
 

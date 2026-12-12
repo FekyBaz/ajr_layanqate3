@@ -307,7 +307,7 @@ function animateCount(targetCount) {
   function tick(now) {
     const progress = Math.min((now - start) / duration, 1);
     const nextValue = Math.round(startValue + (targetCount - startValue) * progress);
-    fatihaCount.textContent = `تمت قراءة الفاتحة ${nextValue.toLocaleString('ar-EG')} مرة`;
+    fatihaCount.textContent = `عدد القراءات: ${nextValue.toLocaleString('ar-EG')}`;
 
     if (progress < 1) {
       requestAnimationFrame(tick);
