@@ -3,12 +3,7 @@
    Design aesthetics: Luxury, Islamic Minimalism, Cinematic Calm
    ═══════════════════════════════════════════════════════════════════════════ */
 
-:root {
-    --color-poster-bg: #0b111e;
-    --color-sidebar-bg: rgba(255, 250, 241, 0.88);
-    --color-glass-border: rgba(140, 106, 53, 0.18);
-    --sidebar-width: 340px;
-}
+
 
 body.poster-page-root {
     background-color: var(--color-poster-bg);
@@ -98,7 +93,7 @@ body.poster-page-root .btn-ghost:hover {
 
 .sidebar-subtitle {
     font-size: var(--font-size-xs);
-    color: #8b7961;
+    color: var(--color-text-muted);
     margin-top: -10px;
 }
 
@@ -189,7 +184,7 @@ body.poster-page-root .btn-ghost:hover {
 
 .preview-hint {
     font-size: var(--font-size-xs);
-    color: #8b7961;
+    color: var(--color-text-muted);
     text-align: center;
     max-width: 500px;
     line-height: 1.6;
@@ -345,7 +340,7 @@ body.poster-page-root .btn-ghost:hover {
 
 .char-counter {
     font-size: 11px;
-    color: #8b7961;
+    color: var(--color-text-muted);
     text-align: end;
     margin-top: -3px;
 }
@@ -639,7 +634,7 @@ body.poster-page-root .btn-primary:hover {
 
 /* Fixed palette swatches (moved from inline style= for CSP, see #108) */
 .color-swatch-green { background-color: #123524; }
-.color-swatch-gold { background-color: #C8A673; }
+.color-swatch-gold { background-color: var(--color-gold); }
 .color-swatch-gray { background-color: #2F3E46; }
 .color-swatch-offwhite {
     background-color: #FFFBF0;
@@ -649,7 +644,7 @@ body.poster-page-root .btn-primary:hover {
 /* Publish action emphasis (moved from inline style= for CSP, see #108) */
 .publish-btn {
     background-color: var(--color-accent, #3E7B5C);
-    color: #fff;
+    color: var(--color-on-accent);
     margin-top: 10px;
 }
 

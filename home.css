@@ -97,14 +97,14 @@
 
 .hero .btn-primary {
     background: var(--color-accent);
-    color: #ffffff;
+    color: var(--color-on-accent);
     border: 1px solid var(--color-accent);
     box-shadow: var(--shadow-sm);
 }
 
 .hero .btn-primary:hover {
     background: var(--color-accent-hover);
-    color: #ffffff;
+    color: var(--color-on-accent);
 }
 
 .hero .btn-secondary {
@@ -361,7 +361,7 @@
     font-size: 1.05rem;
     font-weight: 600;
     background: var(--color-accent);
-    color: #ffffff;
+    color: var(--color-on-accent);
     border: 1px solid var(--color-accent);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-sm);
@@ -464,7 +464,7 @@
 /* Community Preview on Home */
 .community-preview {
     padding: var(--space-xl) 0;
-    background: linear-gradient(180deg, #fff, #f5efe2);
+    background: var(--color-surface);
 }
 
 .community-preview__list {
@@ -474,7 +474,7 @@
 }
 
 .community-preview-card {
-    background: #fff;
+    background: var(--color-surface);
     padding: var(--space-md);
     border-radius: var(--radius-md);
     border: 1px solid rgba(14, 107, 82, 0.14);
@@ -528,13 +528,12 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   Homepage Visual Overhaul: Deep Emerald Sanctuary Hero & Editorial Sections
-   ═══════════════════════════════════════════════════════════════════════════ */
-[hidden] {
-    display: none !important;
-}
 
-/* Deep Emerald Sanctuary Hero */
+/* ═══════════════════════════════════════════════════════════════════════════
+   Home page surfaces — tokens only. The emerald and Mishkat passes that used
+   to be appended here are gone; they stacked a third palette on top of this
+   file. Structure stays, colour comes from identity.css.
+   ═══════════════════════════════════════════════════════════════════════════ */
 .hero {
     background: transparent;
     border-block-end: none;
@@ -543,14 +542,12 @@
 
 .hero .site-container {
     position: relative;
-    background:
-        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.16), transparent 55%),
-        linear-gradient(145deg, #09251F 0%, #10382F 55%, #071D18 100%);
-    border-radius: 24px;
-    border: 1px solid rgba(212, 175, 55, 0.28);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
     padding-block: var(--space-3xl);
     padding-inline: var(--space-xl);
-    box-shadow: 0 18px 42px rgba(7, 29, 24, 0.18);
+    box-shadow: var(--shadow-card);
     overflow: hidden;
 }
 
@@ -558,415 +555,22 @@
     content: "";
     position: absolute;
     inset: 0;
-    opacity: 0.06;
-    pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M60 0 L75 45 L120 60 L75 75 L60 120 L45 75 L0 60 L45 45 Z' fill='none' stroke='%23D4AF37' stroke-width='1.5'/%3E%3Ccircle cx='60' cy='60' r='22' fill='none' stroke='%23D4AF37' stroke-width='1.2'/%3E%3C/svg%3E");
-}
-
-.hero__badge {
-    position: relative;
-    z-index: 1;
-    background: rgba(212, 175, 55, 0.14);
-    color: #F0D58C;
-    border: 1px solid rgba(212, 175, 55, 0.35);
-    box-shadow: none;
-}
-
-.hero__title {
-    position: relative;
-    z-index: 1;
-    font-size: clamp(2rem, 4.2vw, 3.1rem);
-    font-weight: 800;
-    color: #FAF6EE;
-}
-
-.hero__subtitle {
-    position: relative;
-    z-index: 1;
-    color: rgba(250, 246, 238, 0.86);
-    max-width: 680px;
-}
-
-.hero__ayah {
-    position: relative;
-    z-index: 1;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(212, 175, 55, 0.28);
-    border-inline-start: 3px solid #D4AF37;
-    border-radius: 14px;
-    padding-block: var(--space-md);
-    padding-inline: var(--space-lg);
-}
-
-.hero__ayah p {
-    font-family: 'Amiri', var(--font-quran);
-    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
-    color: #FAF6EE;
-}
-
-.hero__ayah cite {
-    color: #E5C573;
-}
-
-.hero__actions {
-    position: relative;
-    z-index: 1;
-}
-
-.hero .btn-primary {
-    background: #D4AF37;
-    color: #071D18;
-    border-color: #D4AF37;
-    font-weight: 700;
-}
-
-.hero .btn-primary:hover {
-    background: #E2BE4C;
-    color: #071D18;
-    border-color: #E2BE4C;
-}
-
-.hero .btn-secondary {
-    background: transparent;
-    color: #FFFFFF;
-    border: 1px solid rgba(255, 255, 255, 0.45);
-}
-
-.hero .btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.12);
-    border-color: #FFFFFF;
-    color: #FFFFFF;
-}
-
-.hero__trust-strip {
-    position: relative;
-    z-index: 1;
-    color: rgba(250, 246, 238, 0.72);
-}
-
-.hero__trust-sep {
-    color: rgba(212, 175, 55, 0.45);
-}
-
-/* How It Works - Balanced 3-Column Editorial Cards */
-.how-it-works .site-container {
-    max-width: 1100px;
-}
-
-.how-it-works .step {
-    background: #FFFFFF;
-    border: 1px solid #E5DDD0;
-    border-block-start: 3px solid #0E352C;
-    text-align: start;
-    align-items: flex-start;
-}
-
-.how-it-works .step__icon {
-    background: rgba(14, 53, 44, 0.08);
-    color: #0E352C;
-}
-
-/* Daily Rhythm & Feature Card */
-.daily-rhythm__dates,
-#dailyChangeLine {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 0.65rem;
-    background: #FFFFFF;
-    border: 1px solid #E5DDD0;
-    border-radius: 999px;
-    padding-block: 0.45rem;
-    padding-inline: 1.15rem;
-}
-
-#dailyFeatureCard {
-    background: #FFFFFF;
-    border: 1px solid #E5DDD0;
-    border-block-start: 3px solid #D4AF37;
-    border-radius: 16px;
-    box-shadow: var(--shadow-soft);
-}
-
-#dailyFeatureText {
-    font-family: 'Amiri', var(--font-quran);
-    font-size: clamp(1.35rem, 2.3vw, 1.75rem);
-    line-height: 1.95;
-    color: #1E1B18;
-}
-
-/* Form Section Polish */
-.submission-form {
-    max-width: 780px;
-    margin-inline: auto;
-}
-
-.form-trust-banner {
-    max-width: 780px;
-    background: rgba(14, 53, 44, 0.05);
-    border: 1px solid rgba(14, 53, 44, 0.14);
-    border-inline-start: 3px solid #0E352C;
-}
-
-#submit-btn {
-    background: #0E352C;
-    border-color: #0E352C;
-    color: #FFFFFF;
-}
-
-#submit-btn:hover {
-    background: #154A3E;
-    border-color: #154A3E;
-}
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   Homepage Layout & Footer Polish (PR #225)
-   ═══════════════════════════════════════════════════════════════════════════ */
-
-/* A) Wider Hero & Balanced 3-Column How-It-Works */
-.hero .site-container {
-    max-width: 1120px;
-}
-
-.how-it-works .site-container {
-    inline-size: 100%;
-    max-width: 1120px;
-}
-
-.how-it-works .steps {
-    inline-size: 100%;
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-}
-
-@media (min-width: 768px) {
-    .how-it-works .steps {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-}
-
-.how-it-works .step {
-    max-inline-size: none;
-    inline-size: 100%;
-}
-
-/* B) Inline Compact Date Pill (#dailyChangeLine) */
-#dailyChangeLine {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    padding-block: 0.65rem;
-    padding-inline: 1.5rem;
-}
-
-#dailyChangeLine > * {
-    display: inline-flex;
-    align-items: center;
-    margin: 0;
-}
-
-/* C) Posters Grid, CTA Links & Badge Contrast */
-#homePostersSection .site-container {
-    inline-size: 100%;
-    max-width: 1120px;
-}
-
-#homePostersGrid {
-    inline-size: 100%;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-}
-
-@media (min-width: 768px) {
-    #homePostersGrid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-}
-
-#homePostersGrid a,
-.poster-card__cta {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    color: #0E352C;
-    background: rgba(14, 53, 44, 0.06);
-    border: 1px solid rgba(14, 53, 44, 0.25);
-    border-radius: 10px;
-    padding-block: 0.5rem;
-    padding-inline: 1.1rem;
-    font-weight: 700;
-    transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
-}
-
-#homePostersGrid a:hover,
-.poster-card__cta:hover {
-    background: #0E352C;
-    border-color: #0E352C;
-    color: #FFFFFF;
-}
-
-.poster-card__badge,
-.poster-template-badge,
-#homePostersGrid [class*="badge"] {
-    background: rgba(7, 29, 24, 0.85);
-    color: #FAF6EE;
-    border: 1px solid rgba(212, 175, 55, 0.35);
-}
-
-/* D) Recent Memories Actions */
-.recent-memories__actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1rem;
-    margin-block-start: 1.75rem;
-}
-
-.recent-memories__cta {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    border-radius: 10px;
-    padding-block: 0.65rem;
-    padding-inline: 1.35rem;
-    font-weight: 700;
-    border: 1px solid #0E352C;
-    color: #0E352C;
-    background: #FFFFFF;
-    transition: background-color var(--transition-fast), color var(--transition-fast);
-}
-
-.recent-memories__cta:hover {
-    background: rgba(14, 53, 44, 0.08);
-}
-
-.recent-memories__cta--primary {
-    background: #0E352C;
-    color: #FFFFFF;
-}
-
-.recent-memories__cta--primary:hover {
-    background: #164B3F;
-    border-color: #164B3F;
-    color: #FFFFFF;
-}
-
-/* E) Martyrs & Project Share Emerald Buttons */
-.martyrs-preview .btn-primary,
-.martyrs-callout .btn-primary,
-#project-share .btn-primary {
-    background: #0E352C;
-    border-color: #0E352C;
-    color: #FFFFFF;
-}
-
-.martyrs-preview .btn-primary:hover,
-.martyrs-callout .btn-primary:hover,
-#project-share .btn-primary:hover {
-    background: #164B3F;
-    border-color: #164B3F;
-}
-
-.project-share__actions button,
-.project-share__actions a {
-    border-radius: 999px;
-    border: 1px solid rgba(14, 53, 44, 0.28);
-    color: #0E352C;
-    background: #FFFFFF;
-}
-
-.project-share__actions button:hover,
-.project-share__actions a:hover {
-    background: #0E352C;
-    border-color: #0E352C;
-    color: #FFFFFF;
-}
-
-/* F) Deep Emerald Footer */
-.footer {
-    background: linear-gradient(180deg, #09251F 0%, #061A16 100%);
-    border-block-start: 1px solid rgba(212, 175, 55, 0.25);
-    color: #FAF6EE;
-}
-
-.footer__text,
-.footer__copyright {
-    color: rgba(250, 246, 238, 0.8);
-}
-
-.footer__links a {
-    color: rgba(250, 246, 238, 0.78);
-}
-
-.footer__links a:hover {
-    color: #E5C573;
-}
-
-.footer__social .social-link {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(212, 175, 55, 0.28);
-    color: #FAF6EE;
-}
-
-.footer__social .social-link:hover {
-    background: rgba(212, 175, 55, 0.18);
-    border-color: #E5C573;
-    color: #E5C573;
-}
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   Mamluk Mishkat Night — Homepage Overhaul (Phase 1)
-   ═══════════════════════════════════════════════════════════════════════════ */
-body {
-    background-color: var(--color-bg);
-    background-image:
-        radial-gradient(1px 1px at 15% 22%, rgba(242, 210, 139, 0.28), transparent),
-        radial-gradient(1px 1px at 42% 12%, rgba(245, 240, 230, 0.22), transparent),
-        radial-gradient(1.5px 1.5px at 78% 18%, rgba(212, 168, 83, 0.25), transparent),
-        radial-gradient(1px 1px at 88% 45%, rgba(245, 240, 230, 0.18), transparent),
-        radial-gradient(1px 1px at 26% 68%, rgba(242, 210, 139, 0.2), transparent),
-        radial-gradient(1.5px 1.5px at 64% 82%, rgba(212, 168, 83, 0.18), transparent);
-    color: var(--color-text-primary);
-}
-
-/* Mamluk Sanctuary Hero */
-.hero {
-    background: transparent;
-    border-block-end: none;
-}
-
-.hero .site-container {
-    max-width: 1140px;
-    background:
-        radial-gradient(circle at 50% 0%, var(--color-amber-glow), transparent 52%),
-        radial-gradient(ellipse at 18% 20%, var(--color-beam-cool), transparent 50%),
-        linear-gradient(160deg, #0d1322 0%, #090d17 60%, #111521 100%);
-    border: 1px solid var(--color-border);
-    box-shadow: var(--shadow-card);
-}
-
-.hero .site-container::before {
-    opacity: 0.18;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='420' viewBox='0 0 900 420'%3E%3Cg fill='none' stroke='%23d4a853' stroke-width='1.2'%3E%3Cpath d='M90 420 V190 Q90 80 180 40 Q270 80 270 190 V420'/%3E%3Cpath d='M360 420 V170 Q360 50 450 15 Q540 50 540 170 V420'/%3E%3Cpath d='M630 420 V190 Q630 80 720 40 Q810 80 810 190 V420'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='420' viewBox='0 0 900 420'%3E%3Cg fill='none' stroke='%23d8b273' stroke-width='1.2'%3E%3Cpath d='M90 420 V190 Q90 80 180 40 Q270 80 270 190 V420'/%3E%3Cpath d='M360 420 V170 Q360 50 450 15 Q540 50 540 170 V420'/%3E%3Cpath d='M630 420 V190 Q630 80 720 40 Q810 80 810 190 V420'/%3E%3C/g%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: center bottom;
     background-size: cover;
+    opacity: 0.12;
+    pointer-events: none;
 }
 
 .hero__badge {
     background: var(--color-gold-soft);
-    color: var(--color-gold-bright);
+    color: var(--color-accent);
     border: 1px solid var(--color-border-strong);
 }
 
 .hero__title {
-    font-size: clamp(2.1rem, 4.4vw, 3.3rem);
+    font-size: clamp(2rem, 4.4vw, 3rem);
     color: var(--color-text-primary);
 }
 
@@ -975,67 +579,57 @@ body {
 }
 
 .hero__ayah {
-    background: rgba(15, 20, 31, 0.72);
+    background: var(--color-surface-elevated);
     border: 1px solid var(--color-border);
-    border-inline-start: 3px solid var(--color-gold);
+    border-inline-start: 2px solid var(--color-gold);
 }
 
 .hero__ayah p {
+    font-family: var(--font-sacred);
     color: var(--color-text-primary);
 }
 
 .hero__ayah cite {
-    color: var(--color-gold-bright);
+    color: var(--color-text-muted);
 }
 
 .hero .btn-primary {
-    background: linear-gradient(135deg, #d4a853, #e8c474);
-    color: #07090f;
-    border-color: var(--color-gold-bright);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    border-color: var(--color-accent);
 }
 
 .hero .btn-primary:hover {
-    background: linear-gradient(135deg, #e5be6d, #f2d28b);
-    color: #07090f;
+    background: var(--color-accent-hover);
+    color: var(--color-on-accent);
 }
 
 .hero .btn-secondary {
-    background: rgba(212, 168, 83, 0.08);
+    background: var(--color-surface);
     border: 1px solid var(--color-border-strong);
     color: var(--color-text-primary);
 }
 
 .hero .btn-secondary:hover {
-    background: var(--color-gold-soft);
-    border-color: var(--color-gold-bright);
-    color: var(--color-gold-bright);
+    background: var(--color-surface-hover);
+    border-color: var(--color-gold);
 }
 
 .hero__trust-strip {
     color: var(--color-text-muted);
 }
 
-/* Obsidian Glass Sections & Cards */
-.how-it-works,
-.form-section,
-.community-preview,
-.adhkar-callout,
-.martyrs-preview,
-.recent-memories,
-.project-share {
-    background: transparent;
-    border-color: var(--color-border-subtle);
+.hero__trust-sep {
+    color: var(--color-border-strong);
 }
 
 .how-it-works .step,
 #dailyFeatureCard,
 .submission-form,
-#communityPreviewList .card,
 .community-card,
 .poster-card,
-.adhkar-callout .card,
 .martyrs-preview .card,
-#recent-memories .card,
+.recent-memories .card,
 #project-share {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -1044,12 +638,12 @@ body {
 }
 
 .how-it-works .step {
-    border-block-start: 3px solid var(--color-gold);
+    border-block-start: 2px solid var(--color-gold);
 }
 
 .how-it-works .step__icon {
     background: var(--color-gold-soft);
-    color: var(--color-gold-bright);
+    color: var(--color-accent);
 }
 
 #dailyChangeLine {
@@ -1058,48 +652,38 @@ body {
     color: var(--color-text-secondary);
 }
 
-#dailyFeatureCard {
-    border-block-start: 3px solid var(--color-gold);
-}
-
-#dailyFeatureText {
-    color: var(--color-text-primary);
-}
-
 .form-trust-banner {
     background: var(--color-surface-elevated);
     border: 1px solid var(--color-border);
-    border-inline-start: 3px solid var(--color-gold);
+    border-inline-start: 2px solid var(--color-gold);
 }
 
 #submit-btn {
-    background: linear-gradient(135deg, #d4a853, #e8c474);
-    border-color: var(--color-gold-bright);
-    color: #07090f;
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-on-accent);
 }
 
 #submit-btn:hover {
-    background: linear-gradient(135deg, #e5be6d, #f2d28b);
-    color: #07090f;
+    background: var(--color-accent-hover);
+    color: var(--color-on-accent);
 }
 
-#homePostersGrid a,
-.poster-card__cta,
 .recent-memories__cta,
+.poster-card__cta,
 .project-share__actions button,
 .project-share__actions a {
-    background: rgba(212, 168, 83, 0.08);
+    background: var(--color-surface-elevated);
     border: 1px solid var(--color-border-strong);
     color: var(--color-text-primary);
 }
 
-#homePostersGrid a:hover,
-.poster-card__cta:hover,
 .recent-memories__cta:hover,
+.poster-card__cta:hover,
 .project-share__actions button:hover,
 .project-share__actions a:hover {
-    background: var(--color-gold-soft);
-    border-color: var(--color-gold-bright);
+    background: var(--color-surface-hover);
+    border-color: var(--color-gold);
     color: var(--color-gold-bright);
 }
 
@@ -1107,21 +691,29 @@ body {
 .martyrs-preview .btn-primary,
 .martyrs-callout .btn-primary,
 #project-share .btn-primary {
-    background: linear-gradient(135deg, #d4a853, #e8c474);
-    border-color: var(--color-gold-bright);
-    color: #07090f;
-}
-
-.recent-memories__cta--primary:hover,
-.martyrs-preview .btn-primary:hover,
-.martyrs-callout .btn-primary:hover,
-#project-share .btn-primary:hover {
-    background: linear-gradient(135deg, #e5be6d, #f2d28b);
-    color: #07090f;
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-on-accent);
 }
 
 .footer {
     background: var(--color-bg-deep);
     border-block-start: 1px solid var(--color-border);
     color: var(--color-text-primary);
+}
+
+.footer__text,
+.footer__copyright,
+.footer__links a {
+    color: var(--color-text-secondary);
+}
+
+.footer__links a:hover {
+    color: var(--color-gold-bright);
+}
+
+.footer__social .social-link {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
 }

@@ -6,8 +6,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #f7f4e9;
-    color: #3a3226;
+    background: #0d0f16;
+    color: #f4eee2;
     font-family: system-ui, "Segoe UI", Tahoma, sans-serif;
     text-align: center;
     padding: 1.5rem;
@@ -28,7 +28,7 @@
 }
 
 .offline-card a {
-    color: #3E7B5C;
+    color: var(--color-text-muted);
     font-weight: 700;
 }
 
