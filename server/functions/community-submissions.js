@@ -11,7 +11,7 @@ const HOMEPAGE_PREVIEW_SIZE = 3;
 const MAX_PAGE_SIZE = 20;
 const VALID_SURFACES = ['community', 'homepage_preview'];
 const RESPONSE_CACHE_CONTROL = 'public, max-age=45, s-maxage=45, stale-while-revalidate=60';
-const COMMUNITY_CACHE_CONTROL = 'no-store';
+const COMMUNITY_CACHE_CONTROL = 'public, max-age=0, s-maxage=60, stale-while-revalidate=300';
 
 function parsePositiveInt(value, fallback) {
     const parsed = Number.parseInt(value, 10);
