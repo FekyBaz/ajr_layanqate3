@@ -314,13 +314,13 @@ export function requireScheduledOrAdmin(event, origin, tag) {
 
 export function sanitizeMessage(input) {
     if (typeof input !== 'string') {
-        return { isValid: false, sanitized: '', error: 'المحتوى مطلوب' };
+        return { isValid: false, sanitized: '', error: 'المشاركة مطلوبة' };
     }
 
     let sanitized = input.trim();
 
     if (!sanitized) {
-        return { isValid: false, sanitized: '', error: 'المحتوى مطلوب' };
+        return { isValid: false, sanitized: '', error: 'المشاركة مطلوبة' };
     }
 
     // Defense-in-depth: strip HTML/script; security relies on sanitization + parameterized operations
@@ -337,11 +337,11 @@ export function sanitizeMessage(input) {
     sanitized = sanitized.trim();
 
     if (sanitized.length < 3) {
-        return { isValid: false, sanitized: '', error: 'المحتوى قصير جدًا' };
+        return { isValid: false, sanitized: '', error: 'المشاركة قصيرة جدًا' };
     }
 
     if (sanitized.length > 1000) {
-        return { isValid: false, sanitized: '', error: 'المحتوى طويل جدًا' };
+        return { isValid: false, sanitized: '', error: 'المشاركة طويلة جدًا' };
     }
 
     return { isValid: true, sanitized };
@@ -618,11 +618,11 @@ export function sanitizeLegacyText(input, minLen, maxLen, isRequired) {
     sanitized = sanitized.replace(/\n{3,}/g, '\n\n').trim();
 
     if (sanitized.length < minLen) {
-        return { isValid: false, sanitized: null, error: `المحتوى قصير جدًا (الأدنى ${minLen} أحرف)` };
+        return { isValid: false, sanitized: null, error: `المشاركة قصيرة جدًا (الأدنى ${minLen} أحرف)` };
     }
 
     if (sanitized.length > maxLen) {
-        return { isValid: false, sanitized: null, error: `المحتوى طويل جدًا (الأقصى ${maxLen} حرف)` };
+        return { isValid: false, sanitized: null, error: `المشاركة طويلة جدًا (الأقصى ${maxLen} حرف)` };
     }
 
     return { isValid: true, sanitized };

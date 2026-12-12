@@ -122,7 +122,7 @@
 
         const titleInput = document.createElement('input');
         titleInput.type = 'text';
-        titleInput.placeholder = 'اسم المؤسسة/المنصة (مثال: منصة إحسان)';
+        titleInput.placeholder = 'اسم الجهة (مثال: منصة إحسان)';
         titleInput.className = 'link-title';
         titleInput.maxLength = 100;
 
@@ -258,7 +258,7 @@
 
         submitBtn.disabled = true;
         const submitBtnOriginal = submitBtn.innerHTML;
-        submitBtn.textContent = 'جاري الإرسال...';
+        submitBtn.textContent = 'جارٍ الإرسال...';
 
         try {
             const response = await timedFetch(`${API_BASE}/api/memory/create`, {
@@ -279,7 +279,7 @@
 
             if (result.success && result.slug) {
                 lastSubmitTime = Date.now();
-                showStatus('تم إنشاء الصفحة بنجاح! ستتم مراجعتها من قبل الإدارة قريباً بحول الله.', 'success');
+                showStatus('وصلتنا صفحتك، وستراجعها الإدارة قريبًا إن شاء الله.', 'success');
                 form.reset();
                 linksContainer.innerHTML = ''; // clear links
                 Object.values(elements).forEach(item => {

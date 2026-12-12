@@ -54,7 +54,7 @@
                 <div class="community-header__intro">
                     <h1>مساهمات المجتمع</h1>
                     <p>مساحة هادئة للمشاركات المعتمدة بنية نشر الخير والأجر.</p>
-                    <p id="returnMemory" class="community-return-memory" hidden>سعداء بعودتك اليوم</p>
+                    <p id="returnMemory" class="community-return-memory" hidden>أهلًا بعودتك</p>
                 </div>
                 <div class="community-header__stats-wrap">
                     <div class="community-stats-grid" aria-label="إحصاءات المجتمع">
@@ -73,7 +73,7 @@
                             </div>
                             <div class="stat-card__info">
                                 <span id="totalSharesCount" class="stat-card__value">...</span>
-                                <span class="stat-card__label">مرة تم نشر الأذكار</span>
+                                <span class="stat-card__label">مرة شاركها الناس</span>
                             </div>
                         </div>
                     </div>
@@ -86,7 +86,7 @@
 
         <section class="tree-card card card-elevated" aria-label="شجرة الخير الإسلامية" id="treeContainer">
             <div class="tree-overlay">
-                <h3>شجرة الخير الجماعية</h3>
+                <h3>شجرة الخير</h3>
                 <p>شجرة حيّة مباركة تنمو وتزهر بالذكر والدعاء والمشاركات المستمرة لمجتمعنا</p>
             </div>
             <canvas id="treeCanvas"></canvas>
@@ -107,12 +107,12 @@
             <div id="communityPostersGrid" class="community-posters__grid">
                 <!-- Dynamically populated by community-posters.js -->
             </div>
-            <p id="communityPostersEmpty" class="community-posters__empty" hidden>لم يتم نشر أي بطاقة بعد — كن أول من ينشر!</p>
+            <p id="communityPostersEmpty" class="community-posters__empty" hidden>لا توجد بطاقات بعد — كن أول من ينشر!</p>
         </section>
 
         <hr class="community-divider" aria-hidden="true">
 
-        <section class="community-controls" aria-label="خيارات الفلترة والترتيب">
+        <section class="community-controls" aria-label="خيارات التصفية والترتيب">
             <div class="tabs" id="filterTabs" role="group" aria-label="تصفية حسب النوع">
                 <button class="tab is-active" data-type="all" aria-pressed="true">الكل</button>
                 <button class="tab" data-type="dhikr" aria-pressed="false">ذكر</button>
@@ -162,7 +162,7 @@
 
         <section id="savedSection" class="community-saved card card-soft" aria-labelledby="savedSectionTitle">
             <h2 id="savedSectionTitle" class="community-saved__title">محفوظاتك</h2>
-            <p id="savedTasteMessage" class="community-saved__taste" hidden>يبدو أن لك ذوقًا خاصًا</p>
+            <p id="savedTasteMessage" class="community-saved__taste" hidden>محفوظاتك المختارة</p>
             <div id="savedItems" class="community-saved__grid"></div>
             <p id="savedEmptyMessage" class="community-saved__empty">لم تحفظ شيئًا بعد</p>
         </section>
@@ -172,7 +172,7 @@
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="feedback-icon-title"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
                 <h2 id="feedback-title" class="feedback-title">مقترحاتكم لتطوير أجر لا ينقطع</h2>
             </div>
-            <p class="feedback-text">مساهمتكم برأيكم أو فكرة جديدة تسعدنا وتساعدنا في تطوير المنصة لتكون أفضل صدقة جارية.</p>
+            <p class="feedback-text">رأيكم أو فكرتكم تساعدنا على تحسين الموقع ليكون صدقة جارية أفضل.</p>
             
             <form id="feedbackForm" class="feedback-form" novalidate>
                 <div class="form-row">
@@ -199,12 +199,12 @@
                     <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feedback-success-svg"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
                 </div>
                 <h3>شكر الله سعيكم وتقبل منكم!</h3>
-                <p>تم استلام مقترحكم بنجاح. نسأل الله أن يكتب لنا ولكم الأجر والمثوبة.</p>
+                <p>وصلنا مقترحكم. نسأل الله أن يكتب لنا ولكم الأجر.</p>
             </div>
         </section>
 
         <section class="project-share card card-soft" aria-labelledby="project-share-title">
-            <h2 id="project-share-title" class="project-share__title">انشر المشروع بلطف</h2>
+            <h2 id="project-share-title" class="project-share__title">شارك المشروع مع من تحب</h2>
             <p class="project-share__text">مشاركة واحدة قد تُلهم قلبًا جديدًا للذكر.</p>
             <div class="project-share__actions" data-project-share></div>
         </section>
@@ -220,7 +220,7 @@
         <div class="correction-modal__backdrop" data-correction-close></div>
         <div class="correction-modal__dialog" role="document">
             <div class="correction-modal__header">
-                <h2 id="correctionModalTitle" class="correction-modal__title">اقتراح تصحيح موثّق</h2>
+                <h2 id="correctionModalTitle" class="correction-modal__title">اقتراح تصحيح مع مصدره</h2>
                 <button id="correctionModalClose" type="button" class="correction-modal__close" aria-label="إغلاق نافذة اقتراح التصحيح">✕</button>
             </div>
             <form id="correctionForm" class="correction-modal__form" novalidate>

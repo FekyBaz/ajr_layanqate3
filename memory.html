@@ -53,13 +53,13 @@
         <!-- Loading State -->
         <div class="memory-loading" id="memory-loading">
             <div class="spinner"></div>
-            <p>جاري التحميل...</p>
+            <p>جارٍ التحميل...</p>
         </div>
 
         <!-- Error State -->
         <div class="memory-error hidden" id="memory-error">
             <p id="memory-error-text"></p>
-            <a href="/" class="back-link">← العودة للرئيسية</a>
+            <a href="/" class="back-link">→ العودة للرئيسية</a>
         </div>
 
         <!-- Memory Card -->
@@ -85,7 +85,7 @@
 
             <div class="memory-edit-trigger-container">
                 <button class="btn" id="btn-open-edit" type="button">
-                    تعديل أو إثراء الصفحة
+                    أضف معلومات أو صحّحها
                 </button>
             </div>
 
@@ -368,7 +368,7 @@
         <div class="yaseen-modal__container edit-modal-container">
             <div class="yaseen-modal__header">
                 <div class="yaseen-modal__title-group">
-                    <h2 class="yaseen-modal__title" id="edit-modal-title">تعديل وإثراء الصفحة</h2>
+                    <h2 class="yaseen-modal__title" id="edit-modal-title">أضف معلومات أو صحّحها</h2>
                     <div class="yaseen-modal__bismillah">مراجعة من الإدارة قبل النشر</div>
                 </div>
                 <button class="yaseen-modal__close" id="btn-close-edit" title="إغلاق النافذة" type="button" aria-label="إغلاق نافذة التعديل" data-autofocus>
@@ -378,12 +378,12 @@
             <div class="yaseen-modal__body edit-modal-body">
                 <form id="edit-memory-form" class="edit-memory-form" novalidate>
                     <div class="form-hint edit-form-desc" id="edit-modal-desc">
-                        يمكنك اقتراح تعديل أو إضافة معلومات جديدة على هذه الصفحة. سيتم مراجعة طلبك من قبل إدارة الموقع واعتماده في أقرب وقت. لا يتطلب هذا الإجراء تسجيل دخول.
+                        يمكنك اقتراح تعديل أو إضافة معلومات جديدة على هذه الصفحة. ستراجع الإدارة طلبك وتعتمده في أقرب وقت. ولا تحتاج إلى تسجيل دخول.
                     </div>
 
                     <!-- Editor Details -->
                     <fieldset class="form-section edit-fieldset">
-                        <legend class="edit-legend">بيانات مقدم الطلب</legend>
+                        <legend class="edit-legend">بياناتك</legend>
                         <div class="edit-grid-2col">
                             <div class="form-group edit-flat">
                                 <label for="edit-proposed-by-name" class="edit-label">اسمك الكريم <span class="required-asterisk">*</span></label>
@@ -403,7 +403,7 @@
                             <label for="edit-biography" class="edit-label">نبذة تعريفية أو سيرة المتوفى</label>
                             <textarea id="edit-biography" maxlength="1000" rows="3" placeholder="اكتب نبذة موجزة عن حياته أو الأثر الذي تركه..." class="edit-textarea"></textarea>
                             <div class="form-group__footer edit-group-footer">
-                                <span>أضف تفاصيل إيجابية وملهمة تدعو للترحم عليه</span>
+                                <span>أضف ما يعرّف به ويدعو للترحم عليه</span>
                                 <span id="edit-bio-char-count">0 / 1000</span>
                             </div>
                         </div>
@@ -424,7 +424,7 @@
                             <label for="edit-ongoing-charity" class="edit-label">تفاصيل الصدقة الجارية</label>
                             <textarea id="edit-ongoing-charity" maxlength="1000" rows="3" placeholder="وصف لمشروع خيري جاري باسم المتوفى..." class="edit-textarea"></textarea>
                             <div class="form-group__footer edit-group-footer">
-                                <span>تفاصيل تمكن الزوار من المشاركة أو التبرع</span>
+                                <span>تفاصيل تساعد من يزور الصفحة على المشاركة أو التبرع</span>
                                 <span id="edit-charity-char-count">0 / 1000</span>
                             </div>
                         </div>

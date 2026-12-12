@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="apple-touch-icon" href="/icons/icon-192.png">
-    <title>مصمم البطاقات الروحانية | أجر لا ينقطع</title>
+    <title>مصمم بطاقات الأذكار | أجر لا ينقطع</title>
     <meta name="description" content="اصنع بطاقات فنية جميلة لأذكارك وأدعيتك وشاركها كصدقة جارية بأسلوب فني وراقٍ.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://ajr-layanqate3.vercel.app/poster">
@@ -13,20 +13,20 @@
     <meta property="og:type" content="website">
     <meta property="og:locale" content="ar_AR">
     <meta property="og:site_name" content="أجر لا ينقطع">
-    <meta property="og:title" content="مصمم البطاقات الروحانية | أجر لا ينقطع">
+    <meta property="og:title" content="مصمم بطاقات الأذكار | أجر لا ينقطع">
     <meta property="og:description" content="اصنع بطاقات فنية جميلة لأذكارك وأدعيتك وشاركها كصدقة جارية بأسلوب فني وراقٍ.">
     <meta property="og:url" content="https://ajr-layanqate3.vercel.app/poster">
     <meta property="og:image" content="https://ajr-layanqate3.vercel.app/og-image.png">
     <meta property="og:image:alt" content="أجر لا ينقطع - مصمم البطاقات">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="مصمم البطاقات الروحانية | أجر لا ينقطع">
+    <meta name="twitter:title" content="مصمم بطاقات الأذكار | أجر لا ينقطع">
     <meta name="twitter:description" content="اصنع بطاقات فنية جميلة لأذكارك وأدعيتك وشاركها كصدقة جارية بأسلوب فني وراقٍ.">
     <meta name="twitter:image" content="https://ajr-layanqate3.vercel.app/og-image.png">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "WebPage",
-        "name": "مصمم البطاقات الروحانية | أجر لا ينقطع",
+        "name": "مصمم بطاقات الأذكار | أجر لا ينقطع",
         "description": "اصنع بطاقات فنية جميلة لأذكارك وأدعيتك وشاركها كصدقة جارية بأسلوب فني وراقٍ.",
         "url": "https://ajr-layanqate3.vercel.app/poster",
         "inLanguage": "ar"
@@ -52,7 +52,7 @@
             <a href="index.html" class="site-logo" aria-label="أجر لا ينقطع الرئيسية">أجر لا ينقطع</a>
             <nav class="site-nav" role="navigation" aria-label="التنقل الرئيسي">
                 <a href="community.html">مساهمات المجتمع</a>
-                <a href="memories.html">الذكريات والصدقات</a>
+                <a href="memories.html">صفحات الذكرى</a>
             </nav>
             <a href="community.html" class="btn btn-ghost btn-sm">العودة للمجتمع</a>
         </div>
@@ -64,8 +64,8 @@
             
             <!-- RIGHT COLUMN: Theme Presets (ثيمات فنية) -->
             <aside class="workspace-sidebar themes-sidebar" aria-labelledby="themes-title">
-                <h2 id="themes-title" class="sidebar-title">اختر ثيمًا روحانيًا</h2>
-                <p class="sidebar-subtitle">خلفيات سينمائية وهدوء بصري</p>
+                <h2 id="themes-title" class="sidebar-title">اختر خلفية البطاقة</h2>
+                <p class="sidebar-subtitle">خلفيات هادئة ومريحة للعين</p>
                 
                 <div class="themes-grid" id="themesContainer">
                     <!-- Dynamic Theme Selection Cards -->
@@ -101,20 +101,20 @@
             </aside>
 
             <!-- CENTER COLUMN: Poster Live Preview Viewport -->
-            <section class="workspace-preview-area" aria-label="معاينة حية للبطاقة">
+            <section class="workspace-preview-area" aria-label="معاينة البطاقة">
                 <div class="preview-wrapper">
                     <!-- The Interactive Canvas Preview Container -->
                     <div class="canvas-viewport" id="canvasViewport" data-ratio="square">
-                        <canvas id="previewCanvas" role="img" aria-label="معاينة حية للبطاقة — النص الحالي يظهر هنا"></canvas>
+                        <canvas id="previewCanvas" role="img" aria-label="معاينة البطاقة — النص الحالي يظهر هنا"></canvas>
                         
                         <!-- Overlay loading state indicator -->
                         <div class="viewport-loader" id="viewportLoader" hidden>
                             <span class="spinner"></span>
-                            <span>جاري معالجة الأبعاد...</span>
+                            <span>جارٍ تجهيز المعاينة…</span>
                         </div>
                     </div>
                     
-                    <p class="preview-hint">المعاينة تتحرك بلطف وهدوء لإعطائك إحساسًا بالجمال (تتوقف عند التصدير لضمان الجودة والسرعة)</p>
+                    <p class="preview-hint">المعاينة تتحرك بخفة، وتتوقف عند الحفظ.</p>
                 </div>
             </section>
 
@@ -217,7 +217,7 @@
                         </div>
                         <div class="control-row">
                             <div class="control-group flex-1">
-                                <label for="customTextColorPicker">لون خط حر</label>
+                                <label for="customTextColorPicker">لون النص</label>
                                 <input type="color" id="customTextColorPicker" value="#FAF6EE">
                             </div>
                             <div class="control-group flex-1">
@@ -323,11 +323,11 @@
 
                     <!-- Section C: Sizing aspect ratio selection -->
                     <div class="control-group">
-                        <label>أبعاد ومقاس البطاقة</label>
+                        <label>مقاس البطاقة</label>
                         <div class="ratio-options-grid" id="ratioSelectors">
                             <button class="ratio-btn active" data-ratio="square" aria-label="أبعاد مربعة 1080x1080">
                                 <span class="ratio-icon ratio-icon--square"></span>
-                                <span class="ratio-label">تغذية مربعة (1:1)</span>
+                                <span class="ratio-label">مربع للمنشورات (١:١)</span>
                             </button>
                             <button class="ratio-btn" data-ratio="story" aria-label="أبعاد ستوري 1080x1920">
                                 <span class="ratio-icon ratio-icon--story"></span>
@@ -350,7 +350,7 @@
                             <span>تحميل البطاقة (PNG)</span>
                         </button>
                         <button type="button" id="shareBtn" class="btn btn-ghost btn-block">
-                            <span>مشاركة سريعة للهاتف</span>
+                            <span>مشاركة على الهاتف</span>
                         </button>
                         <button type="button" id="publishBtn" class="btn btn-secondary btn-block publish-btn">
                             <span>نشر في معرض المجتمع</span>

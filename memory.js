@@ -355,7 +355,7 @@
             card.innerHTML = `
                 <div class="dhikr-card__header">
                     <span class="dhikr-card__title">${item.text}</span>
-                    <span class="dhikr-card__badge">الهدف ${item.target}</span>
+                    <span class="dhikr-card__badge">${item.target} مرة</span>
                 </div>
                 
                 <div class="dhikr-card__counter">
@@ -607,7 +607,7 @@
         function createLinkRow(titleVal = '', urlVal = '') {
             const rows = linksContainer.querySelectorAll('.edit-link-row');
             if (rows.length >= 5) {
-                showToast('الحد الأقصى هو 5 روابط');
+                showToast('أقصى عدد للروابط ٥');
                 return;
             }
 
@@ -765,7 +765,7 @@
             }
 
             btnSubmit.disabled = true;
-            btnSubmit.textContent = 'جاري إرسال طلبك...';
+            btnSubmit.textContent = 'جارٍ إرسال طلبك...';
 
             try {
                 const response = await timedFetch(`${API_BASE}/api/memory/update-propose`, {

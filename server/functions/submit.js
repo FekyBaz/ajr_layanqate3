@@ -49,7 +49,7 @@ export async function handler(event, context) {
         // Validate content type
         if (!validateContentType(content_type)) {
             logger.warn('[submit] Invalid content_type:', content_type);
-            return error(400, 'نوع المحتوى غير صالح', origin);
+            return error(400, 'نوع المشاركة غير صالح', origin);
         }
 
         // Sanitize message
