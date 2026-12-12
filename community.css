@@ -1110,6 +1110,21 @@ body.community-focus-mode .tree-card {
     text-decoration: none;
 }
 
+/* The tree canvas is a night window inside the page, so it carries the night
+   palette itself. These are the values from docs/DESIGN_SYSTEM.md §1 written
+   out under their own names: this page loads styles.css, which reuses the
+   --color-* names for its paper palette, so indirection through them would
+   hand the canvas the paper colours. The drawing code in tree/*.js reads these
+   tokens and never hardcodes a colour of its own. */
+#treeCanvas {
+    --tree-sky-top: #05070c;
+    --tree-sky-mid: #07090f;
+    --tree-sky-bottom: #0f141f;
+    --tree-gold: #d4a853;
+    --tree-gold-bright: #f2d28b;
+    --tree-ink: #f5f0e6;
+}
+
 /* Mamluk Mishkat Night — Community & Memories Unification */
 .community-body,
 .community-page,

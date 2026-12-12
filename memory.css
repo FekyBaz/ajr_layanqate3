@@ -37,7 +37,10 @@
 
 /* ── Islamic Ornament ──────────────────────────────────────────────────── */
 .memory-ornament {
-    font-size: 2rem;
+    /* The bismillah is one long ligature: on a 390px screen a fixed 2rem
+       pushes it into the card edges, so it scales with the viewport. */
+    font-size: clamp(1.5rem, 7vw, 2rem);
+    line-height: 1.5;
     color: var(--color-gold);
     margin-bottom: var(--space-md);
     opacity: 0.7;
@@ -111,7 +114,9 @@
     font-family: var(--font-display);
     font-size: 2.4rem;
     font-weight: 700;
-    color: #2a2015;
+    /* The name is the reason the page exists: it takes the page's primary
+       text token instead of a fixed brown that only worked on paper. */
+    color: var(--color-text-primary);
     text-shadow: 0 2px 4px rgba(140, 106, 53, 0.08);
     margin-bottom: var(--space-xs);
     line-height: var(--line-height-tight);

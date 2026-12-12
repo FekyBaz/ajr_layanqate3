@@ -1,3 +1,5 @@
+import { cssToken, cssColor } from './palette.js?v=20260523';
+
 /**
  * GlowEffects.js (Upgraded Cinematic Version)
  * Implements multi-layered horizontal atmospheric fog bands, radial vignette overlays,
@@ -17,9 +19,9 @@ export class GlowEffects {
         
         // 1. Deep cosmic spiritual night sky gradient backing
         const skyGrad = ctx.createLinearGradient(0, 0, 0, height);
-        skyGrad.addColorStop(0, '#060a12');      // Cosmic deep space black-navy
-        skyGrad.addColorStop(0.5, '#0b1424');    // Deep midnight teal
-        skyGrad.addColorStop(1, '#111f32');      // Soft navy blue ground
+        skyGrad.addColorStop(0, cssToken('--tree-sky-top', '#05070c'));
+        skyGrad.addColorStop(0.5, cssToken('--tree-sky-mid', '#07090f'));
+        skyGrad.addColorStop(1, cssToken('--tree-sky-bottom', '#0f141f'));
 
         ctx.fillStyle = skyGrad;
         ctx.fillRect(0, 0, width, height);
@@ -36,10 +38,10 @@ export class GlowEffects {
             centerX, centerY, 5, 
             centerX, centerY, haloRadius
         );
-        radialGlow.addColorStop(0, `rgba(220, 175, 110, ${0.18 + auraGrowth * 0.16})`); // warm radiant golden heart
-        radialGlow.addColorStop(0.28, `rgba(150, 115, 60, ${0.07 + auraGrowth * 0.08})`); // deep cosmic gold glow
-        radialGlow.addColorStop(0.65, 'rgba(17, 31, 50, 0.02)');
-        radialGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        radialGlow.addColorStop(0, cssColor('--tree-gold-bright', 0.18 + auraGrowth * 0.16)); // warm radiant golden heart
+        radialGlow.addColorStop(0.28, cssColor('--tree-gold', 0.07 + auraGrowth * 0.08)); // deep cosmic gold glow
+        radialGlow.addColorStop(0.65, cssColor('--tree-sky-bottom', 0.02));
+        radialGlow.addColorStop(1, cssColor('--tree-sky-top', 0));
 
         ctx.fillStyle = radialGlow;
         ctx.beginPath();
@@ -63,9 +65,9 @@ export class GlowEffects {
 
         // --- LAYER 1: Deep Ground Mist (Fades the root structure) ---
         const groundGrad = ctx.createLinearGradient(0, height * 0.7, 0, height);
-        groundGrad.addColorStop(0, 'rgba(11, 20, 36, 0)');
-        groundGrad.addColorStop(0.5, 'rgba(27, 45, 70, 0.12)'); // subtle blue fog
-        groundGrad.addColorStop(1, `rgba(220, 175, 110, ${0.04 + auraGrowth * 0.08})`); // warmer golden horizon edge
+        groundGrad.addColorStop(0, cssColor('--tree-sky-mid', 0));
+        groundGrad.addColorStop(0.5, cssColor('--tree-gold', 0.12)); // subtle blue fog
+        groundGrad.addColorStop(1, cssColor('--tree-gold-bright', 0.04 + auraGrowth * 0.08)); // warmer golden horizon edge
 
         ctx.fillStyle = groundGrad;
         ctx.fillRect(0, height * 0.7, width, height * 0.3);
@@ -73,18 +75,18 @@ export class GlowEffects {
         // --- LAYER 2: Floating Ambient Mid-Canopy Mist Bands ---
         const waveY1 = height * 0.55 + Math.sin(this.fogTime) * 15;
         const mistGrad1 = ctx.createLinearGradient(0, waveY1 - 50, 0, waveY1 + 50);
-        mistGrad1.addColorStop(0, 'rgba(27, 45, 70, 0)');
-        mistGrad1.addColorStop(0.5, `rgba(220, 175, 110, ${0.03 + auraGrowth * 0.05})`); // dynamic soft golden mist
-        mistGrad1.addColorStop(1, 'rgba(27, 45, 70, 0)');
+        mistGrad1.addColorStop(0, cssColor('--tree-gold', 0));
+        mistGrad1.addColorStop(0.5, cssColor('--tree-gold-bright', 0.03 + auraGrowth * 0.05)); // dynamic soft golden mist
+        mistGrad1.addColorStop(1, cssColor('--tree-gold', 0));
 
         ctx.fillStyle = mistGrad1;
         ctx.fillRect(0, waveY1 - 50, width, 100);
 
         const waveY2 = height * 0.35 + Math.cos(this.fogTime * 0.75) * 12;
         const mistGrad2 = ctx.createLinearGradient(0, waveY2 - 40, 0, waveY2 + 40);
-        mistGrad2.addColorStop(0, 'rgba(11, 20, 36, 0)');
-        mistGrad2.addColorStop(0.5, 'rgba(27, 45, 70, 0.05)'); // soft twilight teal mist
-        mistGrad2.addColorStop(1, 'rgba(11, 20, 36, 0)');
+        mistGrad2.addColorStop(0, cssColor('--tree-sky-mid', 0));
+        mistGrad2.addColorStop(0.5, cssColor('--tree-gold', 0.05)); // soft twilight teal mist
+        mistGrad2.addColorStop(1, cssColor('--tree-sky-mid', 0));
 
         ctx.fillStyle = mistGrad2;
         ctx.fillRect(0, waveY2 - 40, width, 80);
@@ -103,9 +105,9 @@ export class GlowEffects {
         const cx = width / 2;
         const cy = height / 2;
         const vignette = ctx.createRadialGradient(cx, cy, Math.min(cx, cy) * 0.8, cx, cy, Math.max(cx, cy) * 1.3);
-        vignette.addColorStop(0, 'rgba(0, 0, 0, 0)');
-        vignette.addColorStop(0.6, 'rgba(6, 10, 18, 0.15)');
-        vignette.addColorStop(1, 'rgba(4, 6, 10, 0.65)'); // thick cinematic vignette edges
+        vignette.addColorStop(0, cssColor('--tree-sky-top', 0));
+        vignette.addColorStop(0.6, cssColor('--tree-sky-top', 0.15));
+        vignette.addColorStop(1, cssColor('--tree-sky-top', 0.65)); // thick cinematic vignette edges
 
         ctx.fillStyle = vignette;
         ctx.fillRect(0, 0, width, height);
@@ -135,7 +137,7 @@ export class GlowEffects {
         const radialGlow = ctx.createRadialGradient(x, y, 0, x, y, radius);
         radialGlow.addColorStop(0, color);
         radialGlow.addColorStop(0.3, color.replace(/[\d\.]+\)$/, '0.3)'));
-        radialGlow.addColorStop(1, 'rgba(0,0,0,0)');
+        radialGlow.addColorStop(1, cssColor('--tree-sky-top', 0));
 
         ctx.fillStyle = radialGlow;
         ctx.beginPath();

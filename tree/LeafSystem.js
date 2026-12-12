@@ -1,3 +1,5 @@
+import { cssToken, cssColor } from './palette.js?v=20260523';
+
 /**
  * LeafSystem.js (Upgraded Cinematic Version)
  * Employs offscreen canvas pre-rendering to cache foliage asset textures.
@@ -73,7 +75,7 @@ export class LeafSystem {
         const lightness = 22;  // darkened for depth haze
 
         // Pre-render soft drop shadow for depth atmospheric blending
-        ctx.shadowColor = 'rgba(11, 20, 36, 0.45)';
+        ctx.shadowColor = cssColor('--tree-sky-mid', 0.45);
         ctx.shadowBlur = 6;
         ctx.shadowOffsetX = 1;
         ctx.shadowOffsetY = 2;
@@ -116,7 +118,7 @@ export class LeafSystem {
         const lightness = 35;
 
         // Pre-render soft drop shadow for depth blending
-        ctx.shadowColor = 'rgba(8, 14, 25, 0.35)';
+        ctx.shadowColor = cssColor('--tree-sky-top', 0.35);
         ctx.shadowBlur = 4;
         ctx.shadowOffsetX = 1;
         ctx.shadowOffsetY = 1.5;
@@ -189,7 +191,7 @@ export class LeafSystem {
         const lightness = 42;
 
         // Pre-render soft drop shadow for depth blending
-        ctx.shadowColor = 'rgba(6, 10, 20, 0.30)';
+        ctx.shadowColor = cssColor('--tree-sky-top', 0.3);
         ctx.shadowBlur = 3;
         ctx.shadowOffsetX = 0.5;
         ctx.shadowOffsetY = 1;
@@ -260,8 +262,8 @@ export class LeafSystem {
     drawVectorStar(ctx, size) {
         // Softened golden gradient to reduce visual glare
         const metallicGold = ctx.createLinearGradient(-size, -size, size, size);
-        metallicGold.addColorStop(0, '#e5d3b3'); // Softer cream gold
-        metallicGold.addColorStop(0.5, '#b8945f'); // Warm mid brass
+        metallicGold.addColorStop(0, cssToken('--tree-gold-bright', '#f2d28b')); // Softer cream gold
+        metallicGold.addColorStop(0.5, cssToken('--tree-gold', '#d4a853')); // Warm mid brass
         metallicGold.addColorStop(1, '#785628'); // Muted bronze shadow
 
         ctx.beginPath();
@@ -276,7 +278,7 @@ export class LeafSystem {
         ctx.fill();
 
         // Center sparkle core (toned down to soft cream gold highlight)
-        ctx.fillStyle = '#fbf2d8';
+        ctx.fillStyle = cssToken('--tree-ink', '#f5f0e6');
         ctx.beginPath();
         ctx.arc(0, 0, size * 0.22, 0, Math.PI * 2);
         ctx.fill();
@@ -306,7 +308,7 @@ export class LeafSystem {
         }
 
         // Amber core
-        ctx.fillStyle = '#c8a673';
+        ctx.fillStyle = cssToken('--tree-gold', '#d4a853');
         ctx.beginPath();
         ctx.arc(0, 0, size * 0.25, 0, Math.PI * 2);
         ctx.fill();
@@ -382,8 +384,8 @@ export class LeafSystem {
 
         // Draw extremely soft gold/bronze backing glow natively (quiet twilight accents, reduced glare)
         const radialGlow = ctx.createRadialGradient(0, 0, 0, 0, 0, 25);
-        radialGlow.addColorStop(0, 'rgba(200, 166, 115, 0.08)'); // Muted gold backing (quieter)
-        radialGlow.addColorStop(0.5, 'rgba(212, 175, 55, 0.02)');
+        radialGlow.addColorStop(0, cssColor('--tree-gold', 0.08)); // Muted gold backing (quieter)
+        radialGlow.addColorStop(0.5, cssColor('--tree-gold', 0.02));
         radialGlow.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = radialGlow;
         ctx.beginPath();

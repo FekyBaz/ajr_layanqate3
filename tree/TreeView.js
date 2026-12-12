@@ -1,3 +1,5 @@
+import { cssToken, cssColor } from './palette.js?v=20260523';
+
 /**
  * TreeView.js (Upgraded Cinematic Version)
  * Main entry orchestrator. Manages canvas drawing frame loops, Retina DPI resolutions,
@@ -10,6 +12,7 @@ import { LeafSystem } from './LeafSystem.js?v=20260523';
 import { GlowEffects } from './GlowEffects.js?v=20260523';
 import { TreeAnimations } from './TreeAnimations.js?v=20260523';
 import { RealtimeEngine } from './RealtimeEngine.js?v=20260523';
+
 
 export class TreeView {
     constructor(canvasId) {
@@ -389,8 +392,8 @@ export class TreeView {
                     p.trail[0].x, p.trail[0].y, 
                     p.x, p.y
                 );
-                trailGrad.addColorStop(0, 'rgba(200, 166, 115, 0)');
-                trailGrad.addColorStop(1, 'rgba(240, 223, 193, 0.75)');
+                trailGrad.addColorStop(0, cssColor('--tree-gold', 0));
+                trailGrad.addColorStop(1, cssColor('--tree-gold-bright', 0.75));
                 this.ctx.strokeStyle = trailGrad;
                 this.ctx.lineWidth = p.size * 0.75;
                 this.ctx.lineCap = 'round';
@@ -399,9 +402,9 @@ export class TreeView {
 
             // Star tip glow
             const starGlow = this.ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 2.2);
-            starGlow.addColorStop(0, '#ffffff');
-            starGlow.addColorStop(0.5, '#fbf2d8');
-            starGlow.addColorStop(1, 'rgba(200, 166, 115, 0)');
+            starGlow.addColorStop(0, cssToken('--tree-ink', '#f5f0e6'));
+            starGlow.addColorStop(0.5, cssToken('--tree-ink', '#f5f0e6'));
+            starGlow.addColorStop(1, cssColor('--tree-gold', 0));
             this.ctx.fillStyle = starGlow;
             this.ctx.beginPath();
             this.ctx.arc(p.x, p.y, p.size * 2.2, 0, Math.PI * 2);
@@ -426,7 +429,7 @@ export class TreeView {
                 glow.x, 
                 glow.y, 
                 glow.radius, 
-                `rgba(251, 242, 216, ${glow.alpha * 0.8})`
+                cssColor('--tree-gold-bright', glow.alpha * 0.8)
             );
         }
         

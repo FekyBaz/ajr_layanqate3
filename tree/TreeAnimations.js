@@ -1,3 +1,5 @@
+import { cssToken, cssColor } from './palette.js?v=20260523';
+
 /**
  * TreeAnimations.js (Upgraded Cinematic Version)
  * Implements procedural organic branching utilizing fluid Bezier splines,
@@ -133,7 +135,7 @@ export class TreeAnimations {
             // Soil-merging gradient (fades to 0 opacity)
             const rootGrad = ctx.createLinearGradient(x, y, endX, endY);
             rootGrad.addColorStop(0, '#2e1e0f'); // trunk brown
-            rootGrad.addColorStop(1, 'rgba(11, 20, 36, 0)'); // deep indigo bg color
+            rootGrad.addColorStop(1, cssColor('--tree-sky-mid', 0)); // deep indigo bg color
 
             ctx.strokeStyle = rootGrad;
             ctx.lineWidth = trunkThickness * (0.5 - i * 0.05);
@@ -351,8 +353,8 @@ export class TreeAnimations {
             
             // Simulates background celestial light hitting the branch edge
             const highlightGrad = ctx.createLinearGradient(x, y, endX, endY);
-            highlightGrad.addColorStop(0, 'rgba(212, 175, 55, 0.48)'); // Warm soft gold highlight
-            highlightGrad.addColorStop(1, 'rgba(251, 242, 216, 0.15)'); // Halolight glow
+            highlightGrad.addColorStop(0, cssColor('--tree-gold', 0.48)); // Warm soft gold highlight
+            highlightGrad.addColorStop(1, cssColor('--tree-gold-bright', 0.15)); // Halolight glow
 
             ctx.strokeStyle = highlightGrad;
             ctx.lineWidth = thickness * 0.3; // slightly wider highlight to catch light

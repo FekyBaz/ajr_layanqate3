@@ -1,3 +1,5 @@
+import { cssRgbPrefix } from './palette.js?v=20260523';
+
 /**
  * TreePhysics.js (Upgraded Cinematic Version)
  * Implements highly optimized wind sway dynamics, multi-layered parallax fireflies,
@@ -113,7 +115,7 @@ export class TreePhysics {
                       (depthLayer === 1 ? (Math.random() * 0.65 + 0.2) :
                                           (Math.random() * 0.85 + 0.4));
 
-            p.color = Math.random() > 0.4 ? 'rgba(200, 166, 115, ' : 'rgba(46, 204, 113, '; // Gold or Emerald
+            p.color = Math.random() > 0.4 ? cssRgbPrefix('--tree-gold', 'rgba(212, 168, 83, ') : 'rgba(46, 204, 113, '; // Gold or Emerald
             p.birth = this.time;
             p.life = Math.random() * 10000 + 8000; // Lives 8 to 18 seconds
             p.phase = Math.random() * Math.PI * 2;
