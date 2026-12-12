@@ -170,7 +170,7 @@ test('community submissions reads through the publishable key and returns the fu
     assert.equal(body.stats.goal.dailyTarget, 120);
     assert.ok(body.dailyFeature, 'daily feature enrichment should be present');
 
-    assert.equal(response.headers['Cache-Control'], 'no-store');
+    assert.match(response.headers['Cache-Control'], /^public, max-age=0, s-maxage=60/);
     assert.equal(response.headers['Access-Control-Allow-Origin'], TEST_ORIGIN);
     assert.doesNotMatch(response.body, /sb_secret_|sb_publishable_|test-project\.supabase\.co/);
 
