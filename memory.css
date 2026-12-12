@@ -2161,3 +2161,20 @@
 .dua-ameen-btn {
     color: var(--color-bg);
 }
+
+/* The dhikr cards kept their light-theme colours: a cream chip with
+   secondary text at 1.60:1, a brown total at 3.70:1, and white ink on the
+   gold button at 2.20:1. Same tokens as the rest of the night surface. */
+.dhikr-card__badge {
+    background: var(--color-gold-soft);
+    color: var(--color-gold-bright);
+    border-color: var(--color-border);
+}
+
+.dhikr-card__total {
+    color: var(--color-text-secondary);
+}
+
+.dhikr-btn__text {
+    color: var(--color-bg);
+}
