@@ -1,0 +1,202 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   أجر لا ينقطع — الهوية البصرية / brand identity
+   ورق، حِبر، وذهب واحد.  Paper, ink, one gold.
+
+   Single source of truth for the palette and the type system.
+   Load this AFTER the page stylesheet so its :root wins over the older
+   per-page token blocks.
+
+   القواعد — rules that keep new pages consistent:
+
+   1. لوحة واحدة: ورق + حبر + ذهب واحد.
+      No second accent, no decorative gradients, no glows. Gold is a signal
+      (one gold action per screen), not a surface. If a block needs emphasis,
+      change its border or its spacing before changing its background.
+   2. Three type roles, never mixed inside one block:
+        --font-display  Cairo        headings, buttons, labels, numbers
+        --font-body     Noto Naskh   prose, hadith, adhkar text
+        --font-sacred   Amiri        Qur'an and du'a
+   3. Arabic-Indic numerals stay as the pages already render them.
+   4. Three radii: --radius-sm (inputs, chips), --radius-lg (cards),
+      --radius-pill (pills). One shadow family, warm, never black.
+   5. Borders are hairlines in --color-border. Body text is --ink on --paper
+      and must never drop below ~4.5:1; --ink-faint is the floor for meta.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+    /* ── Palette ────────────────────────────────────────────────────────── */
+    --paper: #f7f1e4;
+    --paper-raised: #fffdf7;
+    --paper-sunken: #efe6d4;
+
+    --ink: #2a2118;
+    --ink-soft: #5b4b39;
+    --ink-faint: #7d6c56;
+
+    --gold: #a8813f;
+    --gold-ink: #7a5c2b;
+    --gold-wash: rgba(168, 129, 63, 0.12);
+    --hairline: rgba(138, 106, 53, 0.24);
+    --hairline-soft: rgba(138, 106, 53, 0.13);
+
+    --danger: #a63a2f;
+    --ok: #2f6b4f;
+
+    /* ── Tokens the existing sheets already read ────────────────────────── */
+    --color-bg: var(--paper);
+    --color-bg-deep: var(--paper-sunken);
+    --color-bg-primary: var(--paper);
+    --color-bg-secondary: #f2ead9;
+    --color-bg-accent: #e9dfc9;
+
+    --color-surface: var(--paper-raised);
+    --color-surface-elevated: #ffffff;
+    --color-surface-subtle: #fbf6ea;
+    --color-surface-hover: #fffaf0;
+    --color-muted: var(--paper-sunken);
+
+    --color-text-primary: var(--ink);
+    --color-text-secondary: var(--ink-soft);
+    --color-text-muted: var(--ink-faint);
+
+    --color-accent: var(--gold-ink);
+    --color-accent-primary: var(--gold-ink);
+    --color-accent-secondary: var(--gold-ink);
+    --color-accent-hover: #63491f;
+    --color-accent-light: rgba(122, 92, 43, 0.10);
+
+    --color-gold: var(--gold);
+    --color-gold-bright: #c39b57;
+    --color-gold-soft: var(--gold-wash);
+    --color-primary: var(--ink);
+
+    --color-border: var(--hairline);
+    --color-border-strong: rgba(138, 106, 53, 0.38);
+    --color-border-subtle: var(--hairline-soft);
+    --color-border-focus: var(--gold-ink);
+
+    --color-error: var(--danger);
+    --color-success: var(--ok);
+
+    /* ── Type roles ─────────────────────────────────────────────────────── */
+    --font-display: 'Cairo', 'Noto Naskh Arabic', system-ui, sans-serif;
+    --font-body: 'Noto Naskh Arabic', 'Amiri', 'Traditional Arabic', serif;
+    --font-sacred: 'Amiri', 'Noto Naskh Arabic', serif;
+    --font-primary: var(--font-body);
+    --font-quran: var(--font-sacred);
+    --font-ui: var(--font-display);
+
+    /* ── Type scale (root 18px) ─────────────────────────────────────────── */
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-md: 1rem;
+    --font-size-lg: 1.1875rem;
+    --font-size-xl: 1.375rem;
+    --font-size-2xl: 1.75rem;
+    --font-size-3xl: 2.25rem;
+    --font-size-base: 18px;
+
+    --line-height-tight: 1.35;
+    --line-height-normal: 1.85;
+    --line-height-relaxed: 1.95;
+    --line-height-quran: 2.1;
+
+    /* ── Space, radius, shadow ──────────────────────────────────────────── */
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2.25rem;
+    --space-2xl: 3rem;
+    --space-3xl: 4.5rem;
+    --space-4xl: 6rem;
+
+    --radius-xs: 4px;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 18px;
+    --radius-2xl: var(--radius-xl);
+    --radius-full: 999px;
+    --radius-pill: 999px;
+
+    --shadow-subtle: 0 1px 2px rgba(64, 45, 20, 0.05);
+    --shadow-soft: 0 6px 20px rgba(64, 45, 20, 0.06);
+    --shadow-card: 0 10px 30px rgba(64, 45, 20, 0.07);
+    --shadow-sm: var(--shadow-subtle);
+    --shadow-md: var(--shadow-soft);
+    --shadow-lg: var(--shadow-card);
+    --shadow-glow: none;
+
+    --transition-fast: 140ms ease;
+    --transition-normal: 240ms ease;
+    --transition-slow: 360ms ease;
+
+    --container-width: 1040px;
+    --container-max-width: var(--container-width);
+    --container-padding: var(--space-lg);
+}
+
+/* ── Type roles applied ─────────────────────────────────────────────────── */
+body {
+    font-family: var(--font-body);
+    font-size: var(--font-size-md);
+    line-height: var(--line-height-normal);
+    color: var(--ink);
+    background-color: var(--paper);
+    background-image: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.section-title,
+.btn,
+button,
+select,
+input,
+label,
+.site-nav a,
+.site-logo {
+    font-family: var(--font-display);
+}
+
+h1,
+h2,
+h3 {
+    color: var(--ink);
+    line-height: var(--line-height-tight);
+}
+
+p {
+    line-height: var(--line-height-relaxed);
+}
+
+/* Qur'an and du'a. Use this class instead of hardcoding a font. */
+.sacred-text {
+    font-family: var(--font-sacred);
+    line-height: var(--line-height-quran);
+    color: var(--ink);
+}
+
+/* ── One gold rule under section titles, instead of a gradient bar ──────── */
+.section-title::after {
+    width: 48px;
+    height: 2px;
+    background: var(--color-gold);
+    border-radius: var(--radius-xs);
+}
+
+/* ── Focus and selection ────────────────────────────────────────────────── */
+:focus-visible {
+    outline: 2px solid var(--gold-ink);
+    outline-offset: 2px;
+}
+
+::selection {
+    background: var(--gold-wash);
+    color: var(--ink);
+}

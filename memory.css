@@ -31,8 +31,8 @@
     position: absolute;
     top: 0;
     inset-inline: 0;
-    height: 8px;
-    background: linear-gradient(to left, #8c6a35, #e6ca98, #8c6a35);
+    height: 3px;
+    background: var(--color-gold);
 }
 
 /* ── Islamic Ornament ──────────────────────────────────────────────────── */
@@ -109,10 +109,9 @@
 /* ── Deceased Name ─────────────────────────────────────────────────────── */
 .memory-name {
     font-family: var(--font-display);
-    font-size: 2.4rem;
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
     font-weight: 700;
-    color: #2a2015;
-    text-shadow: 0 2px 4px rgba(140, 106, 53, 0.08);
+    color: var(--color-text-primary);
     margin-bottom: var(--space-xs);
     line-height: var(--line-height-tight);
 }
@@ -142,7 +141,7 @@
 .memory-section {
     margin-bottom: var(--space-2xl);
     text-align: start;
-    background: #ffffff;
+    background: var(--color-surface);
     border-radius: 20px;
     padding: 2.2rem 2.5rem;
     box-shadow: 0 4px 24px rgba(140, 106, 53, 0.04);
@@ -1979,10 +1978,17 @@
     cursor: default;
 }
 
-/* Mamluk Mishkat Night — Memory Page Unification */
-.memory-page,
-.memory-card {
+/* Page surfaces — paper system */
+.memory-page {
     background-color: var(--color-bg);
+    color: var(--color-text-primary);
+}
+
+.memory-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card);
     color: var(--color-text-primary);
 }
 
@@ -2006,5 +2012,5 @@
 .khatmah-juz--done {
     background: var(--color-gold-soft);
     border-color: var(--color-gold);
-    color: var(--color-gold-bright);
+    color: var(--color-gold-ink);
 }

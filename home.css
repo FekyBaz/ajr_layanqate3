@@ -961,7 +961,7 @@ body {
 
 .hero__badge {
     background: var(--color-gold-soft);
-    color: var(--color-gold-bright);
+    color: var(--color-accent);
     border: 1px solid var(--color-border-strong);
 }
 
@@ -975,28 +975,29 @@ body {
 }
 
 .hero__ayah {
-    background: rgba(15, 20, 31, 0.72);
+    background: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-inline-start: 3px solid var(--color-gold);
+    border-inline-start: 2px solid var(--color-gold);
 }
 
 .hero__ayah p {
+    font-family: var(--font-sacred);
     color: var(--color-text-primary);
 }
 
 .hero__ayah cite {
-    color: var(--color-gold-bright);
+    color: var(--color-text-muted);
 }
 
 .hero .btn-primary {
-    background: linear-gradient(135deg, #d4a853, #e8c474);
-    color: #07090f;
-    border-color: var(--color-gold-bright);
+    background: var(--color-accent);
+    color: #fffdf7;
+    border-color: var(--color-accent);
 }
 
 .hero .btn-primary:hover {
-    background: linear-gradient(135deg, #e5be6d, #f2d28b);
-    color: #07090f;
+    background: var(--color-accent-hover);
+    color: #fffdf7;
 }
 
 .hero .btn-secondary {
@@ -1073,14 +1074,14 @@ body {
 }
 
 #submit-btn {
-    background: linear-gradient(135deg, #d4a853, #e8c474);
-    border-color: var(--color-gold-bright);
-    color: #07090f;
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #fffdf7;
 }
 
 #submit-btn:hover {
-    background: linear-gradient(135deg, #e5be6d, #f2d28b);
-    color: #07090f;
+    background: var(--color-accent-hover);
+    color: #fffdf7;
 }
 
 #homePostersGrid a,
@@ -1107,17 +1108,17 @@ body {
 .martyrs-preview .btn-primary,
 .martyrs-callout .btn-primary,
 #project-share .btn-primary {
-    background: linear-gradient(135deg, #d4a853, #e8c474);
-    border-color: var(--color-gold-bright);
-    color: #07090f;
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #fffdf7;
 }
 
 .recent-memories__cta--primary:hover,
 .martyrs-preview .btn-primary:hover,
 .martyrs-callout .btn-primary:hover,
 #project-share .btn-primary:hover {
-    background: linear-gradient(135deg, #e5be6d, #f2d28b);
-    color: #07090f;
+    background: var(--color-accent-hover);
+    color: #fffdf7;
 }
 
 .footer {
