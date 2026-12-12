@@ -1,3 +1,7 @@
+.memories-page__stats[hidden] {
+    display: none;
+}
+
 /* ═══════════════════════════════════════════════════════════════════════════
    أجر لا ينقطع - Endless Reward
    Stylesheet for the Arabic-first spiritual contribution page
