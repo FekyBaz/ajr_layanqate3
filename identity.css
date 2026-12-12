@@ -1,82 +1,107 @@
 /* ═══════════════════════════════════════════════════════════════════════════
    أجر لا ينقطع — الهوية البصرية / brand identity
-   ورق، حِبر، وذهب واحد.  Paper, ink, one gold.
+   المشكاة الليلية: حبر فاتح على ليل دافئ، وذهب واحد.
+   The night Mishkat: warm ink on warm night, one gold.
 
-   Single source of truth for the palette and the type system.
-   Load this AFTER the page stylesheet so its :root wins over the older
-   per-page token blocks.
+   Single source of truth for the palette and the type system on every page.
+   Load this AFTER the page stylesheet; no page defines its own tokens.
 
    القواعد — rules that keep new pages consistent:
 
-   1. لوحة واحدة: ورق + حبر + ذهب واحد.
-      No second accent, no decorative gradients, no glows. Gold is a signal
-      (one gold action per screen), not a surface. If a block needs emphasis,
-      change its border or its spacing before changing its background.
+   1. لوحة واحدة: ليل دافئ + حبر + ذهب واحد.
+      No second accent, no gradient fills, no glows, no neon. Gold is a
+      signal: one gold action per screen, hairlines for borders. If a block
+      needs emphasis, change its border or its spacing before its background.
    2. Three type roles, never mixed inside one block:
         --font-display  Cairo        headings, buttons, labels, numbers
-        --font-body     Noto Naskh   prose, hadith, adhkar text
+        --font-body     Noto Naskh   prose, hadith, adhkar
         --font-sacred   Amiri        Qur'an and du'a
    3. Arabic-Indic numerals stay as the pages already render them.
    4. Three radii: --radius-sm (inputs, chips), --radius-lg (cards),
-      --radius-pill (pills). One shadow family, warm, never black.
-   5. Borders are hairlines in --color-border. Body text is --ink on --paper
-      and must never drop below ~4.5:1; --ink-faint is the floor for meta.
+      --radius-pill (pills). One shadow family: dark and quiet, never a glow.
+   5. Borders are hairlines in --color-border. Every text role below is
+      measured against --night and --surface; --ink-faint is the floor at
+      7:1 and no text may go below it. Gold text uses --gold (9.6:1 on
+      --night). Text ON a gold fill uses --gold-ink (9.05:1 on --gold).
    ═══════════════════════════════════════════════════════════════════════════ */
 
 :root {
-    /* ── Palette ────────────────────────────────────────────────────────── */
-    --paper: #f7f1e4;
-    --paper-raised: #fffdf7;
-    --paper-sunken: #efe6d4;
+    /* ── Surfaces ───────────────────────────────────────────────────────── */
+    --night: #0d0f16;
+    --surface: #151824;
+    --surface-raised: #1b1f2c;
+    --surface-sunken: #090b11;
+    --surface-hover: #1e2230;
 
-    --ink: #2a2118;
-    --ink-soft: #5b4b39;
-    --ink-faint: #7d6c56;
+    /* ── Ink ────────────────────────────────────────────────────────────── */
+    --ink: #f4eee2;
+    --ink-soft: #c9beaa;
+    --ink-faint: #a89b84;
 
-    --gold: #a8813f;
-    --gold-ink: #7a5c2b;
-    --gold-wash: rgba(168, 129, 63, 0.12);
-    --hairline: rgba(138, 106, 53, 0.24);
-    --hairline-soft: rgba(138, 106, 53, 0.13);
+    /* ── One gold ───────────────────────────────────────────────────────── */
+    --gold: #d8b273;
+    --gold-strong: #e0c08a;
+    --gold-ink: #14161f;
+    --gold-soft: rgba(216, 178, 115, 0.12);
+    --hairline: rgba(216, 178, 115, 0.20);
+    --hairline-soft: rgba(216, 178, 115, 0.10);
 
-    --danger: #a63a2f;
-    --ok: #2f6b4f;
+    --ok: #7bc59a;
+    --danger: #e08a7d;
 
-    /* ── Tokens the existing sheets already read ────────────────────────── */
-    --color-bg: var(--paper);
-    --color-bg-deep: var(--paper-sunken);
-    --color-bg-primary: var(--paper);
-    --color-bg-secondary: #f2ead9;
-    --color-bg-accent: #e9dfc9;
+    /* ── Tokens the page sheets read ────────────────────────────────────── */
+    --color-bg: var(--night);
+    --color-bg-deep: var(--surface-sunken);
+    --color-bg-primary: var(--night);
+    --color-bg-secondary: #111420;
+    --color-bg-accent: var(--surface-raised);
+    --color-bg-hero: var(--night);
 
-    --color-surface: var(--paper-raised);
-    --color-surface-elevated: #ffffff;
-    --color-surface-subtle: #fbf6ea;
-    --color-surface-hover: #fffaf0;
-    --color-muted: var(--paper-sunken);
+    --color-surface: var(--surface);
+    --color-surface-elevated: var(--surface-raised);
+    --color-surface-subtle: #12151f;
+    --color-surface-hover: var(--surface-hover);
+    --color-muted: #12151f;
 
     --color-text-primary: var(--ink);
     --color-text-secondary: var(--ink-soft);
     --color-text-muted: var(--ink-faint);
-
-    --color-accent: var(--gold-ink);
-    --color-accent-primary: var(--gold-ink);
-    --color-accent-secondary: var(--gold-ink);
-    --color-accent-hover: #63491f;
-    --color-accent-light: rgba(122, 92, 43, 0.10);
-
-    --color-gold: var(--gold);
-    --color-gold-bright: #c39b57;
-    --color-gold-soft: var(--gold-wash);
+    --color-text: var(--ink);
     --color-primary: var(--ink);
+    --text-color: var(--ink);
+    --muted-text: var(--ink-faint);
+
+    --color-accent: var(--gold);
+    --color-accent-primary: var(--gold);
+    --color-accent-secondary: var(--gold);
+    --color-accent-hover: var(--gold-strong);
+    --color-accent-light: var(--gold-soft);
+    --color-gold: var(--gold);
+    --color-gold-bright: var(--gold-strong);
+    --color-gold-soft: var(--gold-soft);
+    --color-gold-ink: var(--gold-ink);
+    --color-on-accent: var(--gold-ink);
 
     --color-border: var(--hairline);
-    --color-border-strong: rgba(138, 106, 53, 0.38);
+    --color-border-strong: rgba(216, 178, 115, 0.34);
     --color-border-subtle: var(--hairline-soft);
-    --color-border-focus: var(--gold-ink);
+    --color-border-focus: var(--gold);
 
     --color-error: var(--danger);
     --color-success: var(--ok);
+
+    /* Aliases used by martyrs.css (previously undefined: the five broken vars) */
+    --accent: var(--gold);
+    --accent-hover: var(--gold-strong);
+    --accent-soft: var(--gold-soft);
+    --bg: var(--night);
+    --border: var(--hairline);
+    --card: var(--surface);
+    --muted: var(--ink-faint);
+    --text: var(--ink);
+
+    --color-amber-glow: rgba(216, 178, 115, 0.10);
+    --color-beam-cool: rgba(120, 140, 190, 0.06);
 
     /* ── Type roles ─────────────────────────────────────────────────────── */
     --font-display: 'Cairo', 'Noto Naskh Arabic', system-ui, sans-serif;
@@ -120,9 +145,9 @@
     --radius-full: 999px;
     --radius-pill: 999px;
 
-    --shadow-subtle: 0 1px 2px rgba(64, 45, 20, 0.05);
-    --shadow-soft: 0 6px 20px rgba(64, 45, 20, 0.06);
-    --shadow-card: 0 10px 30px rgba(64, 45, 20, 0.07);
+    --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.30);
+    --shadow-soft: 0 6px 20px rgba(0, 0, 0, 0.34);
+    --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.40);
     --shadow-sm: var(--shadow-subtle);
     --shadow-md: var(--shadow-soft);
     --shadow-lg: var(--shadow-card);
@@ -135,6 +160,9 @@
     --container-width: 1040px;
     --container-max-width: var(--container-width);
     --container-padding: var(--space-lg);
+
+    /* Layout helpers some sheets read */
+    --collapsed-height: 0px;
 }
 
 /* ── Type roles applied ─────────────────────────────────────────────────── */
@@ -143,7 +171,7 @@ body {
     font-size: var(--font-size-md);
     line-height: var(--line-height-normal);
     color: var(--ink);
-    background-color: var(--paper);
+    background-color: var(--night);
     background-image: none;
 }
 
@@ -182,21 +210,61 @@ p {
     color: var(--ink);
 }
 
-/* ── One gold rule under section titles, instead of a gradient bar ──────── */
+/* ── One gold rule under section titles, no gradient bar ────────────────── */
 .section-title::after {
     width: 48px;
     height: 2px;
-    background: var(--color-gold);
+    background: var(--gold);
     border-radius: var(--radius-xs);
 }
 
 /* ── Focus and selection ────────────────────────────────────────────────── */
 :focus-visible {
-    outline: 2px solid var(--gold-ink);
+    outline: 2px solid var(--gold);
     outline-offset: 2px;
 }
 
 ::selection {
-    background: var(--gold-wash);
+    background: rgba(216, 178, 115, 0.24);
     color: var(--ink);
+}
+
+/* Shared surfaces and controls: several pages use .card, .state-message and
+   raw form controls without a local rule. Defining them here means a new page
+   cannot land light. */
+.card,
+.card-soft,
+.card-elevated,
+.card-outline,
+.state-message {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    color: var(--color-text-primary);
+}
+
+input,
+select,
+textarea {
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--color-text-muted);
+    opacity: 1;
+}
+
+select option {
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+}
+
+/* Links inherit the accent so unstyled anchors never fall back to UA blue */
+a {
+    color: var(--color-accent);
 }

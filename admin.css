@@ -408,7 +408,7 @@ header h1 {
 .period-selector { display: flex; gap: var(--space-xs); }
 .period-btn { padding: var(--space-xs) var(--space-md); border: 2px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); cursor: pointer; font-family: var(--font-primary); font-size: var(--font-size-sm); font-weight: 600; color: var(--color-text-secondary); transition: all 0.2s ease; }
 .period-btn:hover { border-color: var(--color-accent); transform: translateY(-1px); }
-.period-btn.active { background: var(--color-accent); color: white; border-color: var(--color-accent); box-shadow: 0 4px 12px rgba(140, 106, 53, 0.2); }
+.period-btn.active { background: var(--color-accent); color: var(--color-on-accent); border-color: var(--color-accent); box-shadow: 0 4px 12px rgba(140, 106, 53, 0.2); }
 
 .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-lg); margin-bottom: var(--space-xl); }
 .stat-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-lg); text-align: center; box-shadow: var(--shadow-subtle); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease; }
@@ -825,7 +825,7 @@ header h1 {
 }
 .admin-approve-btn {
     background: var(--color-accent, #8c6a35);
-    color: white;
+    color: var(--color-on-accent);
     padding: 8px 24px;
     border: none;
     border-radius: 8px;

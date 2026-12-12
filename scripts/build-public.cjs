@@ -12,7 +12,6 @@ const DEFAULT_OUTPUT_DIR = path.join(ROOT, 'dist');
 // not included in the static publish directory.
 const PUBLIC_FILES = [
   'PRIVACY.md',
-  'adhkar.css',
   'adhkar.html',
   'adhkar.js',
   'admin.css',

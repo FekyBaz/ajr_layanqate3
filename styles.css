@@ -12,107 +12,7 @@
 /* ═══════════════════════════════════════════════════════════════════════════
    CSS Custom Properties (Design Tokens)
    ═══════════════════════════════════════════════════════════════════════════ */
-:root {
-    --container-width: 1000px;
 
-    --space-xs: 0.25rem;
-    --space-sm: 0.5rem;
-    --space-md: 1rem;
-    --space-lg: 1.5rem;
-    --space-xl: 2.5rem;
-
-    --radius-sm: 6px;
-    --radius-md: 14px;
-    --radius-lg: 20px;
-
-    --shadow-soft: 0 12px 32px rgba(77, 55, 26, 0.08);
-    --shadow-subtle: 0 4px 14px rgba(77, 55, 26, 0.06);
-
-    --color-bg: #f6f0e4;
-    --color-surface: #fffaf1;
-    --color-accent: #8c6a35;
-    --color-muted: #ede3d2;
-    --color-text-primary: #2f261b;
-    --color-text-secondary: #5c4d3b;
-
-    --font-size-xl: 2rem;
-    --font-size-lg: 1.5rem;
-    --font-size-md: 1rem;
-    --font-size-sm: 0.875rem;
-    --font-size-xs: 0.75rem;
-
-    /* Color Palette - Islamic emerald + gold identity */
-    --color-bg-primary: var(--color-bg);
-    --color-bg-secondary: #efe4d2;
-    --color-bg-accent: #e5d8c2;
-    --color-bg-hero: radial-gradient(circle at 15% 15%, rgba(244, 212, 157, 0.36), transparent 38%),
-        radial-gradient(circle at 80% 18%, rgba(255, 250, 242, 0.22), transparent 31%),
-        radial-gradient(circle at 78% 85%, rgba(191, 149, 90, 0.3), transparent 47%),
-        linear-gradient(145deg, #4b3a25 0%, #6a5334 45%, #8a6a40 100%);
-
-    --color-text-primary: #2f261b;
-    --color-text-secondary: #5c4d3b;
-    --color-text-muted: #8b7961;
-
-    --color-accent-primary: var(--color-accent);
-    --color-accent-hover: #74562b;
-    --color-accent-light: rgba(140, 106, 53, 0.14);
-    --color-gold: #c8a673;
-    --color-gold-soft: #f0dfc1;
-
-    --color-border: #d6c6ab;
-    --color-border-focus: #9a7442;
-
-    --color-error: #c0392b;
-    /* Error red */
-    --color-success: #27ae60;
-    /* Success green */
-
-    /* Typography */
-    --font-primary: 'Noto Naskh Arabic', 'Amiri', 'Traditional Arabic', serif;
-    --font-display: 'Cairo', 'Noto Naskh Arabic', serif;
-    --font-size-base: 18px;
-    --font-size-sm: 0.875rem;
-    --font-size-md: 1rem;
-    --font-size-lg: 1.25rem;
-    --font-size-xl: var(--font-size-lg);
-    --font-size-2xl: 2rem;
-    --font-size-3xl: 2.5rem;
-
-    --line-height-tight: 1.55;
-    --line-height-normal: 1.8;
-    --line-height-relaxed: 2;
-
-    /* Spacing */
-    --space-xs: 0.25rem;
-    --space-sm: 0.5rem;
-    --space-md: 1rem;
-    --space-lg: 1.5rem;
-    --space-xl: 2.5rem;
-    --space-2xl: 3rem;
-    --space-3xl: 4rem;
-    --space-4xl: 6rem;
-
-    /* Border Radius */
-    --radius-sm: 6px;
-    --radius-md: 14px;
-    --radius-lg: 20px;
-    --radius-xl: 20px;
-
-    /* Shadows */
-    --shadow-sm: var(--shadow-subtle);
-    --shadow-md: var(--shadow-soft);
-    --shadow-lg: var(--shadow-soft);
-
-    /* Transitions */
-    --transition-fast: 150ms ease;
-    --transition-normal: 280ms ease;
-    --transition-slow: 420ms ease;
-
-    /* Container */
-    --container-max-width: var(--container-width);
-    --container-padding: var(--space-lg);
-}
 
 /* ═══════════════════════════════════════════════════════════════════════════
    CSS Reset & Base Styles
@@ -145,9 +45,8 @@ body {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     background-image:
-        radial-gradient(circle at 20% 4%, rgba(200, 166, 115, 0.14), transparent 42%),
-        radial-gradient(circle at 83% 10%, rgba(255, 255, 255, 0.4), transparent 34%),
-        linear-gradient(rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.38));
+        radial-gradient(circle at 20% 4%, rgba(216, 178, 115, 0.07), transparent 46%),
+        radial-gradient(circle at 83% 10%, rgba(216, 178, 115, 0.035), transparent 40%);
     background-size: auto;
 }
 
@@ -163,7 +62,7 @@ body {
     top: -100%;
     inset-inline-start: 0;
     background: var(--color-accent-primary);
-    color: white;
+    color: var(--color-on-accent);
     padding: var(--space-sm) var(--space-md);
     z-index: 1000;
     transition: top var(--transition-fast);
@@ -194,7 +93,7 @@ main>section::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0));
+    background: linear-gradient(180deg, rgba(216, 178, 115, 0.05), transparent);
     pointer-events: none;
 }
 
@@ -278,7 +177,7 @@ canvas {
 .btn-primary,
 .btn--primary {
     background: var(--color-accent);
-    color: white;
+    color: var(--color-on-accent);
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
 }
 
@@ -302,7 +201,7 @@ canvas {
 .btn--secondary:hover,
 .btn--secondary:focus {
     background: var(--color-accent);
-    color: white;
+    color: var(--color-on-accent);
 }
 
 .btn-ghost {
@@ -321,7 +220,7 @@ canvas {
     padding: var(--space-lg) var(--space-xl);
     font-size: var(--font-size-lg);
     background: var(--color-accent-primary);
-    color: white;
+    color: var(--color-on-accent);
     box-shadow: var(--shadow-md);
     position: relative;
     overflow: hidden;
@@ -329,7 +228,7 @@ canvas {
 
 .btn--submit:hover:not(:disabled),
 .btn--submit:focus:not(:disabled) {
-    background: #7d6033;
+    background: var(--color-accent);
     transform: translateY(-1px);
     box-shadow: 0 10px 24px rgba(77, 55, 26, 0.16);
 }
@@ -491,7 +390,7 @@ canvas {
     border: 1px solid rgba(201, 170, 113, 0.2);
     border-inline-start: 4px solid var(--color-gold);
     border-radius: var(--radius-lg);
-    background: rgba(255, 251, 242, 0.1);
+    background: rgba(216, 178, 115, 0.06);
     backdrop-filter: blur(4px);
 }
 
@@ -518,8 +417,8 @@ canvas {
 /* Hero Context Override: Balanced Hierarchy */
 .hero .btn-primary,
 .hero .btn--primary {
-    background: linear-gradient(135deg, #C79A3B, #A8741F);
-    color: #ffffff;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
     border: none;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
 }
@@ -535,8 +434,8 @@ canvas {
 
 .hero .btn-secondary,
 .hero .btn--secondary {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(216, 178, 115, 0.06);
+    border: 1px solid rgba(216, 178, 115, 0.06);
     color: #ffffff;
     backdrop-filter: blur(4px);
     box-shadow: none;
@@ -546,7 +445,7 @@ canvas {
 .hero .btn-secondary:focus-visible,
 .hero .btn--secondary:hover,
 .hero .btn--secondary:focus-visible {
-    background: rgba(255, 255, 255, 0.15);
+    background: rgba(216, 178, 115, 0.06);
     border-color: rgba(255, 255, 255, 0.45);
     transform: translateY(-2px);
     color: #ffffff;
@@ -560,7 +459,7 @@ canvas {
 
 .hero .btn-ghost:hover,
 .hero .btn-ghost:focus-visible {
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(216, 178, 115, 0.06);
     color: #ffffff;
     border-color: rgba(255, 255, 255, 0.4);
 }
@@ -595,7 +494,7 @@ canvas {
     align-items: center;
     gap: var(--space-lg);
     padding: var(--space-lg);
-    background: linear-gradient(145deg, #fcf7ed, #f0e5cf);
+    background: var(--color-surface);
     border-radius: var(--radius-lg);
     border: 1px solid rgba(201, 170, 113, 0.3);
     transition: transform var(--transition-normal), box-shadow var(--transition-normal);
@@ -612,8 +511,8 @@ canvas {
     justify-content: center;
     width: 48px;
     height: 48px;
-    background: linear-gradient(140deg, rgba(20, 108, 67, 0.16), rgba(201, 170, 113, 0.26));
-    color: #0f5a37;
+    background: var(--color-accent-light);
+    color: var(--color-accent);
     font-size: var(--font-size-xl);
     font-weight: 680;
     border-radius: 50%;
@@ -646,7 +545,7 @@ canvas {
    ═══════════════════════════════════════════════════════════════════════════ */
 .form-section {
     padding: var(--space-3xl) 0;
-    background: linear-gradient(180deg, var(--color-bg-secondary), #e8dfca);
+    background: var(--color-surface);
     scroll-margin-top: 1.5rem;
 }
 
@@ -666,7 +565,7 @@ canvas {
 
 .trust-strip__item {
     color: #fef8eb;
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(216, 178, 115, 0.06);
     border: 1px solid rgba(242, 221, 181, 0.5);
     padding: 0.4rem 0.85rem;
     border-radius: 999px;
@@ -682,7 +581,7 @@ canvas {
 }
 
 .submission-form {
-    background: linear-gradient(180deg, #fffefb 0%, #fff8ea 100%);
+    background: var(--color-surface);
     padding: var(--space-xl);
     border-radius: var(--radius-xl);
     box-shadow: var(--shadow-md);
@@ -747,7 +646,7 @@ canvas {
     font-family: var(--font-primary);
     font-size: var(--font-size-md);
     color: var(--color-text-primary);
-    background: #fffdf7;
+    background: var(--color-surface);
     border: 2px solid var(--color-border);
     border-radius: var(--radius-md);
     transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
@@ -776,7 +675,7 @@ canvas {
 }
 
 .form-textarea:focus {
-    background-color: #fff;
+    background-color: var(--color-surface);
     animation: textareaFocusGlow 420ms ease;
 }
 
@@ -802,18 +701,18 @@ canvas {
 }
 
 .form-hint__counter.is-near-limit {
-    color: #a2793e;
+    color: var(--color-accent);
 }
 
 .form-hint__counter.is-at-limit {
-    color: #9b4a3c;
+    color: var(--color-error);
 }
 
 /* Form errors */
 .form-error {
     display: block;
     font-size: var(--font-size-sm);
-    color: #9a574b;
+    color: var(--color-error);
     margin-top: var(--space-sm);
     min-height: 1.25em;
 }
@@ -837,7 +736,7 @@ canvas {
     gap: var(--space-md);
     cursor: pointer;
     padding: var(--space-md);
-    background: #fdf8ee;
+    background: var(--color-surface);
     border-radius: var(--radius-md);
     border: 2px solid rgba(214, 198, 171, 0.7);
     transition: border-color var(--transition-fast), background-color var(--transition-fast);
@@ -848,7 +747,7 @@ canvas {
 }
 
 .checkbox-label:hover {
-    background: #fffdf7;
+    background: var(--color-surface);
 }
 
 .checkbox-label input[type="checkbox"] {
@@ -862,7 +761,7 @@ canvas {
     flex-shrink: 0;
     width: 24px;
     height: 24px;
-    background: white;
+    background: var(--color-surface);
     border: 2px solid var(--color-border);
     border-radius: var(--radius-sm);
     display: flex;
@@ -905,7 +804,7 @@ canvas {
 .success-message {
     text-align: center;
     padding: var(--space-2xl);
-    background: white;
+    background: var(--color-surface);
     border-radius: var(--radius-xl);
     box-shadow: var(--shadow-md);
 }
@@ -1104,7 +1003,7 @@ canvas {
     max-width: 700px;
     margin: 0 auto;
     padding: var(--space-xl);
-    background: white;
+    background: var(--color-surface);
     border-radius: var(--radius-xl);
     box-shadow: var(--shadow-md);
     border: 1px solid rgba(207, 169, 104, 0.24);
@@ -1176,7 +1075,7 @@ canvas {
 .footer {
     margin-top: auto;
     padding: var(--space-2xl) 0;
-    background: linear-gradient(160deg, #d8ccb2, #cdb995);
+    background: var(--color-surface);
     text-align: center;
 }
 
@@ -1219,7 +1118,7 @@ canvas {
     justify-content: center;
     width: 48px;
     height: 48px;
-    background: rgba(255, 255, 255, 0.72);
+    background: rgba(27, 31, 44, 0.8);
     border-radius: 50%;
     color: var(--color-text-secondary);
     transition: all var(--transition-normal);
@@ -1228,7 +1127,7 @@ canvas {
 .social-link:hover,
 .social-link:focus {
     background: var(--color-accent-primary);
-    color: white;
+    color: var(--color-on-accent);
     transform: translateY(-2px);
 }
 
@@ -1254,10 +1153,7 @@ canvas {
 }
 
 @media (max-width: 480px) {
-    :root {
-        --font-size-base: 16px;
-        --container-padding: var(--space-md);
-    }
+
 
     .hero {
         padding: var(--space-2xl) 0;
@@ -1327,7 +1223,7 @@ canvas {
     }
 
     body {
-        background: white;
+        background: var(--color-surface);
         color: black;
     }
 }
@@ -1337,8 +1233,8 @@ canvas {
    ═══════════════════════════════════════════════════════════════════════════ */
 
 .community-body {
-    background: linear-gradient(180deg, #f8f2e8 0%, #f3e8d8 100%);
-    color: #382e22;
+    background: var(--color-bg-primary);
+    color: var(--color-text-primary);
 }
 
 .community-page {
@@ -1368,19 +1264,19 @@ canvas {
 
 .community-page .community-header h1 {
     margin: 0;
-    color: #5f4a2f;
+    color: var(--color-text-secondary);
     font-size: clamp(1.8rem, 3.2vw, 2.3rem);
 }
 
 .community-page .community-header p {
     margin: 0;
-    color: #73604a;
+    color: var(--color-text-secondary);
     font-size: 1rem;
 }
 
 .community-page .community-return-memory {
     margin: 0;
-    color: #6f6a5b;
+    color: var(--color-text-muted);
     font-size: 0.9rem;
 }
 
@@ -1397,7 +1293,7 @@ canvas {
 .community-page .community-header__stats-title {
     margin: 0;
     font-size: 0.95rem;
-    color: #6f5c44;
+    color: var(--color-text-secondary);
     font-weight: 600;
 }
 
@@ -1407,7 +1303,7 @@ canvas {
     display: grid;
     gap: 0.3rem;
     font-size: 0.9rem;
-    color: #4f6661;
+    color: var(--color-text-muted);
 }
 
 .community-page .community-stats p {
@@ -1416,7 +1312,7 @@ canvas {
 
 .community-page .community-goal {
     margin-top: -2.4rem;
-    background: rgba(255, 250, 242, 0.8);
+    background: rgba(27, 31, 44, 0.85);
     border: 1px solid #e0d4bf;
     border-radius: 16px;
     padding: 1rem 1.15rem;
@@ -1427,13 +1323,13 @@ canvas {
 
 .community-page .community-goal p {
     margin: 0;
-    color: #355f57;
+    color: var(--color-text-secondary);
     font-weight: 600;
     font-size: 0.95rem;
 }
 
 .community-page .community-goal__hint {
-    color: #64827b;
+    color: var(--color-text-muted);
     font-size: 0.86rem;
     font-weight: 500;
 }
@@ -1442,7 +1338,7 @@ canvas {
     margin-top: 0.3rem;
     width: 100%;
     height: 8px;
-    background: #e6efeb;
+    background: var(--color-surface);
     border-radius: 999px;
     overflow: hidden;
 }
@@ -1472,13 +1368,13 @@ canvas {
 .community-page .community-focus-toggle {
     border-radius: 999px;
     border: 1px solid #d9e6df;
-    background: #f4f9f7;
-    color: #395c55;
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
     white-space: nowrap;
 }
 
 .community-page .community-focus-toggle[aria-pressed="true"] {
-    background: #e7f2ee;
+    background: var(--color-surface);
     border-color: #bfd5cc;
 }
 
@@ -1492,27 +1388,27 @@ canvas {
 
 .community-page .tab {
     border: 1px solid #d6e4de;
-    background: #f1f6f4;
+    background: var(--color-surface);
     border-radius: 999px;
     padding: 0.46rem 0.9rem;
     cursor: pointer;
     transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
-    color: #3e5a54;
+    color: var(--color-text-secondary);
     white-space: nowrap;
     font-size: 0.9rem;
 }
 
 .community-page .tab:hover {
-    background: #e8f1ed;
+    background: var(--color-surface);
 }
 
 .community-page .tab.is-active {
-    background: #2f6e63;
-    color: #fff;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
 }
 
 .community-page .sort-wrap {
-    color: #4f6661;
+    color: var(--color-text-muted);
     font-size: 0.9rem;
     white-space: nowrap;
 }
@@ -1522,17 +1418,17 @@ canvas {
     border-radius: 10px;
     border: 1px solid #ccddd6;
     padding: 0.45rem 0.6rem;
-    background: #fff;
-    color: #37554e;
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
 }
 
 .community-page .state-message {
-    background: rgba(255, 255, 255, 0.74);
+    background: rgba(27, 31, 44, 0.8);
     border-radius: 14px;
     padding: 1.1rem;
     border: 1px dashed #d1e0da;
     text-align: center;
-    color: #73604a;
+    color: var(--color-text-secondary);
     margin-top: -2rem;
 }
 
@@ -1545,7 +1441,7 @@ canvas {
 }
 
 .community-page .submission-card {
-    background: #fffcf7;
+    background: var(--color-surface);
     border-radius: 16px;
     padding: 1rem;
     box-shadow: var(--shadow-subtle);
@@ -1575,8 +1471,8 @@ canvas {
     height: 2.25rem;
     border-radius: 999px;
     border: 1px solid #e9d6de;
-    background: #fff;
-    color: #b4537a;
+    background: var(--color-surface);
+    color: var(--color-text-muted);
     padding: 0;
     font-size: 1.1rem;
     line-height: 1;
@@ -1595,15 +1491,15 @@ canvas {
 }
 
 .community-page .save-btn[aria-pressed="true"] {
-    border-color: #d34779;
-    background: radial-gradient(circle at 30% 30%, #ffeef5 0%, #ffdfe9 80%);
-    color: #be185d;
+    border-color: var(--color-text-muted);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
     box-shadow: 0 8px 20px rgba(211, 71, 121, 0.25);
 }
 
 .community-page .trending-badge {
-    background: #fff5ea;
-    color: #b45309;
+    background: var(--color-surface);
+    color: var(--color-text-muted);
     border-radius: 999px;
     padding: 0.12rem 0.55rem;
     font-size: 0.77rem;
@@ -1619,40 +1515,40 @@ canvas {
 }
 
 .community-page .badge-dhikr {
-    background: #e4f5ed;
-    color: #226348;
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
 }
 
 .community-page .badge-dua {
-    background: #e6f0fc;
-    color: #2b5a96;
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
 }
 
 .community-page .badge-ayah {
-    background: #fef4d9;
-    color: #9a6420;
+    background: var(--color-surface);
+    color: var(--color-text-muted);
 }
 
 .community-page .badge-hadith {
-    background: #f0e9fb;
-    color: #6d3f9d;
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
 }
 
 .community-page .badge-benefit {
-    background: #eaf5fe;
-    color: #255f93;
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
 }
 
 .community-preview .badge-benefit {
-    background: #eaf5fe;
-    color: #255f93;
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
 }
 
 .community-page .submission-message {
     line-height: 1.95;
     font-size: 1rem;
     margin: 0.8rem 0;
-    color: #253835;
+    color: var(--color-text-secondary);
     text-align: center;
     display: -webkit-box;
     -webkit-line-clamp: 3;
@@ -1669,7 +1565,7 @@ canvas {
     inset-inline: 0;
     bottom: 0;
     height: 1.6rem;
-    background: linear-gradient(180deg, rgba(252, 254, 253, 0), rgba(252, 254, 253, 1));
+    background: var(--color-surface-elevated);
     pointer-events: none;
 }
 
@@ -1689,7 +1585,7 @@ canvas {
     margin-bottom: 0.3rem;
     border: 0;
     background: transparent;
-    color: #52766c;
+    color: var(--color-text-muted);
     font-family: inherit;
     font-size: 0.84rem;
     line-height: 1.4;
@@ -1702,7 +1598,7 @@ canvas {
 
 .community-page .submission-expand-btn:hover,
 .community-page .submission-expand-btn:focus-visible {
-    color: #35594f;
+    color: var(--color-text-secondary);
     text-decoration-color: rgba(53, 89, 79, 0.72);
 }
 
@@ -1712,21 +1608,21 @@ canvas {
     align-items: center;
     gap: 0.7rem;
     font-size: 0.84rem;
-    color: #6b7f79;
+    color: var(--color-text-muted);
     flex-wrap: wrap;
 }
 
 .community-page .shares {
     margin: 0;
-    color: #36685f;
+    color: var(--color-text-secondary);
     font-weight: 600;
 }
 
 .community-page .share-btn {
     margin-top: 0.75rem;
     border: 1px solid #cfe5de;
-    background: #f3faf7;
-    color: #2f6258;
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
     border-radius: 12px;
     padding: 0.5rem 0.82rem;
     font-family: inherit;
@@ -1736,15 +1632,14 @@ canvas {
 }
 
 .community-page .share-btn:hover {
-    background: #f0e7d7;
+    background: var(--color-surface);
     transform: translateY(-1px);
     border-color: #dbc8aa;
 }
 
 .community-page .community-cta {
     border: 1px solid #d8e6df;
-    background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(245, 251, 248, 0.92) 100%);
+    background: var(--color-surface-elevated);
     text-align: center;
     display: grid;
     justify-items: center;
@@ -1764,13 +1659,13 @@ canvas {
 
 .community-page .community-cta__title {
     margin: 0;
-    color: #315d55;
+    color: var(--color-text-secondary);
     font-size: 1rem;
 }
 
 .community-page .community-cta__microcopy {
     margin: 0;
-    color: #5f7a73;
+    color: var(--color-text-muted);
     font-size: 0.9rem;
     max-width: 30ch;
 }
@@ -1788,21 +1683,21 @@ canvas {
     border-radius: 12px;
     min-width: 90px;
     padding: 0.48rem 0.9rem;
-    background: #f8fcfa;
-    color: #385a53;
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
     cursor: pointer;
     transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .community-page .pagination button:not(:disabled):hover {
-    background: #ecf5f1;
+    background: var(--color-surface);
     transform: translateY(-1px);
 }
 
 .community-page .pagination #pageInfo {
     min-width: 112px;
     text-align: center;
-    color: #59706a;
+    color: var(--color-text-muted);
     font-size: 0.88rem;
 }
 
@@ -1828,7 +1723,7 @@ canvas {
 
 .community-page .community-saved {
     margin-top: -2.5rem;
-    background: rgba(255, 255, 255, 0.78);
+    background: rgba(27, 31, 44, 0.8);
     border: 1px solid #dce8e2;
     display: grid;
     gap: 0.75rem;
@@ -1843,7 +1738,7 @@ canvas {
 
 .community-page .community-saved__empty,
 .community-page .community-saved__taste {
-    color: #6c7f78;
+    color: var(--color-text-muted);
     font-size: 0.9rem;
 }
 
@@ -1858,7 +1753,7 @@ canvas {
 }
 
 body.community-focus-mode.community-body {
-    background: linear-gradient(180deg, #f6f1e8 0%, #efe8db 100%);
+    background: var(--color-surface);
 }
 
 body.community-focus-mode .community-page {
@@ -1890,7 +1785,7 @@ body.community-focus-mode .submission-message {
 }
 
 .community-page .project-share {
-    background: rgba(255, 255, 255, 0.74);
+    background: rgba(27, 31, 44, 0.8);
     border: 1px solid #d9e8e2;
     box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     border-radius: 16px;
@@ -1910,7 +1805,7 @@ body.community-focus-mode .submission-message {
 }
 
 .community-page .project-share__text {
-    color: #617a74;
+    color: var(--color-text-muted);
     font-size: 0.9rem;
     margin: 0 0 1rem;
 }
@@ -1944,8 +1839,8 @@ body.community-focus-mode .submission-message {
     left: 50%;
     bottom: 1.2rem;
     transform: translateX(-50%);
-    background: #2f6e63;
-    color: #fff;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
     border-radius: 999px;
     padding: 0.45rem 1rem;
     opacity: 0;
@@ -2066,7 +1961,7 @@ body.community-focus-mode .submission-message {
     top: 0;
     z-index: 1200;
     backdrop-filter: blur(8px);
-    background: rgba(247, 244, 233, 0.95);
+    background: rgba(13, 15, 22, 0.92);
     border-bottom: 1px solid var(--color-border);
 }
 
@@ -2099,7 +1994,7 @@ body.community-focus-mode .submission-message {
 .menu-toggle {
     display: none;
     border: 1px solid var(--color-border);
-    background: #fff;
+    background: var(--color-surface);
     border-radius: var(--radius-md);
     padding: var(--space-xs) var(--space-sm);
 }
@@ -2114,13 +2009,13 @@ body.community-focus-mode .submission-message {
 .community-preview {
     margin-top: var(--space-xl);
     padding-top: var(--space-lg);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(245, 239, 226, 0.62));
+    background: var(--color-surface-elevated);
     border-top: 1px solid rgba(14, 107, 82, 0.08);
     border-bottom: 1px solid rgba(14, 107, 82, 0.08);
 }
 
 .community-preview .site-container {
-    background: rgba(255, 255, 255, 0.82);
+    background: var(--color-surface-elevated);
     border: 1px solid rgba(14, 107, 82, 0.12);
     border-radius: var(--radius-xl);
     padding: var(--space-xl);
@@ -2169,7 +2064,7 @@ body.community-focus-mode .submission-message {
     border: 1px solid rgba(14, 107, 82, 0.14);
     border-radius: var(--radius-md);
     padding: 0.82rem;
-    background: #fff;
+    background: var(--color-surface);
     min-height: 176px;
     display: flex;
     flex-direction: column;
@@ -2226,21 +2121,21 @@ body.community-focus-mode .submission-message {
     border-radius: 999px;
     font-size: 0.7rem;
     padding: 0.18rem 0.45rem;
-    background: #edf7f3;
-    color: #0e6b52;
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
     font-weight: 680;
 }
 
 .community-preview .trending-badge {
     font-size: 0.68rem;
-    color: #975f11;
-    background: #fff4dc;
+    color: var(--color-text-muted);
+    background: var(--color-surface);
     border-radius: 999px;
     padding: 0.12rem 0.4rem;
 }
 
 .skeleton-card {
-    background: linear-gradient(90deg, #f6f0df 25%, #eee5cf 50%, #f6f0df 75%);
+    background: var(--color-surface);
     background-size: 200% 100%;
     animation: shimmer 1.4s infinite;
 }
@@ -2289,7 +2184,7 @@ body.community-focus-mode .submission-message {
 
 .community-preview__more:hover,
 .community-preview__more:focus-visible {
-    color: #0d5a44;
+    color: var(--color-text-secondary);
     border-color: rgba(14, 107, 82, 0.35);
     transform: translateX(-2px);
 }
@@ -2310,7 +2205,7 @@ body.community-focus-mode .submission-message {
     padding: var(--space-lg);
     border-radius: var(--radius-lg);
     border: 1px solid rgba(14, 107, 82, 0.14);
-    background: rgba(255, 255, 255, 0.78);
+    background: rgba(27, 31, 44, 0.8);
 }
 
 .adhkar-callout__title {
@@ -2331,7 +2226,7 @@ body.community-focus-mode .submission-message {
 
 .project-share .site-container,
 .community-page .project-share {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(231, 245, 237, 0.74));
+    background: linear-gradient(135deg, rgba(27, 31, 44, 0.8), rgba(231, 245, 237, 0.74));
     border: 1px solid rgba(14, 107, 82, 0.14);
     border-radius: var(--radius-xl);
     padding: var(--space-xl);
@@ -2378,7 +2273,7 @@ body.community-focus-mode .submission-message {
 }
 
 .project-share__btn--whatsapp {
-    background: #25D366;
+    background: var(--color-surface);
     color: #fff;
 }
 
@@ -2393,7 +2288,7 @@ body.community-focus-mode .submission-message {
 }
 
 .project-share__btn--native {
-    background: #fff;
+    background: var(--color-surface);
     color: var(--color-accent-primary);
     border: 1px solid var(--color-accent-primary);
 }
@@ -2404,7 +2299,7 @@ body.community-focus-mode .submission-message {
     bottom: 1rem;
     /* stylelint-disable-next-line property-disallowed-list -- intentional bottom-left placement, see #72 */
     left: 1rem;
-    background: #fff;
+    background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     padding: var(--space-md);
@@ -2446,7 +2341,7 @@ body.community-focus-mode .submission-message {
         position: absolute;
         top: 64px;
         inset-inline: 0;
-        background: #f7f4e9;
+        background: var(--color-bg);
         border-bottom: 1px solid var(--color-border);
         padding: var(--space-md);
         display: none;
@@ -2500,7 +2395,7 @@ body.community-focus-mode .submission-message {
 
 .btn-share {
     background: var(--color-accent-primary);
-    color: #fff;
+    color: var(--color-on-accent);
 }
 
 .home-page .card,
@@ -2518,13 +2413,13 @@ body.community-focus-mode .submission-message {
 
 .home-page .card-elevated,
 .community-page .card-elevated {
-    background: #fff;
+    background: var(--color-surface);
     box-shadow: var(--shadow-soft);
 }
 
 .home-page .card-outline,
 .community-page .card-outline {
-    background: #fff;
+    background: var(--color-surface);
     box-shadow: none;
 }
 
@@ -2639,9 +2534,7 @@ body.community-focus-mode .submission-message {
    ═══════════════════════════════════════════════════════════════════════════ */
 .adhkar-page {
     background-image:
-        radial-gradient(circle at 50% -8%, rgba(200, 166, 115, 0.14), transparent 42%),
-        radial-gradient(circle at 22% 20%, rgba(255, 255, 255, 0.34), transparent 30%),
-        linear-gradient(180deg, rgba(255, 248, 236, 0.95), rgba(245, 237, 224, 0.98));
+        radial-gradient(circle at 50% -8%, rgba(216, 178, 115, 0.08), transparent 44%);
 }
 
 .adhkar-page main>section {
@@ -2673,7 +2566,7 @@ body.community-focus-mode .submission-message {
 }
 
 .adhkar-card {
-    background: rgba(255, 250, 241, 0.88);
+    background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-subtle);
@@ -2794,10 +2687,9 @@ body.community-focus-mode .submission-message {
 }
 
 .adhkar-page .adhkar-tasbeeh__button.is-pressed.is-pressed-deep {
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.46),
+    box-shadow: inset 0 1px 0 var(--color-surface-elevated),
         inset 0 -8px 14px rgba(120, 87, 45, 0.23),
-        inset 0 5px 12px rgba(255, 255, 255, 0.19),
+        inset 0 5px 12px rgba(216, 178, 115, 0.06),
         0 3px 10px rgba(77, 55, 26, 0.14);
 }
 
@@ -2811,8 +2703,8 @@ body.community-focus-mode .submission-message {
 
 .adhkar-page .adhkar-tasbeeh__button:hover .adhkar-tasbeeh__cta,
 .adhkar-page .adhkar-tasbeeh__button:focus-visible .adhkar-tasbeeh__cta {
-    background: #fff;
-    color: #443116;
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
     box-shadow: 0 5px 12px rgba(73, 53, 26, 0.18);
 }
 
@@ -2853,7 +2745,7 @@ body.community-focus-mode .submission-message {
     max-width: 380px;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
-    background: rgba(255, 255, 255, 0.58);
+    background: var(--color-surface-elevated);
     padding: var(--space-md);
 }
 
@@ -2872,7 +2764,7 @@ body.community-focus-mode .submission-message {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
     padding: var(--space-md);
-    background: rgba(255, 255, 255, 0.45);
+    background: var(--color-surface-elevated);
     margin-bottom: var(--space-md);
 }
 
@@ -2893,12 +2785,12 @@ body.community-focus-mode .submission-message {
     border: 1px solid rgba(140, 106, 53, 0.26);
     border-radius: var(--radius-md);
     padding: var(--space-md);
-    background: rgba(255, 255, 255, 0.62);
+    background: var(--color-surface-elevated);
 }
 
 .adhkar-item.is-complete {
     border-color: rgba(140, 106, 53, 0.5);
-    background: linear-gradient(90deg, rgba(200, 166, 115, 0.09), rgba(255, 255, 255, 0.72));
+    background: linear-gradient(90deg, rgba(200, 166, 115, 0.09), rgba(27, 31, 44, 0.8));
 }
 
 .adhkar-item__top {
@@ -2933,7 +2825,7 @@ body.community-focus-mode .submission-message {
 .adhkar-progress span {
     display: block;
     height: 100%;
-    background: linear-gradient(90deg, #ccb080, #96713d);
+    background: var(--color-accent);
     border-radius: inherit;
     transition: width var(--transition-fast);
 }
@@ -3048,7 +2940,7 @@ body.community-focus-mode .submission-message {
    "How to benefit the deceased" — calm, respectful, static
    ═══════════════════════════════════════════════════════════════════════════ */
 .spiritual-guidance {
-    background: linear-gradient(135deg, rgba(246, 240, 228, 0.85), rgba(237, 227, 210, 0.65));
+    background: var(--color-surface-elevated);
     border: 1px solid rgba(201, 170, 113, 0.35);
     border-radius: var(--radius-lg, 16px);
     padding: 24px 28px;
@@ -3087,7 +2979,7 @@ body.community-focus-mode .submission-message {
     gap: var(--space-md);
     margin-bottom: var(--space-xl);
     padding: 10px 18px;
-    background: rgba(255, 255, 255, 0.75);
+    background: var(--color-surface-elevated);
     backdrop-filter: blur(12px);
     border: 1px solid rgba(201, 170, 113, 0.35);
     border-radius: 100px;
@@ -3228,7 +3120,7 @@ body.community-focus-mode .submission-message {
     position: absolute;
     /* stylelint-disable-next-line property-disallowed-list -- visual end-side clear button, see #72 */
     left: 15px;
-    background: var(--color-surface-hover, #eee);
+    background: var(--color-surface);
     border: none;
     width: 30px;
     height: 30px;
@@ -3285,7 +3177,7 @@ body.community-focus-mode .submission-message {
     top: 0;
     inset-inline: 0;
     height: 4px;
-    background: linear-gradient(90deg, var(--color-accent-primary, #8c6a35), var(--color-accent-secondary, #c9aa71));
+    background: var(--color-accent);
     opacity: 0.75;
     transition: opacity var(--transition-normal);
 }
@@ -3387,7 +3279,7 @@ body.community-focus-mode .submission-message {
 
 /* Bottom CTA Banner */
 .memories-bottom-cta {
-    background: linear-gradient(135deg, rgba(246, 240, 228, 0.6), rgba(237, 227, 210, 0.4));
+    background: var(--color-surface-elevated);
     border: 1px solid rgba(201, 170, 113, 0.3);
     border-radius: var(--radius-2xl, 24px);
     padding: var(--space-3xl) var(--space-xl);
@@ -3435,7 +3327,7 @@ body.community-focus-mode .submission-message {
     box-shadow: 0 4px 18px rgba(0,0,0,0.10);
     transition: transform 0.22s cubic-bezier(0.16,1,0.3,1), box-shadow 0.22s ease;
     cursor: pointer;
-    background: #f5f0ea;
+    background: var(--color-surface);
     position: relative;
     display: flex;
     flex-direction: column;
@@ -3453,9 +3345,9 @@ body.community-focus-mode .submission-message {
 .community-poster-card__caption {
     padding: 0.55rem 0.7rem;
     font-size: 0.78rem;
-    color: #444;
+    color: var(--color-text-secondary);
     line-height: 1.4;
-    background: rgba(255,255,255,0.88);
+    background: var(--color-surface-elevated);
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -3499,7 +3391,7 @@ body.community-focus-mode .submission-message {
 .home-posters-section__subtitle {
     margin: 0.25rem 0 0;
     font-size: 0.88rem;
-    color: #666;
+    color: var(--color-text-muted);
 }
 .home-posters-section__cta {
     font-size: 0.88rem;

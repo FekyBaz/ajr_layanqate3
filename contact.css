@@ -55,7 +55,7 @@
     font-family: var(--font-primary);
     font-size: var(--font-size-md);
     color: var(--color-text-primary);
-    background: #fffdf7;
+    background: var(--color-surface);
     border: 2px solid var(--color-border);
     border-radius: var(--radius-md);
     transition: border-color 150ms ease;
@@ -104,7 +104,7 @@
     font-size: var(--font-size-md);
     font-weight: 600;
     background: var(--color-accent);
-    color: white;
+    color: var(--color-on-accent);
     border: none;
     border-radius: 999px;
     cursor: pointer;
