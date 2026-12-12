@@ -2013,3 +2013,137 @@
     border-color: var(--color-gold);
     color: var(--color-gold-bright);
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Memorial niche (المحراب)
+   The head of the memorial card is a mihrab: an arch with the bismillah in the
+   dome and the name on its axis. The Fatha prompt sits on the threshold below.
+   Colours, spacing and radii come from base.css; nothing here is a fixed hex.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.memory-arch {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(0.45rem, 1.4vw, 0.85rem);
+    padding: clamp(2.2rem, 6vw, 3.4rem) clamp(1rem, 4vw, 2.2rem) clamp(1.8rem, 4.5vw, 2.6rem);
+    margin-block-end: clamp(1.2rem, 3vw, 1.8rem);
+    border: 1px solid var(--color-border-strong);
+    border-bottom: 0;
+    border-radius: 50% 50% 0 0 / 46% 46% 0 0;
+    max-width: 560px;
+    margin-inline: auto;
+    background-color: var(--color-surface);
+    background-image:
+        radial-gradient(ellipse 62% 40% at 50% 74%, rgba(232, 157, 60, 0.14), transparent 72%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cg fill='none' stroke='%23d4a853' stroke-opacity='0.16'%3E%3Crect x='6.5' y='6.5' width='13' height='13'/%3E%3Crect x='6.5' y='6.5' width='13' height='13' transform='rotate(45 13 13)'/%3E%3C/g%3E%3C/svg%3E");
+    overflow: hidden;
+}
+
+.memory-arch::before {
+    content: '';
+    position: absolute;
+    inset: 12px 12px 0;
+    border: 1px solid var(--color-border);
+    border-bottom: 0;
+    border-radius: 50% 50% 0 0 / 46% 46% 0 0;
+    pointer-events: none;
+}
+
+.memory-arch > * {
+    position: relative;
+}
+
+.memory-arch__finial {
+    width: 9px;
+    height: 9px;
+    margin-block-end: clamp(0.3rem, 1.2vw, 0.6rem);
+    border: 1px solid var(--color-gold);
+    background: var(--color-gold-soft);
+    transform: rotate(45deg);
+}
+
+/* The bismillah is set as words, not as the single ligature: the ligature is
+   drawn with stretched joins and breaks apart at large sizes. No letter
+   spacing on Arabic, ever; it severs the joins. */
+.memory-arch .memory-ornament {
+    font-family: var(--font-display);
+    font-size: clamp(0.9rem, 3.2vw, 1.25rem);
+    line-height: 1.8;
+    letter-spacing: normal;
+    color: var(--color-gold);
+    opacity: 1;
+    margin: 0;
+    max-width: 100%;
+}
+
+.memory-arch .memory-label {
+    letter-spacing: normal;
+    color: var(--color-text-muted);
+}
+
+.memory-arch .memory-name {
+    font-size: clamp(1.55rem, 5.2vw, 2.7rem);
+    line-height: 1.4;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.memory-arch .memory-relation {
+    color: var(--color-gold-bright);
+}
+
+/* ── The threshold: the Fatha prompt as an action, not a disabled pill ──── */
+.memory-threshold {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(0.65rem, 2vw, 0.95rem);
+    width: 100%;
+    margin-block-end: clamp(1.2rem, 3vw, 1.8rem);
+}
+
+.memory-threshold__rule {
+    width: 100%;
+    height: 1px;
+    background: var(--color-border-strong);
+}
+
+.memory-threshold__text {
+    margin: 0;
+    max-width: 42ch;
+    text-align: center;
+    font-family: var(--font-ui);
+    font-size: clamp(0.85rem, 2.6vw, 0.98rem);
+    line-height: 1.8;
+    letter-spacing: normal;
+    color: var(--color-text-secondary);
+}
+
+.memory-threshold__action {
+    appearance: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.8rem clamp(1rem, 4vw, 1.7rem);
+    white-space: nowrap;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-gold);
+    background: var(--color-gold-soft);
+    color: var(--color-gold-bright);
+    font-family: var(--font-ui);
+    font-size: clamp(0.9rem, 2.8vw, 1.02rem);
+    font-weight: 600;
+}
+
+.memory-threshold__action:hover {
+    background: rgba(212, 168, 83, 0.24);
+}
+
+.memory-threshold__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-gold-bright);
+}

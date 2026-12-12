@@ -64,23 +64,29 @@
 
         <!-- Memory Card -->
         <div class="memory-card hidden" id="memory-card">
-            <div class="memory-ornament" aria-hidden="true">﷽</div>
+            <!-- Mihrab: bismillah in the dome, the name on its axis -->
+            <div class="memory-arch">
+                <span class="memory-arch__finial" aria-hidden="true"></span>
+                <div class="memory-ornament" aria-hidden="true">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
 
-            <div class="memory-badges">
-                <span class="memory-active-badge hidden" id="memory-active-badge">نشطة</span>
-                <span class="memory-approved-badge hidden" id="memory-approved-badge"></span>
+                <div class="memory-badges">
+                    <span class="memory-active-badge hidden" id="memory-active-badge">نشطة</span>
+                    <span class="memory-approved-badge hidden" id="memory-approved-badge"></span>
+                </div>
+
+                <div class="memory-label">صدقة جارية على روح</div>
+                <h1 class="memory-name" id="memory-name"></h1>
+                <div class="memory-relation" id="memory-relation"></div>
             </div>
 
-            <div class="memory-label">صدقة جارية على روح</div>
-            <h1 class="memory-name" id="memory-name"></h1>
-            <div class="memory-relation" id="memory-relation"></div>
-
-            <!-- Spiritual Guidance (Al-Fatihah) -->
-            <div class="spiritual-guidance">
-                <div class="fatihah-card">
-                    
-                    <span class="fatihah-card__text">فضلاً، اقرأ سورة الفاتحة بنية الرحمة والمغفرة لروح المتوفى</span>
-                </div>
+            <!-- Al-Fatihah: the threshold of the arch -->
+            <div class="memory-threshold">
+                <div class="memory-threshold__rule" aria-hidden="true"></div>
+                <p class="memory-threshold__text">فضلاً، اقرأ سورة الفاتحة بنية الرحمة والمغفرة لروح المتوفى</p>
+                <button class="memory-threshold__action" type="button" data-quran-key="fatiha">
+                    <span class="memory-threshold__dot" aria-hidden="true"></span>
+                    اقرأ الفاتحة الآن
+                </button>
             </div>
 
             <div class="memory-edit-trigger-container">
