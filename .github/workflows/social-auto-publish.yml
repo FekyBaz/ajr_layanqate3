@@ -3,11 +3,17 @@ name: Social Auto-Publish
 on:
   # GitHub Actions cron uses UTC. Keep starts inside the Cairo daytime/evening window
   # in both winter (UTC+2) and summer (UTC+3). Jitter is applied after this gate.
+  #
+  # The scheduler can deliver a fire hours late or drop it entirely, so every day also gets
+  # a late fallback and a next-morning catch-up. The script skips any run when a post already
+  # went out in the last 20 hours, so the extra fires cost nothing on a normal day.
   schedule:
     - cron: '13 16 * * 0,2'    # Sun & Tue: 6:13 PM winter / 7:13 PM summer Cairo
     - cron: '17 16 * * 1,3'    # Mon (Memories) & Wed: 6:17 PM winter / 7:17 PM summer Cairo
     - cron: '23 16 * * 4,6'    # Thu (Gaza Martyrs) & Sat: 6:23 PM winter / 7:23 PM summer Cairo
     - cron: '19 12 * * 5'      # Fri: 2:19 PM winter / 3:19 PM summer Cairo
+    - cron: '17 19 * * *'      # late fallback: 9:17 PM winter / 10:17 PM summer Cairo
+    - cron: '7 6 * * *'        # next-morning catch-up: 8:07 AM winter / 9:07 AM summer Cairo
   workflow_dispatch:
     inputs:
       dry_run:

@@ -36,6 +36,17 @@ export function isCairoQuietHour(date = new Date()) {
     return hour >= 23 || hour < 8;
 }
 
+// How far back a scheduled run looks for an existing post. One post per day means a run
+// that lands inside this window has nothing to do, whatever the clock says.
+export const PUBLISH_LOOKBACK_HOURS = 20;
+
+export function publishedRecently(lastPublishedAt, now = new Date(), lookbackHours = PUBLISH_LOOKBACK_HOURS) {
+    if (!lastPublishedAt) return false;
+    const publishedAt = new Date(lastPublishedAt).getTime();
+    if (!Number.isFinite(publishedAt)) return false;
+    return now.getTime() - publishedAt < lookbackHours * 60 * 60 * 1000;
+}
+
 function formatCairoTime(date = new Date()) {
     return new Intl.DateTimeFormat('en-GB', {
         timeZone: 'Africa/Cairo',
@@ -473,26 +484,57 @@ async function publishToTelegram(cardBuffer, copy) {
     return true;
 }
 
+async function getLastPublishAt(supabase) {
+    // social_publish_log is the only trustworthy record of what actually went out:
+    // submissions.last_posted_at is also bumped by community shares.
+    const { data, error } = await supabase
+        .from('social_publish_log')
+        .select('published_at')
+        .order('published_at', { ascending: false })
+        .limit(1);
+
+    if (error) {
+        console.error('[Rotation] last publish lookup error:', error.message);
+        return null;
+    }
+
+    return data?.[0]?.published_at || null;
+}
+
+async function recordPublish(supabase, { kind, item, platforms }) {
+    const isUuid = typeof item.id === 'string' && /^[0-9a-f-]{36}$/i.test(item.id);
+    const { error } = await supabase.from('social_publish_log').insert({
+        kind,
+        item_id: isUuid ? item.id : null,
+        item_ref: isUuid ? null : (item.id == null ? null : String(item.id)),
+        content_type: kind === 'submission' ? (item.content_type || null) : null,
+        platforms
+    });
+    if (error) console.error('[Rotation] publish log insert error:', error.message);
+}
+
+async function sendFailureAlert(message) {
+    const botToken = process.env.TELEGRAM_BOT_TOKEN;
+    const chatId = process.env.TELEGRAM_CHAT_ID;
+    if (!botToken || !chatId) return;
+    try {
+        const res = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({ chat_id: chatId, text: message })
+        });
+        if (!res.ok) console.error('[Telegram] Failure alert rejected:', await res.text());
+    } catch (err) {
+        console.error('[Telegram] Failure alert error:', err.message);
+    }
+}
+
 async function main() {
     const dryRun = process.env.DRY_RUN === 'true';
     const contentSource = process.env.CONTENT_SOURCE || 'auto';
     const eventName = process.env.GITHUB_EVENT_NAME || '';
 
     console.log(`[Time] Africa/Cairo start time: ${formatCairoTime(new Date())}`);
-
-    if (eventName === 'schedule' && !dryRun) {
-        if (isCairoQuietHour(new Date())) {
-            console.log(`[QuietHours] Skipping scheduled publish during Africa/Cairo quiet hours (23:00-08:00): ${formatCairoTime(new Date())}`);
-            return;
-        }
-        const jitterMs = Math.floor(Math.random() * MAX_JITTER_MINUTES * 60 * 1000);
-        console.log(`[Jitter] Waiting ${Math.round(jitterMs / 60000)} minutes before publishing...`);
-        await sleep(jitterMs);
-        if (isCairoQuietHour(new Date())) {
-            console.log(`[QuietHours] Skipping scheduled publish after jitter during Africa/Cairo quiet hours: ${formatCairoTime(new Date())}`);
-            return;
-        }
-    }
 
     const supabaseUrl = process.env.SUPABASE_URL;
     const supabaseKey = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -501,6 +543,28 @@ async function main() {
     }
 
     const supabase = createClient(supabaseUrl, supabaseKey);
+
+    if (eventName === 'schedule' && !dryRun) {
+        // GitHub's scheduler can deliver a fire hours late or drop it, so the clock alone can
+        // no longer decide. A run that lands inside quiet hours still publishes when the day
+        // has no post yet: a late post beats a missing day.
+        if (!isCairoQuietHour(new Date())) {
+            const jitterMs = Math.floor(Math.random() * MAX_JITTER_MINUTES * 60 * 1000);
+            console.log(`[Jitter] Waiting ${Math.round(jitterMs / 60000)} minutes before publishing...`);
+            await sleep(jitterMs);
+        }
+
+        const lastPublishedAt = await getLastPublishAt(supabase);
+        if (publishedRecently(lastPublishedAt)) {
+            console.log(`[Rotation] Already published at ${lastPublishedAt}; this run has nothing to do.`);
+            return;
+        }
+
+        if (isCairoQuietHour(new Date())) {
+            console.log(`[QuietHours] This run landed inside Africa/Cairo quiet hours (23:00-08:00) and the day has no post yet; publishing anyway: ${formatCairoTime(new Date())}`);
+        }
+    }
+
     const now = new Date();
     let kind = pickDailyContentType(now, contentSource);
     let item = null;
@@ -544,7 +608,7 @@ async function main() {
     }
 
     console.log(`[Time] Africa/Cairo publish time: ${formatCairoTime(new Date())}`);
-    let anySuccess = false;
+    const publishedTo = [];
     for (const [name, fn] of [
         ['Facebook', () => publishToFacebook(cardBuffer, copy)],
         ['Instagram', () => publishToInstagram(supabase, cardBuffer, copy)],
@@ -552,16 +616,22 @@ async function main() {
     ]) {
         try {
             const ok = await fn();
-            if (ok) anySuccess = true;
+            if (ok) publishedTo.push(name);
         } catch (err) {
             console.error(`[${name}] Publish error:`, err.message);
         }
     }
 
-    if (!anySuccess) {
-        console.warn('[Rotation] No platform succeeded; skipping fair-rotation update.');
-        return;
+    if (publishedTo.length === 0) {
+        // A day with no post has to be visible. Leaving this green is how a whole day can
+        // disappear without anyone noticing, so fail the run and say so on Telegram.
+        const message = `[Rotation] No platform succeeded; the post for ${formatCairoTime(new Date())} did not go out.`;
+        console.error(message);
+        await sendFailureAlert(message);
+        throw new Error('No platform succeeded; the post did not go out.');
     }
+
+    await recordPublish(supabase, { kind, item, platforms: publishedTo });
 
     if (kind === 'submission') {
         const { error: rpcErr } = await supabase.rpc('increment_post_count', { p_submission_id: item.id });
