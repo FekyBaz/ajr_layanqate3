@@ -23,7 +23,7 @@
     "devDependencies": {
         "eslint": "^10.13.0",
         "globals": "^17.15.0",
-        "netlify-cli": "^27.20.0",
+        "netlify-cli": "^27.25.0",
         "stylelint": "^17.16.0"
     },
     "engines": {
