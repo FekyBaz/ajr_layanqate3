@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 const TEST_ORIGIN = 'https://ajr.test';
+const CANONICAL_SITE_URL = 'https://ajr-layanqate3.vercel.app';
 const PUBLISHABLE_KEY = 'sb_publishable_test_publishable_key';
 const SECRET_KEY = 'sb_secret_test_secret_key';
 
@@ -11,7 +12,7 @@ process.env.SUPABASE_SECRET_KEY = SECRET_KEY;
 process.env.SUPABASE_PUBLISHABLE_KEY = PUBLISHABLE_KEY;
 process.env.ADMIN_API_KEY = ['test', 'admin', 'key'].join('-');
 process.env.IP_SALT = 'a'.repeat(32);
-process.env.FRONTEND_URL = TEST_ORIGIN;
+process.env.FRONTEND_URL = 'https://ajr-layanqate3.netlify.app';
 process.env.ALLOWED_ORIGINS = TEST_ORIGIN;
 process.env.LOG_LEVEL = 'error';
 
@@ -125,6 +126,7 @@ test('returns approved submissions via publishable key with open CORS and clean 
     assert.equal(body.success, true);
     assert.equal(body.source, 'أجر لا ينقطع');
     assert.equal(body.mode, 'latest');
+    assert.equal(body.siteUrl, CANONICAL_SITE_URL);
     assert.equal(body.items.length, 2);
 
     assert.deepEqual(body.items[0], {
@@ -135,7 +137,7 @@ test('returns approved submissions via publishable key with open CORS and clean 
         author: null,
         shareCount: 5,
         createdAt: '2026-11-22T10:00:00.000Z',
-        url: `${TEST_ORIGIN}/community.html?type=dhikr`,
+        url: `${CANONICAL_SITE_URL}/community.html?type=dhikr`,
     });
 
     // corrected_message takes precedence over raw message
@@ -209,6 +211,8 @@ test('supports daily feature mode (?daily=1)', async () => {
     assert.equal(body.items.length, 1);
     assert.equal(body.items[0].id, 'sub-2');
     assert.equal(body.items[0].text, 'اللهم اغفر لي ولوالدي');
+    assert.equal(body.siteUrl, CANONICAL_SITE_URL);
+    assert.equal(body.items[0].url, `${CANONICAL_SITE_URL}/community.html?type=dua`);
 });
 
 test('HEAD requests return empty body with 200 and headers', async () => {
