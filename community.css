@@ -1150,3 +1150,102 @@ body.community-focus-mode .tree-card {
     box-shadow: var(--shadow-card);
     color: var(--color-text-primary);
 }
+
+/* Keep community controls and the feedback form inside the phone viewport.
+   Grid/flex children with the default min-content width otherwise force the
+   whole RTL page wider than the screen. */
+@media (max-width: 640px) {
+    .community-page .community-header > .community-nav,
+    .community-page .community-header > .community-header__body {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .community-page .community-nav {
+        margin-inline: 0;
+        padding-inline: var(--space-md);
+    }
+
+    .community-page .community-header__body {
+        padding-inline: var(--space-md);
+    }
+
+    .community-page .community-header__stats-wrap,
+    .community-page .community-stats-grid {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .community-page .community-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .community-page .stat-card {
+        min-width: 0;
+        gap: 0.55rem;
+        padding-inline: 0.75rem;
+    }
+
+    .community-page .stat-card__label {
+        white-space: normal;
+    }
+
+    .community-page .community-controls,
+    .community-page .tabs,
+    .community-page .community-controls__actions,
+    .community-page .sort-wrap {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .community-page .sort-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.4rem;
+        white-space: normal;
+    }
+
+    .community-page .sort-wrap select {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin: 0;
+    }
+
+    .community-page .feedback-form,
+    .community-page .feedback-form .form-row,
+    .community-page .feedback-form .form-group {
+        box-sizing: border-box;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .community-page .feedback-form textarea {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .community-page .tree-legend {
+        inset-inline: 1rem;
+        transform: none;
+        width: auto;
+        max-width: none;
+        white-space: normal;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 360px) {
+    .community-page .community-stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
