@@ -90,3 +90,17 @@ test('BackgroundSystem & ExportEngine support solid, gradient, frameStyle, lineH
     });
     assert.ok(calls.length >= 2);
 });
+
+test('every quick preset in poster.html carries a source reference', async () => {
+    const { readFile } = await import('node:fs/promises');
+    const html = await readFile(new URL('../poster.html', import.meta.url), 'utf8');
+    const chips = html.match(/<button[^>]*data-preset-text="[^"]*"[^>]*>/g) || [];
+    assert.equal(chips.length, 7, 'poster.html should ship 7 quick text presets');
+    for (const chip of chips) {
+        for (const attr of ['data-preset-text', 'data-preset-badge', 'data-preset-source']) {
+            const match = chip.match(new RegExp(attr + '="([^"]*)"'));
+            assert.ok(match, `missing ${attr} on preset chip: ${chip}`);
+            assert.ok(match[1].trim().length > 0, `empty ${attr} on preset chip: ${chip}`);
+        }
+    }
+});
