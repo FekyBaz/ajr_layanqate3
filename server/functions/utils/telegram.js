@@ -1,5 +1,6 @@
 import { logger } from './shared.js';
 import { config } from './config.js';
+import { getSiteBaseUrl } from './site-url.js';
 import https from 'https';
 import { Buffer } from 'buffer';
 
@@ -21,6 +22,27 @@ function escapeHtml(text) {
         .replace(/>/g, '&gt;');
 }
 
+export function buildTelegramNotificationMessage(submission, frontendUrl = config.frontendUrl) {
+    const text = submission.corrected_message || submission.message;
+    const typeLabel = typeLabels[submission.content_type] || submission.content_type;
+    const escapedText = escapeHtml(text);
+    const siteLink = getSiteBaseUrl(frontendUrl);
+
+    return `<b>مشاركة جديدة من المجتمع</b>
+
+<b>النوع:</b> ${typeLabel}
+
+« <i>${escapedText}</i> »
+
+بنية الأجر والصدقة الجارية
+
+---
+للمشاركة وإضافة الأذكار:
+<a href="${siteLink}/#form">${siteLink.replace(/^https?:\/\//, '')}</a>
+تابعنا على فيسبوك:
+<a href="https://www.facebook.com/profile.php?id=61585386947319">صفحة أجر لا ينقطع</a>`;
+}
+
 /**
  * Sends an approved submission text to the Telegram Channel
  * @param {Object} submission - The submission row object containing message, content_type, and optional author_name
@@ -36,31 +58,7 @@ export async function sendTelegramNotification(submission) {
 
     return new Promise((resolve) => {
         try {
-            const text = submission.corrected_message || submission.message;
-            const typeLabel = typeLabels[submission.content_type] || submission.content_type;
-            const author = submission.author_name ? submission.author_name.trim() : 'فاعل خير';
-
-            // Escape HTML characters to prevent Telegram API parsing errors
-            const escapedText = escapeHtml(text);
-            const escapedAuthor = escapeHtml(author);
-
-            // Format a beautiful spiritual HTML post matching the Telegram channel style
-            // Site link follows FRONTEND_URL (canonical domain), not a hardcoded preview host.
-            const siteLink = (config.frontendUrl || 'https://ajr-layanqate3.vercel.app').replace(/\/+$/, '');
-            const messageText = 
-`<b>مشاركة جديدة من المجتمع</b>
-
-<b>النوع:</b> ${typeLabel}
-
-« <i>${escapedText}</i> »
-
-بنية الأجر والصدقة الجارية
-
----
-للمشاركة وإضافة الأذكار:
-<a href="${siteLink}/#form">${siteLink.replace(/^https?:\/\//, '')}</a>
-تابعنا على فيسبوك:
-<a href="https://www.facebook.com/profile.php?id=61585386947319">صفحة أجر لا ينقطع</a>`;
+            const messageText = buildTelegramNotificationMessage(submission);
 
             const postData = JSON.stringify({
                 chat_id: chatId,

@@ -1,6 +1,7 @@
 import { supabasePublic, VISIBLE_STATUSES, VALID_CONTENT_TYPES, logger } from './utils/shared.js';
 import { getDailyFeatureWithSubmission } from './utils/daily-feature.js';
 import { config } from './utils/config.js';
+import { buildSiteUrl, getSiteBaseUrl } from './utils/site-url.js';
 
 const VALID_TYPES = ['all', ...VALID_CONTENT_TYPES];
 const VALID_SORT = ['latest', 'most_shared', 'random'];
@@ -31,11 +32,6 @@ const CACHE_POLICIES = Object.freeze({
     daily: 'public, max-age=300, s-maxage=1800, stale-while-revalidate=3600',
     random: 'public, max-age=0, s-maxage=10, stale-while-revalidate=30',
 });
-
-function getSiteBaseUrl() {
-    const raw = String(config.frontendUrl || 'https://ajr-layanqate3.vercel.app').trim();
-    return raw.replace(/\/+$/, '') || 'https://ajr-layanqate3.vercel.app';
-}
 
 function parsePositiveInt(value, fallback) {
     const parsed = Number.parseInt(value, 10);
@@ -83,7 +79,7 @@ function publicError(statusCode, message, errorCode) {
     };
 }
 
-function formatPublicItem(row, siteUrl) {
+function formatPublicItem(row, frontendUrl) {
     if (!row) return null;
     const text = String(row.corrected_message || row.message || '').trim();
     const type = VALID_CONTENT_TYPES.includes(row.content_type) ? row.content_type : 'dhikr';
@@ -96,7 +92,7 @@ function formatPublicItem(row, siteUrl) {
         author: row.author_name || null,
         shareCount: Number(row.post_count) || 0,
         createdAt: row.created_at,
-        url: `${siteUrl}/community.html?type=${encodeURIComponent(type)}`,
+        url: buildSiteUrl(`/community.html?type=${encodeURIComponent(type)}`, frontendUrl),
     };
 }
 
@@ -131,7 +127,7 @@ export async function handler(event) {
         const requestedPage = parsePositiveInt(params.get('page'), 1);
         const requestedLimit = parsePositiveInt(params.get('limit'), DEFAULT_LIMIT);
         const limit = Math.min(requestedLimit, MAX_LIMIT);
-        const siteUrl = getSiteBaseUrl();
+        const siteUrl = getSiteBaseUrl(config.frontendUrl);
 
         if (!VALID_TYPES.includes(contentType)) {
             return publicError(400, 'Invalid content type filter', 'VALIDATION_ERROR');
@@ -143,7 +139,7 @@ export async function handler(event) {
 
         if (isDaily) {
             const dailyFeature = await getDailyFeatureWithSubmission();
-            const item = formatPublicItem(dailyFeature?.submission, siteUrl);
+            const item = formatPublicItem(dailyFeature?.submission, config.frontendUrl);
 
             return publicSuccess(
                 {
@@ -242,7 +238,7 @@ export async function handler(event) {
             shuffleInPlace(rows);
         }
 
-        const items = rows.map((row) => formatPublicItem(row, siteUrl)).filter(Boolean);
+        const items = rows.map((row) => formatPublicItem(row, config.frontendUrl)).filter(Boolean);
         const cacheControl = sortBy === 'random' ? CACHE_POLICIES.random : CACHE_POLICIES.standard;
 
         return publicSuccess(
