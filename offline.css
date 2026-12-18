@@ -37,3 +37,20 @@ body {
     background-color: var(--color-bg);
     color: var(--color-text-primary);
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Architectural Limestone & Lapis — Offline Phase 2
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.offline-body {
+    background: #F6F6F4;
+    color: #111315;
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+}
+
+.offline-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E2DE;
+    border-radius: 0;
+    box-shadow: none;
+}

@@ -173,3 +173,22 @@
     border: 1px solid var(--color-border);
     box-shadow: var(--shadow-card);
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Architectural Limestone & Lapis — Contact Phase 2
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.contact-body,
+.contact-main,
+.contact-card {
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 0;
+    box-shadow: none;
+    letter-spacing: 0;
+}
+
+.contact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+}

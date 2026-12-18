@@ -800,3 +800,49 @@ body.poster-page-root .btn-primary:hover {
     color: var(--color-gold-bright);
     border-color: var(--color-border-strong);
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Architectural Limestone & Lapis — Poster Studio Chrome Phase 2
+   (Canvas templates in poster/*.js remain untouched)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.poster-body,
+.poster-studio {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.studio-header,
+.studio-panel,
+.studio-preview,
+.canvas-frame,
+.studio-tabs,
+.studio-tab,
+.studio-control,
+.poster-btn {
+    border-radius: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    letter-spacing: 0;
+}
+
+.studio-panel,
+.studio-preview,
+.canvas-frame {
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.studio-tab {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.studio-tab.is-active,
+.studio-tab[aria-selected="true"] {
+    background: var(--primary);
+    color: var(--on-primary);
+    border-color: var(--primary);
+}

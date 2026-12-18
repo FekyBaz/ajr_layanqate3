@@ -196,3 +196,34 @@ body {
     box-shadow: var(--shadow-card);
     color: var(--color-text-primary);
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Architectural Limestone & Lapis — Martyrs Phase 2
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.martyrs-body,
+.martyrs-main {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.martyrs-hero,
+.martyr-card,
+.martyrs-search,
+.martyrs-filter {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    letter-spacing: 0;
+}
+
+.martyr-card__name {
+    font-family: var(--font-display);
+    color: var(--text);
+}
+
+.martyr-card__meta {
+    color: var(--text-muted);
+}
