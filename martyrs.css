@@ -1,6 +1,6 @@
 :root {
   --bg: var(--color-bg-primary, #F6F6F4);
-  --card: var(--color-surface, #fffaf1);
+  --card: var(--color-surface, #FFFFFF);
   --text: var(--color-text-primary, #2f261b);
   --muted: var(--color-text-muted, #8b7961);
   --accent: var(--color-accent-primary, #1B365D);
@@ -25,14 +25,14 @@ body {
 .hero-section {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: var(--radius-md, 8px);
+  border-radius: 0;
   padding: 1.75rem 2rem;
   margin-bottom: 1.5rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
   align-items: flex-start;
-  box-shadow: var(--shadow-subtle);
+  box-shadow: none;
 }
 
 .hero-section h1 { margin: 0; font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; color: var(--text); }
@@ -41,7 +41,7 @@ body {
 
 .fatiha-box { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem; }
 .fatiha-button {
-  border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: var(--radius-md, 8px); padding: 0.65rem 1.4rem;
+  border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 0; padding: 0.65rem 1.4rem;
   font-size: 1rem; font-family: inherit; cursor: pointer; transition: background-color .15s ease;
 }
 .fatiha-button:hover { background: var(--accent-hover); }
@@ -58,22 +58,22 @@ body {
   background: var(--card);
   border: 1px solid var(--border);
   border-top: 2px solid var(--color-gold, #9e7d47);
-  border-radius: var(--radius-md, 8px);
+  border-radius: 0;
   padding: 1.25rem 1.5rem;
   margin-bottom: 1.25rem;
-  box-shadow: var(--shadow-subtle);
+  box-shadow: none;
 }
 .featured-martyr h2, .featured-martyr h3 { margin: 0 0 .35rem; font-family: var(--font-display); }
 .featured-martyr p { margin: .25rem 0; color: var(--muted); }
 .featured-fatiha-button { margin-top: .5rem; }
 
 .stats-section { display: grid; grid-template-columns: 1fr; gap: .75rem; margin-bottom: 1.25rem; }
-.stat-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-md, 8px); padding: 1rem 1.25rem; box-shadow: var(--shadow-subtle); }
+.stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 0; padding: 1rem 1.25rem; box-shadow: none; }
 .stat-card h3 { margin: 0; color: var(--muted); font-size: .95rem; font-weight: 500; }
 .stat-card p { margin: .35rem 0 0; font-size: 1.35rem; font-weight: 700; color: var(--text); }
 
 .charts-section { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: .75rem; margin-bottom: 1.25rem; }
-.chart-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-md, 8px); padding: 1.25rem; min-height: 320px; box-shadow: var(--shadow-subtle); }
+.chart-card { background: var(--card); border: 1px solid var(--border); border-radius: 0; padding: 1.25rem; min-height: 320px; box-shadow: none; }
 .chart-card canvas { width: 100% !important; height: 240px !important; }
 .age-categories-explanation { margin-top: .8rem; padding-top: .75rem; border-top: 1px dashed var(--border); color: var(--muted); text-align: start; }
 .age-categories-explanation h4 { margin: 0 0 .35rem; color: var(--text); font-size: .98rem; }
@@ -82,24 +82,24 @@ body {
 .chart-card h3 { margin: 0 0 .75rem; font-size: 1rem; font-family: var(--font-display); }
 
 .controls-section { margin-bottom: 1.25rem; position: sticky; top: .5rem; z-index: 8; background: var(--bg); padding: .5rem 0; }
-.search-input { width: 100%; border: 1px solid var(--border); border-radius: var(--radius-md, 8px); padding: .75rem .9rem; font: inherit; background: var(--card); }
+.search-input { width: 100%; border: 1px solid var(--border); border-radius: 0; padding: .75rem .9rem; font: inherit; background: var(--card); }
 .search-input:focus { outline: none; border-color: var(--accent); }
 .filter-buttons { margin-top: .75rem; display: flex; flex-wrap: wrap; gap: 8px; }
-.filter-button { border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: var(--radius-sm, 4px); padding: .42rem .9rem; cursor: pointer; font: inherit; min-height: 40px; }
+.filter-button { border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 0; padding: .42rem .9rem; cursor: pointer; font: inherit; min-height: 40px; }
 .filter-button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
 #list-container { width: 100%; display: block; position: relative; min-height: auto; height: auto; overflow: auto; padding-inline: .1rem; }
 .martyrs-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: .75rem; }
 .virtual-spacer { width: 100%; }
-.martyr-item { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-md, 8px); padding: 1.1rem; box-shadow: var(--shadow-subtle); transition: border-color .15s ease; }
-.martyr-item.highlighted { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.martyr-item { background: var(--card); border: 1px solid var(--border); border-radius: 0; padding: 1.1rem; box-shadow: none; transition: border-color .15s ease; }
+.martyr-item.highlighted { border-color: var(--accent); box-shadow: none; }
 .martyr-name { margin: 0; font-size: 1.1rem; line-height: 1.8; font-weight: 600; color: var(--text); }
 .martyr-meta, .martyr-age, .martyr-birth-year { margin: .3rem 0 0; color: var(--muted); font-size: .95rem; }
 .martyr-age { color: var(--text); font-weight: 500; }
 .martyr-actions { margin-top: .65rem; display: flex; flex-wrap: wrap; gap: .4rem; }
 .dua-button, .share-link {
   border: 1px solid var(--border); background: var(--card); color: var(--text); text-decoration: none;
-  border-radius: var(--radius-sm, 4px); padding: .3rem .8rem; font-size: .84rem; font-family: inherit;
+  border-radius: 0; padding: .3rem .8rem; font-size: .84rem; font-family: inherit;
 }
 .dua-button { cursor: pointer; }
 .dua-button:hover, .share-link:hover { border-color: var(--accent); }
@@ -113,17 +113,17 @@ body {
 .share-link:hover {
   transform: translateY(-1px);
   border-color: var(--color-gold);
-  box-shadow: 0 6px 14px rgba(140, 106, 53, .18);
+  box-shadow: none;
 }
-.martyr-details-panel { margin: .55rem 0 0; background: var(--accent-soft); border-radius: 8px; padding: .45rem .65rem; color: var(--text); }
+.martyr-details-panel { margin: .55rem 0 0; background: var(--accent-soft); border-radius: 0; padding: .45rem .65rem; color: var(--text); }
 
 .dua-toast {
   /* stylelint-disable-next-line property-disallowed-list -- translateX(-50%) centering pair, see #72 */
   position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
-  background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+  background: var(--card); border: 1px solid var(--border); border-radius: 0;
   padding: .7rem .85rem; min-width: 260px; max-width: calc(100vw - 2rem);
   display: flex; align-items: center; justify-content: space-between; gap: .7rem; z-index: 99;
-  box-shadow: 0 8px 20px rgba(0,0,0,.08);
+  box-shadow: none;
 }
 .dua-toast p { margin: 0; }
 .dua-toast button { border: 0; background: transparent; cursor: pointer; color: var(--muted); }
@@ -131,17 +131,17 @@ body {
 .share-toast {
   /* stylelint-disable-next-line property-disallowed-list -- translateX(-50%) centering pair, see #72 */
   position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
-  background: var(--card); border: 1px solid var(--color-border); border-radius: 10px;
+  background: var(--card); border: 1px solid var(--color-border); border-radius: 0;
   padding: .7rem .85rem; min-width: 260px; max-width: calc(100vw - 2rem);
   display: flex; align-items: center; justify-content: space-between; gap: .7rem; z-index: 100;
-  box-shadow: 0 8px 20px rgba(0,0,0,.08);
+  box-shadow: none;
 }
 .share-toast p { margin: 0; color: var(--color-accent-primary); }
 .share-toast button { border: 0; background: transparent; cursor: pointer; color: var(--muted); }
 
-.empty-state { margin: 0; text-align: center; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; color: var(--muted); }
+.empty-state { margin: 0; text-align: center; background: var(--card); border: 1px solid var(--border); border-radius: 0; padding: 1rem; color: var(--muted); }
 .load-more-container { margin: 1rem 0 1.5rem; text-align: center; }
-.load-more-button { border: 0; background: var(--accent); color: #fff; border-radius: 999px; padding: .65rem 1.2rem; font-size: 1rem; cursor: pointer; transition: transform .2s ease, opacity .2s ease; }
+.load-more-button { border: 0; background: var(--accent); color: #fff; border-radius: 0; padding: .65rem 1.2rem; font-size: 1rem; cursor: pointer; transition: transform .2s ease, opacity .2s ease; }
 .load-more-button:hover { background: var(--accent-hover); transform: translateY(-1px); }
 .load-more-button:disabled { opacity: .6; cursor: not-allowed; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
@@ -163,7 +163,7 @@ body {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .martyr-item:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(15, 23, 42, 0.06); border-color: #d1d5db; }
+  .martyr-item:hover { transform: translateY(-2px); box-shadow: none; border-color: #d1d5db; }
 }
 
 /* Back navigation (moved from inline style= for CSP, see #108) */
@@ -193,7 +193,7 @@ body {
 .chart-card {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
-    box-shadow: var(--shadow-card);
+    box-shadow: none;
     color: var(--color-text-primary);
 }
 
@@ -250,4 +250,9 @@ body.martyrs-body {
     border: 1px solid #E2E2DE;
     border-radius: 0;
     box-shadow: none;
+}
+
+html,
+body {
+    background: #F6F6F4;
 }

@@ -30,7 +30,7 @@ body.poster-page-root .site-header {
 }
 
 body.poster-page-root .site-logo {
-    color: #fbf2d8;
+    color: #111315;
 }
 
 body.poster-page-root .site-nav a {
@@ -38,7 +38,7 @@ body.poster-page-root .site-nav a {
 }
 
 body.poster-page-root .site-nav a:hover {
-    color: #fbf2d8;
+    color: #111315;
 }
 
 body.poster-page-root .btn-ghost {
@@ -92,7 +92,7 @@ body.poster-page-root .btn-ghost:hover {
 
 .sidebar-title {
     font-size: var(--font-size-lg);
-    color: #fbf2d8;
+    color: #111315;
     font-weight: 600;
 }
 
@@ -113,7 +113,7 @@ body.poster-page-root .btn-ghost:hover {
 .theme-card {
     background: rgba(255, 255, 255, 0.02);
     border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: var(--radius-md);
+    border-radius: 0;
     padding: var(--space-sm);
     color: #ede3d2;
     cursor: pointer;
@@ -135,36 +135,36 @@ body.poster-page-root .btn-ghost:hover {
 .theme-card.active {
     background: rgba(200, 166, 115, 0.08);
     border-color: var(--color-gold);
-    box-shadow: 0 4px 20px rgba(200, 166, 115, 0.06);
-    color: #fbf2d8;
+    box-shadow: none;
+    color: #111315;
     font-weight: 600;
 }
 
 .theme-preview {
     width: 48px;
     height: 48px;
-    border-radius: var(--radius-sm);
+    border-radius: 0;
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .night-preview {
     background: linear-gradient(135deg, #060a12 0%, #111f32 100%);
-    box-shadow: inset 0 0 10px rgba(220, 175, 110, 0.15);
+    box-shadow: none;
 }
 
 .nature-preview {
     background: linear-gradient(135deg, #1c2d20 0%, #0a160f 100%);
-    box-shadow: inset 0 0 10px rgba(232, 244, 236, 0.1);
+    box-shadow: none;
 }
 
 .noor-preview {
     background: linear-gradient(135deg, #fbf9f4 0%, #f5ede0 100%);
-    box-shadow: inset 0 0 10px rgba(223, 203, 181, 0.4);
+    box-shadow: none;
 }
 
 .gold-preview {
     background: linear-gradient(135deg, #0c0c0e 0%, #1c1c1f 100%);
-    box-shadow: inset 0 0 10px rgba(212, 175, 55, 0.15);
+    box-shadow: none;
 }
 
 /* Center Workspace Area */
@@ -199,9 +199,9 @@ body.poster-page-root .btn-ghost:hover {
 .canvas-viewport {
     position: relative;
     background: #000;
-    border-radius: var(--radius-lg);
+    border-radius: 0;
     overflow: hidden;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+    box-shadow: none;
     border: 1px solid rgba(255, 255, 255, 0.08);
     transition: all var(--transition-slow);
 }
@@ -261,7 +261,7 @@ body.poster-page-root .btn-ghost:hover {
     height: 32px;
     border: 2px solid rgba(200, 166, 115, 0.15);
     border-top-color: var(--color-gold);
-    border-radius: 50%;
+    border-radius: 0;
     animation: spin 0.8s linear infinite;
 }
 
@@ -300,7 +300,7 @@ body.poster-page-root .btn-ghost:hover {
 .control-group textarea {
     background: rgba(255, 255, 255, 0.02);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: var(--radius-md);
+    border-radius: 0;
     color: #ffffff;
     font-family: var(--font-primary);
     font-size: var(--font-size-sm);
@@ -312,7 +312,7 @@ body.poster-page-root .btn-ghost:hover {
 .control-group select {
     background-color: #0d1527 !important;
     border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: var(--radius-md);
+    border-radius: 0;
     color: #ede3d2 !important;
     font-family: var(--font-primary);
     font-size: var(--font-size-sm);
@@ -329,13 +329,13 @@ body.poster-page-root .btn-ghost:hover {
 .control-group textarea:focus {
     background: rgba(255, 255, 255, 0.05);
     border-color: var(--color-gold);
-    box-shadow: 0 0 12px rgba(200, 166, 115, 0.15);
+    box-shadow: none;
 }
 
 .control-group select:focus {
     background-color: #0d1527 !important;
     border-color: var(--color-gold);
-    box-shadow: 0 0 12px rgba(200, 166, 115, 0.15);
+    box-shadow: none;
 }
 
 .control-group textarea {
@@ -363,7 +363,7 @@ body.poster-page-root .btn-ghost:hover {
     cursor: pointer;
     background: rgba(255, 255, 255, 0.06);
     height: 4px;
-    border-radius: 999px;
+    border-radius: 0;
 }
 
 .slider-value {
@@ -384,7 +384,7 @@ body.poster-page-root .btn-ghost:hover {
 .ratio-btn {
     background: rgba(255, 255, 255, 0.01);
     border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: var(--radius-md);
+    border-radius: 0;
     padding: var(--space-sm);
     color: #ede3d2;
     cursor: pointer;
@@ -404,7 +404,7 @@ body.poster-page-root .btn-ghost:hover {
 .ratio-btn.active {
     background: rgba(200, 166, 115, 0.08);
     border-color: var(--color-gold);
-    color: #fbf2d8;
+    color: #111315;
     font-weight: 500;
 }
 
@@ -412,7 +412,7 @@ body.poster-page-root .btn-ghost:hover {
     display: block;
     background: currentColor;
     opacity: 0.85;
-    border-radius: 2px;
+    border-radius: 0;
 }
 
 .ratio-icon--square {
@@ -455,12 +455,12 @@ body.poster-page-root .btn-primary {
     background: var(--color-gold);
     color: #F6F6F4;
     font-weight: 600;
-    box-shadow: 0 6px 20px rgba(200, 166, 115, 0.2);
+    box-shadow: none;
 }
 
 body.poster-page-root .btn-primary:hover {
     background: #e2c092;
-    box-shadow: 0 8px 24px rgba(200, 166, 115, 0.35);
+    box-shadow: none;
     transform: translateY(-1.5px);
 }
 
@@ -556,13 +556,13 @@ body.poster-page-root .btn-primary:hover {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     border: 1px solid rgba(200, 166, 115, 0.28);
-    color: #fbf2d8;
+    color: #111315;
     padding: 0.8rem 1.8rem;
-    border-radius: 99px;
+    border-radius: 0;
     font-size: var(--font-size-sm);
     font-family: var(--font-primary);
     font-weight: 500;
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+    box-shadow: none;
     z-index: 9999;
     opacity: 0;
     pointer-events: none;
@@ -581,7 +581,7 @@ body.poster-page-root .btn-primary:hover {
 /* 🍃 Paradise Spring Watercolor Theme Card Preview */
 .paradise-preview {
     background: linear-gradient(135deg, #eef3eb 0%, #dfe7db 100%);
-    box-shadow: inset 0 0 10px rgba(18, 53, 36, 0.15);
+    box-shadow: none;
     position: relative;
     overflow: hidden;
 }
@@ -610,7 +610,7 @@ body.poster-page-root .btn-primary:hover {
     position: relative;
     width: 38px;
     height: 38px;
-    border-radius: 50%;
+    border-radius: 0;
     border: 2px solid rgba(255, 255, 255, 0.08);
     background: transparent;
     cursor: pointer;
@@ -626,8 +626,8 @@ body.poster-page-root .btn-primary:hover {
     display: block;
     width: 100%;
     height: 100%;
-    border-radius: 50%;
-    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.15);
+    border-radius: 0;
+    box-shadow: none;
     transition: all var(--transition-fast);
 }
 
@@ -656,12 +656,12 @@ body.poster-page-root .btn-primary:hover {
 .color-btn:hover {
     transform: scale(1.12);
     border-color: rgba(200, 166, 115, 0.45);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    box-shadow: none;
 }
 
 .color-btn.active {
     border-color: var(--color-gold);
-    box-shadow: 0 0 12px rgba(200, 166, 115, 0.35);
+    box-shadow: none;
     transform: scale(1.08);
 }
 
@@ -676,13 +676,13 @@ body.poster-page-root .btn-primary:hover {
     color: #ede3d2;
     font-size: 10px;
     padding: 4px 8px;
-    border-radius: 4px;
+    border-radius: 0;
     border: 1px solid rgba(200, 166, 115, 0.25);
     white-space: nowrap;
     opacity: 0;
     pointer-events: none;
     transition: all var(--transition-normal);
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    box-shadow: none;
     z-index: 100;
 }
 
@@ -710,7 +710,7 @@ body.poster-page-root .btn-primary:hover {
     background: rgba(14, 53, 44, 0.06);
     color: #0E352C;
     border: 1px solid rgba(14, 53, 44, 0.22);
-    border-radius: 999px;
+    border-radius: 0;
     padding-block: 0.25rem;
     padding-inline: 0.7rem;
     font-size: 0.8rem;
@@ -745,7 +745,7 @@ body.poster-page-root .btn-primary:hover {
     flex: 1;
     background: transparent;
     border: 1px solid transparent;
-    border-radius: 8px;
+    border-radius: 0;
     padding-block: 0.45rem;
     padding-inline: 0.5rem;
     font-family: inherit;
@@ -763,7 +763,7 @@ body.poster-page-root .btn-primary:hover {
 .swatch-btn {
     inline-size: 28px;
     block-size: 28px;
-    border-radius: 50%;
+    border-radius: 0;
     border: 2px solid rgba(14, 53, 44, 0.25);
     cursor: pointer;
 }
@@ -786,7 +786,7 @@ body.poster-page-root .btn-primary:hover {
 .studio-controls {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
-    box-shadow: var(--shadow-card);
+    box-shadow: none;
 }
 
 .studio-tab.is-active,
@@ -875,5 +875,25 @@ body.poster-body {
     background: #FFFFFF;
     color: #111315;
     border: 1px solid #E2E2DE;
+    border-radius: 0;
+}
+
+.controls-sidebar,
+.themes-sidebar,
+.controls-sidebar label,
+.themes-sidebar label,
+.controls-sidebar select,
+.themes-sidebar select {
+    color: #111315;
+    background: #FFFFFF;
+    border-color: #E2E2DE;
+    border-radius: 0;
+}
+
+.studio-header,
+.studio-preview {
+    background: #F6F6F4;
+    color: #111315;
+    border-color: #E2E2DE;
     border-radius: 0;
 }
