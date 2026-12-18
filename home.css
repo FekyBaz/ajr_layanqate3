@@ -990,13 +990,13 @@ body {
 
 .hero .btn-primary {
     background: linear-gradient(135deg, #d4a853, #e8c474);
-    color: #07090f;
+    color: #F6F6F4;
     border-color: var(--color-gold-bright);
 }
 
 .hero .btn-primary:hover {
     background: linear-gradient(135deg, #e5be6d, #f2d28b);
-    color: #07090f;
+    color: #F6F6F4;
 }
 
 .hero .btn-secondary {
@@ -1075,12 +1075,12 @@ body {
 #submit-btn {
     background: linear-gradient(135deg, #d4a853, #e8c474);
     border-color: var(--color-gold-bright);
-    color: #07090f;
+    color: #F6F6F4;
 }
 
 #submit-btn:hover {
     background: linear-gradient(135deg, #e5be6d, #f2d28b);
-    color: #07090f;
+    color: #F6F6F4;
 }
 
 #homePostersGrid a,
@@ -1109,7 +1109,7 @@ body {
 #project-share .btn-primary {
     background: linear-gradient(135deg, #d4a853, #e8c474);
     border-color: var(--color-gold-bright);
-    color: #07090f;
+    color: #F6F6F4;
 }
 
 .recent-memories__cta--primary:hover,
@@ -1117,7 +1117,7 @@ body {
 .martyrs-callout .btn-primary:hover,
 #project-share .btn-primary:hover {
     background: linear-gradient(135deg, #e5be6d, #f2d28b);
-    color: #07090f;
+    color: #F6F6F4;
 }
 
 .footer {
