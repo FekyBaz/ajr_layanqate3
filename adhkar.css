@@ -151,3 +151,15 @@
 .adhkar-counter-btn {
     color: #111315;
 }
+
+body {
+    background: #F6F6F4;
+}
+
+.adhkar-card--hero,
+.adhkar-card,
+.adhkar-tasbeeh__button {
+    background: #FFFFFF;
+    color: #111315;
+    border: 1px solid #E2E2DE;
+}

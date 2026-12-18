@@ -15,7 +15,7 @@ body.poster-page-root {
     background-image: 
         radial-gradient(circle at 10% 20%, rgba(140, 106, 53, 0.15), transparent 45%),
         radial-gradient(circle at 90% 80%, rgba(27, 45, 70, 0.35), transparent 50%),
-        linear-gradient(180deg, #060a12 0%, #0e1624 100%) !important;
+        linear-gradient(180deg, #FFFFFF 0%, #0e1624 100%) !important;
     color: var(--color-text-primary);
     min-height: 100vh;
     display: flex;
@@ -34,7 +34,7 @@ body.poster-page-root .site-logo {
 }
 
 body.poster-page-root .site-nav a {
-    color: #ede3d2;
+    color: #111315;
 }
 
 body.poster-page-root .site-nav a:hover {
@@ -43,7 +43,7 @@ body.poster-page-root .site-nav a:hover {
 
 body.poster-page-root .btn-ghost {
     border-color: rgba(255, 255, 255, 0.15);
-    color: #ede3d2;
+    color: #111315;
 }
 
 body.poster-page-root .btn-ghost:hover {
@@ -115,7 +115,7 @@ body.poster-page-root .btn-ghost:hover {
     border: 1px solid rgba(255, 255, 255, 0.06);
     border-radius: 0;
     padding: var(--space-sm);
-    color: #ede3d2;
+    color: #111315;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -148,7 +148,7 @@ body.poster-page-root .btn-ghost:hover {
 }
 
 .night-preview {
-    background: linear-gradient(135deg, #060a12 0%, #111f32 100%);
+    background: linear-gradient(135deg, #FFFFFF 0%, #111f32 100%);
     box-shadow: none;
 }
 
@@ -245,7 +245,7 @@ body.poster-page-root .btn-ghost:hover {
     justify-content: center;
     align-items: center;
     gap: var(--space-md);
-    color: #ede3d2;
+    color: #111315;
     z-index: 10;
     font-size: var(--font-size-sm);
     backdrop-filter: none;
@@ -293,7 +293,7 @@ body.poster-page-root .btn-ghost:hover {
 
 .control-group label {
     font-size: var(--font-size-sm);
-    color: #ede3d2;
+    color: #111315;
     font-weight: 500;
 }
 
@@ -310,10 +310,10 @@ body.poster-page-root .btn-ghost:hover {
 }
 
 .control-group select {
-    background-color: #0d1527 !important;
+    background-color: #FFFFFF !important;
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 0;
-    color: #ede3d2 !important;
+    color: #111315 !important;
     font-family: var(--font-primary);
     font-size: var(--font-size-sm);
     padding: 10px 14px;
@@ -322,8 +322,8 @@ body.poster-page-root .btn-ghost:hover {
 }
 
 .control-group select option {
-    background-color: #0d1527 !important;
-    color: #ede3d2 !important;
+    background-color: #FFFFFF !important;
+    color: #111315 !important;
 }
 
 .control-group textarea:focus {
@@ -333,7 +333,7 @@ body.poster-page-root .btn-ghost:hover {
 }
 
 .control-group select:focus {
-    background-color: #0d1527 !important;
+    background-color: #FFFFFF !important;
     border-color: var(--color-gold);
     box-shadow: none;
 }
@@ -386,7 +386,7 @@ body.poster-page-root .btn-ghost:hover {
     border: 1px solid rgba(255, 255, 255, 0.06);
     border-radius: 0;
     padding: var(--space-sm);
-    color: #ede3d2;
+    color: #111315;
     cursor: pointer;
     display: flex;
     flex-direction: column;
@@ -639,7 +639,7 @@ body.poster-page-root .btn-primary:hover {
 
 /* Fixed palette swatches (moved from inline style= for CSP, see #108) */
 .color-swatch-green { background-color: #123524; }
-.color-swatch-gold { background-color: #C8A673; }
+.color-swatch-gold { background-color: #1B365D; }
 .color-swatch-gray { background-color: #2F3E46; }
 .color-swatch-offwhite {
     background-color: #FFFBF0;
@@ -673,7 +673,7 @@ body.poster-page-root .btn-primary:hover {
     left: 50%;
     transform: translateX(-50%) translateY(-6px);
     background: rgba(13, 21, 39, 0.95);
-    color: #ede3d2;
+    color: #111315;
     font-size: 10px;
     padding: 4px 8px;
     border-radius: 0;
@@ -896,4 +896,44 @@ body.poster-body {
     color: #111315;
     border-color: #E2E2DE;
     border-radius: 0;
+}
+
+.site-header {
+    background: #FFFFFF;
+    border-block-end: 1px solid #E2E2DE;
+    color: #111315;
+}
+
+.site-header a {
+    color: #111315;
+}
+
+.themes-sidebar {
+    background: #FFFFFF;
+    color: #111315;
+}
+
+.themes-sidebar .theme-item__desc,
+.themes-sidebar small {
+    color: #555B61;
+}
+
+.themes-sidebar .theme-item.is-active,
+.themes-sidebar [aria-pressed="true"] {
+    background: #EEF2F7;
+    border-color: #1B365D;
+}
+
+select,
+.controls-sidebar select {
+    background: #FFFFFF;
+    color: #111315;
+    border: 1px solid #E2E2DE;
+}
+
+.canvas-viewport,
+.preview-stage,
+.studio-preview {
+    background: #F6F6F4;
+    border: 1px solid #E2E2DE;
 }

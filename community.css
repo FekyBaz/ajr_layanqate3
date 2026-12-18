@@ -20,8 +20,8 @@
         radial-gradient(ellipse at 80% 100%, rgba(200, 166, 115, 0.08) 0%, transparent 50%),
         linear-gradient(160deg, #fffdf7 0%, #faf6ee 100%);
     border: 1px solid rgba(200, 166, 115, 0.2);
-    border-radius: 0;
-    box-shadow: none;
+    border-radius: var(--radius-xl);
+    box-shadow: 0 8px 32px rgba(140, 106, 53, 0.07), 0 2px 8px rgba(140, 106, 53, 0.04);
     overflow: hidden;
     position: relative;
 }
@@ -96,7 +96,7 @@
 .community-goal__bar {
     height: 12px;
     background: var(--color-muted);
-    border-radius: 0;
+    border-radius: 999px;
     overflow: hidden;
     margin-top: var(--space-sm);
 }
@@ -127,10 +127,10 @@
     padding: 0.6rem 1.25rem;
     border: 1px solid rgba(200, 166, 115, 0.22);
     background: rgba(255, 255, 255, 0.72);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
+    backdrop-filter: blur(12px) saturate(120%);
+    -webkit-backdrop-filter: blur(12px) saturate(120%);
     cursor: pointer;
-    border-radius: 0;
+    border-radius: var(--radius-md);
     font-weight: 500;
     color: var(--color-text-secondary);
     transition: all var(--transition-normal);
@@ -141,35 +141,36 @@
     border-color: rgba(200, 166, 115, 0.45);
     color: var(--color-accent);
     transform: translateY(-2px);
-    box-shadow: none;
+    box-shadow: 0 4px 12px rgba(140, 106, 53, 0.06);
 }
 
 .tab.is-active {
-    background: linear-gradient(135deg, #1B365D, #c8a673);
+    background: linear-gradient(135deg, #8c6a35, #c8a673);
     color: #ffffff;
-    border-color: #1B365D;
-    box-shadow: none;
+    border-color: #8c6a35;
+    box-shadow: 0 6px 20px rgba(140, 106, 53, 0.28);
     transform: translateY(-1px);
 }
 
 .sort-wrap select {
     padding: 0.4rem;
-    border-radius: 0;
+    border-radius: var(--radius-sm);
     border: 1px solid var(--color-border);
 }
 
 /* Submissions Grid */
 .submissions-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); /* Expanded min width for premium feel */
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    /* Expanded min width for premium feel */
     gap: var(--space-xl);
 }
 
 .submission-card {
     background: var(--color-surface);
     padding: var(--space-xl);
-    border-radius: 0;
-    box-shadow: none;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-subtle);
     border: 1px solid var(--color-border);
     border-top: 2px solid var(--color-gold);
     display: flex;
@@ -181,8 +182,9 @@
 .submission-card:hover {
     transform: translateY(-5px);
     border-color: rgba(200, 166, 115, 0.35);
-    border-top-color: rgba(200, 166, 115, 0.85); /* Highlights gold thread beautifully */
-    box-shadow: none;
+    border-top-color: rgba(200, 166, 115, 0.85);
+    /* Highlights gold thread beautifully */
+    box-shadow: 0 20px 40px rgba(140, 106, 53, 0.06), 0 4px 12px rgba(12, 18, 32, 0.01);
 }
 
 .submission-card__top {
@@ -207,7 +209,7 @@
 .content-badge {
     font-size: var(--font-size-xs);
     padding: 0.25rem 0.65rem;
-    border-radius: 0;
+    border-radius: 99px;
     font-weight: 500;
     border: 1px solid transparent;
 }
@@ -247,7 +249,7 @@
     padding: 0.25rem 0.65rem;
     background-color: rgba(231, 76, 60, 0.08);
     color: #c0392b;
-    border-radius: 0;
+    border-radius: 99px;
     font-weight: 500;
     border: 1px solid rgba(231, 76, 60, 0.2);
 }
@@ -327,7 +329,7 @@
     justify-content: center;
     gap: var(--space-xs);
     padding: 0.6rem 0.8rem;
-    border-radius: 0;
+    border-radius: var(--radius-md);
     font-weight: 500;
     font-size: 13px;
     cursor: pointer;
@@ -337,28 +339,28 @@
 
 .submission-card .card-actions .share-btn {
     background: transparent;
-    color: #1B365D;
+    color: #8c6a35;
     border: 1px solid rgba(200, 166, 115, 0.25);
 }
 
 .submission-card .card-actions .share-btn:hover {
     background: rgba(200, 166, 115, 0.08);
-    border-color: #1B365D;
+    border-color: #8c6a35;
     color: #6a4f22;
-    box-shadow: none;
+    box-shadow: 0 4px 12px rgba(200, 166, 115, 0.08);
 }
 
 .submission-card .card-actions .poster-btn {
     background: rgba(200, 166, 115, 0.04);
-    color: #1B365D;
+    color: #8c6a35;
     border: 1px solid rgba(200, 166, 115, 0.35);
 }
 
 .submission-card .card-actions .poster-btn:hover {
     background: rgba(200, 166, 115, 0.15);
-    border-color: #1B365D;
+    border-color: #8c6a35;
     color: #553e18;
-    box-shadow: none;
+    box-shadow: 0 4px 14px rgba(200, 166, 115, 0.18);
     transform: translateY(-1px);
 }
 
@@ -382,7 +384,7 @@
     padding: 0.5rem 1rem;
     border: 1px solid var(--color-border);
     background: #fff;
-    border-radius: 0;
+    border-radius: var(--radius-sm);
     cursor: pointer;
 }
 
@@ -423,10 +425,12 @@ body.community-focus-mode .pagination {
 .tree-card {
     position: relative;
     width: 100%;
-    background: #0c1220; /* Cosmic base to align with Canvas twilight */
-    border-radius: 0;
-    border: 1px solid rgba(200, 166, 115, 0.28); /* Delicate gold-tinted border */
-    box-shadow: none;
+    background: #0c1220;
+    /* Cosmic base to align with Canvas twilight */
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(200, 166, 115, 0.28);
+    /* Delicate gold-tinted border */
+    box-shadow: 0 16px 40px rgba(12, 18, 32, 0.25);
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -436,13 +440,13 @@ body.community-focus-mode .pagination {
 
 .tree-card:hover {
     border-color: rgba(200, 166, 115, 0.45);
-    box-shadow: none;
+    box-shadow: 0 20px 48px rgba(12, 18, 32, 0.32);
 }
 
 .tree-overlay {
-      position: absolute;
-      top: var(--space-md);
-      inset-inline: var(--space-md);
+    position: absolute;
+    top: var(--space-md);
+    inset-inline: var(--space-md);
     text-align: center;
     pointer-events: none;
     z-index: 10;
@@ -451,7 +455,8 @@ body.community-focus-mode .pagination {
 .tree-overlay h3 {
     font-family: var(--font-display);
     font-size: var(--font-size-lg);
-    color: #EEEEEA; /* Soft glowing gold */
+    color: #f0dfc1;
+    /* Soft glowing gold */
     text-shadow: 0 2px 10px rgba(12, 18, 32, 0.8);
     margin-bottom: var(--space-xs);
     font-weight: 500;
@@ -459,7 +464,8 @@ body.community-focus-mode .pagination {
 
 .tree-overlay p {
     font-size: var(--font-size-xs);
-    color: rgba(235, 220, 213, 0.85); /* Celestial pale violet */
+    color: rgba(235, 220, 213, 0.85);
+    /* Celestial pale violet */
     text-shadow: 0 1px 6px rgba(12, 18, 32, 0.8);
     max-width: 420px;
     margin: 0 auto;
@@ -468,7 +474,8 @@ body.community-focus-mode .pagination {
 #treeCanvas {
     display: block;
     width: 100%;
-    height: 460px; /* Base height on desktop */
+    height: 460px;
+    /* Base height on desktop */
     cursor: default;
 }
 
@@ -481,16 +488,16 @@ body.community-focus-mode .pagination {
     display: flex;
     gap: var(--space-md);
     padding: 0.6rem 1.2rem;
-    background: #FFFFFF;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
+    background: rgba(12, 18, 32, 0.7);
+    backdrop-filter: blur(12px) saturate(120%);
+    -webkit-backdrop-filter: blur(12px) saturate(120%);
     border: 1px solid rgba(200, 166, 115, 0.2);
-    border-radius: 0;
+    border-radius: 99px;
     font-size: var(--font-size-xs);
-    color: #FFFFFF;
+    color: #fffaf1;
     z-index: 10;
     white-space: nowrap;
-    box-shadow: none;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 }
 
 .tree-legend span {
@@ -503,17 +510,19 @@ body.community-focus-mode .pagination {
     display: inline-block;
     width: 8px;
     height: 8px;
-    border-radius: 0;
-    box-shadow: none;
+    border-radius: 50%;
+    box-shadow: 0 0 8px currentColor;
 }
 
 .tree-legend .dot-dhikr {
-    background-color: #2ecc71; /* Emerald */
+    background-color: #2ecc71;
+    /* Emerald */
     color: #27ae60;
 }
 
 .tree-legend .dot-share {
-    background-color: #EEEEEA; /* Gold */
+    background-color: #f0dfc1;
+    /* Gold */
     color: #c8a673;
 }
 
@@ -524,8 +533,10 @@ body.community-focus-mode .tree-card {
 
 @media (max-width: 600px) {
     #treeCanvas {
-        height: 360px; /* Optimized mobile height */
+        height: 360px;
+        /* Optimized mobile height */
     }
+
     .tree-legend {
         gap: var(--space-sm);
         padding: 0.5rem 1rem;
@@ -537,11 +548,11 @@ body.community-focus-mode .tree-card {
    ═══════════════════════════════════════════════════════════════════════════ */
 .feedback-section {
     padding: var(--space-xl);
-    border-radius: 0;
+    border-radius: var(--radius-md);
     background: var(--color-surface);
     border: 1px solid rgba(200, 166, 115, 0.15);
     border-top: 3px solid rgba(200, 166, 115, 0.35);
-    box-shadow: none;
+    box-shadow: var(--shadow-subtle);
     margin-top: var(--space-xl);
     display: flex;
     flex-direction: column;
@@ -551,7 +562,7 @@ body.community-focus-mode .tree-card {
 .feedback-title {
     font-size: var(--font-size-lg);
     font-family: var(--font-display);
-    color: #1B365D;
+    color: #8c6a35;
     margin: 0;
 }
 
@@ -598,7 +609,7 @@ body.community-focus-mode .tree-card {
     padding: 0.75rem 1rem;
     border: 1px solid rgba(200, 166, 115, 0.25);
     background: #ffffff;
-    border-radius: 0;
+    border-radius: var(--radius-md);
     font-family: var(--font-body);
     font-size: var(--font-size-sm);
     color: var(--color-text-primary);
@@ -608,8 +619,8 @@ body.community-focus-mode .tree-card {
 .feedback-form input:focus,
 .feedback-form textarea:focus {
     outline: none;
-    border-color: #1B365D;
-    box-shadow: none;
+    border-color: #8c6a35;
+    box-shadow: 0 0 0 3px rgba(200, 166, 115, 0.12);
 }
 
 .feedback-form .error-text {
@@ -646,11 +657,11 @@ body.community-focus-mode .tree-card {
     max-width: 560px;
     max-height: 90vh;
     overflow-y: auto;
-    background: var(--color-surface, #FFFFFF);
-    border: 1px solid var(--color-border, #E2E2DE);
-    border-radius: 0;
+    background: var(--color-surface, #fffaf1);
+    border: 1px solid var(--color-border, #d6c6ab);
+    border-radius: var(--radius-lg, 16px);
     padding: var(--space-lg);
-    box-shadow: none;
+    box-shadow: var(--shadow-soft, 0 12px 32px rgba(0, 0, 0, 0.14));
     text-align: start;
 }
 
@@ -670,8 +681,8 @@ body.community-focus-mode .tree-card {
 
 .correction-modal__close {
     background: transparent;
-    border: 1px solid var(--color-border, #E2E2DE);
-    border-radius: 0;
+    border: 1px solid var(--color-border, #d6c6ab);
+    border-radius: var(--radius-sm, 6px);
     padding: 0.25rem 0.6rem;
     cursor: pointer;
     color: var(--color-text-secondary);
@@ -698,9 +709,9 @@ body.community-focus-mode .tree-card {
 .correction-modal__original {
     margin: 0;
     padding: var(--space-sm) var(--space-md);
-    background: var(--color-bg, #F6F6F4);
+    background: var(--color-bg, #f6f0e4);
     border-inline-start: 3px solid var(--color-gold, #c8a673);
-    border-radius: 0;
+    border-radius: var(--radius-sm, 6px);
     font-size: var(--font-size-sm, 0.9rem);
     color: var(--color-text-secondary);
     white-space: pre-wrap;
@@ -711,8 +722,8 @@ body.community-focus-mode .tree-card {
 .correction-modal__textarea {
     width: 100%;
     padding: 0.65rem 0.85rem;
-    border: 1px solid var(--color-border, #E2E2DE);
-    border-radius: 0;
+    border: 1px solid var(--color-border, #d6c6ab);
+    border-radius: var(--radius-md, 10px);
     background: #ffffff;
     font-family: inherit;
     font-size: var(--font-size-sm, 0.9rem);
@@ -722,7 +733,7 @@ body.community-focus-mode .tree-card {
 .correction-modal__status {
     margin: 0;
     padding: 0.5rem 0.75rem;
-    border-radius: 0;
+    border-radius: var(--radius-sm, 6px);
     font-size: var(--font-size-sm, 0.875rem);
 }
 
@@ -752,18 +763,18 @@ body.community-focus-mode .tree-card {
     font-weight: 600;
     font-size: 1.05rem;
     cursor: pointer;
-    background: linear-gradient(135deg, #1B365D, #c8a673);
+    background: linear-gradient(135deg, #8c6a35, #c8a673);
     color: #ffffff;
     border: none;
-    border-radius: 0;
+    border-radius: var(--radius-md);
     transition: all var(--transition-normal);
-    box-shadow: none;
+    box-shadow: 0 4px 14px rgba(140, 106, 53, 0.2);
     margin-top: 0.5rem;
 }
 
 .feedback-submit-btn:hover {
     transform: translateY(-2px);
-    box-shadow: none;
+    box-shadow: 0 6px 20px rgba(140, 106, 53, 0.35);
 }
 
 .feedback-submit-btn:disabled {
@@ -793,7 +804,7 @@ body.community-focus-mode .tree-card {
     justify-content: center;
     width: 68px;
     height: 68px;
-    border-radius: 0;
+    border-radius: 50%;
     background: rgba(39, 174, 96, 0.1);
     color: #27ae60;
     margin-bottom: var(--space-xs);
@@ -805,8 +816,15 @@ body.community-focus-mode .tree-card {
 }
 
 @keyframes scaleIn {
-    from { transform: scale(0.6); opacity: 0; }
-    to { transform: scale(1); opacity: 1; }
+    from {
+        transform: scale(0.6);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
 }
 
 .feedback-success-message h3 {
@@ -825,8 +843,15 @@ body.community-focus-mode .tree-card {
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* Premium Navigation Back Button */
@@ -837,20 +862,20 @@ body.community-focus-mode .tree-card {
     padding: 0.55rem 1.15rem;
     background: rgba(255, 255, 255, 0.82);
     border: 1px solid rgba(200, 166, 115, 0.22);
-    border-radius: 0;
+    border-radius: 99px;
     font-size: 0.88rem;
     font-weight: 600;
-    color: #1B365D;
+    color: #8c6a35;
     text-decoration: none;
     transition: all var(--transition-normal);
-    box-shadow: none;
+    box-shadow: 0 2px 8px rgba(140, 106, 53, 0.04);
 }
 
 .btn-back:hover {
     background: #fff;
-    border-color: #1B365D;
+    border-color: #8c6a35;
     transform: translateX(3px);
-    box-shadow: none;
+    box-shadow: 0 4px 12px rgba(140, 106, 53, 0.1);
 }
 
 .icon-back {
@@ -873,19 +898,19 @@ body.community-focus-mode .tree-card {
 .stat-card {
     background: #ffffff;
     border: 1px solid rgba(200, 166, 115, 0.22);
-    border-radius: 0;
+    border-radius: 16px;
     padding: 1.1rem 1.2rem;
     display: flex;
     align-items: center;
     gap: 0.9rem;
-    box-shadow: none;
+    box-shadow: 0 2px 12px rgba(140, 106, 53, 0.06);
     transition: all 0.22s ease;
 }
 
 .stat-card:hover {
     transform: translateY(-3px);
     border-color: rgba(200, 166, 115, 0.42);
-    box-shadow: none;
+    box-shadow: 0 8px 24px rgba(140, 106, 53, 0.12);
 }
 
 .stat-card__icon {
@@ -894,9 +919,9 @@ body.community-focus-mode .tree-card {
     justify-content: center;
     width: 44px;
     height: 44px;
-    border-radius: 0;
+    border-radius: 12px;
     background: linear-gradient(135deg, rgba(200, 166, 115, 0.2), rgba(200, 166, 115, 0.09));
-    color: #1B365D;
+    color: #8c6a35;
     flex-shrink: 0;
 }
 
@@ -934,7 +959,7 @@ body.community-focus-mode .tree-card {
 }
 
 .feedback-icon-title {
-    color: #1B365D;
+    color: #8c6a35;
     opacity: 0.85;
     flex-shrink: 0;
 }
@@ -945,7 +970,7 @@ body.community-focus-mode .tree-card {
     align-items: center !important;
     justify-content: center !important;
     gap: 0.55rem !important;
-    border-radius: 0;
+    border-radius: var(--radius-md) !important;
     padding: 0.7rem 1.1rem !important;
     font-size: 0.9rem !important;
     font-weight: 600 !important;
@@ -956,7 +981,7 @@ body.community-focus-mode .tree-card {
 
 .project-share__btn:hover {
     transform: translateY(-2px) !important;
-    box-shadow: none;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12) !important;
     filter: brightness(1.05) !important;
 }
 
@@ -980,13 +1005,13 @@ body.community-focus-mode .tree-card {
 
 .project-share__btn--native {
     background: #fff !important;
-    color: #1B365D !important;
+    color: #8c6a35 !important;
     border: 1.5px solid rgba(200, 166, 115, 0.45) !important;
 }
 
 .project-share__btn--native:hover {
     background: rgba(200, 166, 115, 0.06) !important;
-    border-color: #1B365D !important;
+    border-color: #8c6a35 !important;
 }
 
 .share-icon {
@@ -999,19 +1024,23 @@ body.community-focus-mode .tree-card {
     .community-header {
         padding: 1.25rem 1.25rem;
     }
+
     .community-header__body {
         flex-direction: column;
         align-items: flex-start;
         gap: 1rem;
     }
+
     .community-header__stats-wrap {
         width: 100%;
     }
+
     .community-stats-grid {
         grid-template-columns: 1fr 1fr;
         gap: 0.55rem;
         width: 100%;
     }
+
     .btn-back {
         font-size: 0.82rem;
         padding: 0.45rem 0.9rem;
@@ -1024,6 +1053,7 @@ body.community-focus-mode .tree-card {
 .community-posters-section {
     padding: 2rem 0;
 }
+
 .community-posters-section__header {
     display: flex;
     align-items: center;
@@ -1032,64 +1062,73 @@ body.community-focus-mode .tree-card {
     flex-wrap: wrap;
     gap: 0.75rem;
 }
+
 .community-posters-section__title {
     font-size: 1.4rem;
     font-weight: 700;
     color: var(--color-primary, #3E7B5C);
     margin: 0;
 }
+
 .community-posters__grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 1rem;
 }
+
 .community-poster-card {
-    border-radius: 0;
+    border-radius: 14px;
     overflow: hidden;
-    box-shadow: none;
-    transition: transform 0.22s cubic-bezier(0.16,1,0.3,1), box-shadow 0.22s ease;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.10);
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease;
     cursor: pointer;
     background: #f5f0ea;
     position: relative;
 }
+
 .community-poster-card:hover {
     transform: translateY(-4px) scale(1.02);
-    box-shadow: none;
+    box-shadow: 0 10px 36px rgba(0, 0, 0, 0.16);
 }
+
 .community-poster-card img {
     width: 100%;
     aspect-ratio: 1 / 1;
     object-fit: cover;
     display: block;
 }
+
 .community-poster-card__caption {
     padding: 0.55rem 0.7rem;
     font-size: 0.78rem;
     color: #444;
     line-height: 1.4;
-    background: rgba(255,255,255,0.88);
+    background: rgba(255, 255, 255, 0.88);
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
+
 .community-poster-card__badge {
     position: absolute;
     top: 8px;
     inset-inline-start: 8px;
-    background: rgba(62,123,92,0.85);
+    background: rgba(62, 123, 92, 0.85);
     color: #fff;
     font-size: 0.68rem;
     padding: 2px 8px;
-    border-radius: 0;
-    backdrop-filter: none;
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
 }
+
 .community-posters__empty {
     text-align: center;
     padding: 2rem;
     color: #888;
     font-size: 0.95rem;
 }
+
 .community-posters__cta-link {
     font-size: 0.88rem;
     color: var(--color-primary, #3E7B5C);
@@ -1098,7 +1137,10 @@ body.community-focus-mode .tree-card {
     opacity: 0.85;
     transition: opacity 0.2s;
 }
-.community-posters__cta-link:hover { opacity: 1; }
+
+.community-posters__cta-link:hover {
+    opacity: 1;
+}
 
 /* Seed-card design link (moved from JS template style= for CSP, see #108) */
 .community-poster-card__seed {
@@ -1108,7 +1150,8 @@ body.community-focus-mode .tree-card {
     padding: 4px 0;
     color: #3E7B5C;
     text-decoration: none;
-}
+}
+
 
 /* The tree canvas is a night window inside the page, so it carries the night
    palette itself. These are the values from docs/DESIGN_SYSTEM.md §1 written
@@ -1118,8 +1161,8 @@ body.community-focus-mode .tree-card {
    tokens and never hardcodes a colour of its own. */
 #treeCanvas {
     --tree-sky-top: #05070c;
-    --tree-sky-mid: #F6F6F4;
-    --tree-sky-bottom: #FFFFFF;
+    --tree-sky-mid: #07090f;
+    --tree-sky-bottom: #0f141f;
     --tree-gold: #d4a853;
     --tree-gold-bright: #f2d28b;
     --tree-ink: #f5f0e6;
@@ -1134,10 +1177,10 @@ body.community-focus-mode .tree-card {
 }
 
 .community-nav {
-    background: #FFFFFF;
-    backdrop-filter: none;
+    background: rgba(7, 9, 15, 0.86);
+    backdrop-filter: blur(14px);
     border: 1px solid var(--color-border);
-    border-radius: 0;
+    border-radius: var(--radius-lg);
 }
 
 .community-card,
@@ -1147,7 +1190,7 @@ body.community-focus-mode .tree-card {
 .stats-bar {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
-    box-shadow: none;
+    box-shadow: var(--shadow-card);
     color: var(--color-text-primary);
 }
 
@@ -1155,8 +1198,9 @@ body.community-focus-mode .tree-card {
    Grid/flex children with the default min-content width otherwise force the
    whole RTL page wider than the screen. */
 @media (max-width: 640px) {
-    .community-page .community-header > .community-nav,
-    .community-page .community-header > .community-header__body {
+
+    .community-page .community-header>.community-nav,
+    .community-page .community-header>.community-header__body {
         box-sizing: border-box;
         width: 100%;
         max-width: 100%;
@@ -1307,6 +1351,7 @@ body.community-focus-mode .tree-card {
 }
 
 @media (max-width: 768px) {
+
     .submission-card,
     .community-card {
         padding: 24px 16px;
@@ -1326,4 +1371,20 @@ body.community-focus-mode .tree-card {
     border: 1px solid #E2E2DE;
     border-radius: 0;
     box-shadow: none;
+}
+
+.community-poster-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E2DE;
+}
+
+.community-header,
+.stat-card__icon {
+    background: #FFFFFF;
+}
+
+button.btn.btn-primary {
+    background: #1B365D;
+    color: #FFFFFF;
+    border-color: #1B365D;
 }
