@@ -102,8 +102,69 @@ export function selectFairRotationItem(items = []) {
     return items[0];
 }
 
+const FEMALE_RELATION_KEYWORDS = [
+    'أم', 'ام', 'والدة', 'والدتي', 'جدة', 'جدتي', 'أخت', 'اخت', 'أختي',
+    'زوجة', 'زوجتي', 'ابنة', 'بنت', 'خالة', 'خالتي', 'عمة', 'عمتي',
+    'سيدة', 'حاجة', 'الحاجة', 'المرحومة', 'الفقيدة', 'الشهيدة', 'المغفور لها',
+    'صديقة', 'قريبة', 'أستاذة', 'دكتورة', 'معلمة', 'ماما', 'تيتا', 'نانا', 'نينة'
+];
+
+const MALE_RELATION_KEYWORDS = [
+    'أب', 'والد', 'جد', 'أخ', 'زوج', 'ابن', 'عم', 'خال',
+    'أستاذ', 'دكتور', 'شيخ', 'حاج', 'المرحوم', 'الفقيد', 'الشهيد', 'المغفور له',
+    'صديق', 'بابا'
+];
+
+const MALE_NAMES_ENDING_IN_TA = new Set([
+    'حمزة', 'أسامة', 'طلحة', 'حذيفة', 'قتيبة', 'معاوية', 'عكرمة', 'عنترة',
+    'عبيدة', 'عقبة', 'عروة', 'عطية', 'سلامة', 'شحاتة', 'خليفة', 'طلبة', 'ربيعة'
+]);
+
+const FEMALE_FIRST_NAMES = new Set([
+    'إيمان', 'مريم', 'زينب', 'سلمى', 'سارة', 'ندى', 'هدى', 'منى', 'رنا', 'نهى',
+    'ضحى', 'علا', 'مها', 'سها', 'ريم', 'مي', 'أمل', 'أماني', 'حنان', 'منال',
+    'عبير', 'سحر', 'رشا', 'شيرين', 'نرمين', 'ياسمين', 'نسرين', 'داليا', 'دينا', 'دنيا',
+    'لمياء', 'شيماء', 'أسماء', 'إسراء', 'آلاء', 'دعاء', 'ولاء', 'وفاء', 'صفاء', 'نجلاء',
+    'هناء', 'سناء', 'رجاء', 'جنى', 'ليلى', 'لبنى', 'بشرى', 'يسرى', 'تقوى', 'سلوى',
+    'نجوى', 'فدوى', 'أروى', 'رؤى', 'شذى', 'ملك', 'شهد', 'رغد', 'وعد', 'حنين',
+    'تسنيم', 'سلسبيل', 'سما', 'هند', 'لميس', 'رزان', 'روان', 'ليان', 'يارا', 'لارا',
+    'إيناس', 'إكرام', 'إلهام', 'ابتسام', 'انتصار', 'تهاني', 'غدير', 'خلود', 'سعاد',
+    'وداد', 'نوال', 'دلال', 'كوثر', 'هاجر', 'سمر'
+]);
+
+const MALE_FIRST_NAMES = new Set([
+    'محمد', 'أحمد', 'محمود', 'مصطفى', 'إبراهيم', 'علي', 'عمر', 'عثمان', 'خالد', 'طارق',
+    'يوسف', 'حسن', 'حسين', 'عبدالله', 'عبدالرحمن', 'كريم', 'ياسر', 'وليد', 'هشام', 'شريف',
+    'تامر', 'سامح', 'أيمن', 'أشرف', 'هاني', 'رامي', 'عمرو', 'سيف', 'زياد', 'آدم',
+    'مالك', 'بلال', 'أنس', 'حمزة', 'أسامة', 'يحيى', 'زكريا', 'عيسى', 'موسى', 'صالح',
+    'سعيد', 'ناصر', 'جمال', 'كمال', 'جلال', 'عادل', 'نبيل', 'سمير', 'منير', 'مجدي',
+    'فتحي', 'صبحي', 'حمدي', 'شوقي', 'رشدي', 'فوزي', 'قدري', 'رمزي', 'حسني'
+]);
+
+export function detectMemoryGender(memory) {
+    const relation = String(memory?.relation || '').trim();
+    const name = String(memory?.deceased_name || '').trim();
+    const combined = `${relation} ${name}`.trim();
+    if (!combined) return 'neutral';
+
+    if (FEMALE_RELATION_KEYWORDS.some((kw) => combined.includes(kw))) return 'female';
+    if (MALE_RELATION_KEYWORDS.some((kw) => combined.includes(kw))) return 'male';
+
+    const tokens = name.split(/\s+/).filter(Boolean);
+    const first = tokens[0] || '';
+    const compoundFirst = tokens.length >= 2 && tokens[0] === 'عبد' ? `${tokens[0]}${tokens[1]}` : first;
+
+    if (first.endsWith('ة') && !MALE_NAMES_ENDING_IN_TA.has(first)) return 'female';
+    if (FEMALE_FIRST_NAMES.has(first)) return 'female';
+    if (MALE_FIRST_NAMES.has(first) || MALE_FIRST_NAMES.has(compoundFirst)) return 'male';
+
+    return 'neutral';
+}
+
 export function selectDailyMartyr(rows = [], date = new Date()) {
-    const valid = rows.filter((row) => Array.isArray(row) && typeof row[1] === 'string' && row[1].trim());
+    const valid = rows.filter(
+        (row) => Array.isArray(row) && ((typeof row[2] === 'string' && row[2].trim()) || (typeof row[1] === 'string' && row[1].trim()))
+    );
     if (valid.length === 0) return null;
     const dayOfYear = Math.floor(
         (Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()) -
@@ -112,33 +173,63 @@ export function selectDailyMartyr(rows = [], date = new Date()) {
     );
     const index = (date.getUTCFullYear() * 366 + dayOfYear) % valid.length;
     const row = valid[index];
+    const arName = typeof row[2] === 'string' ? row[2].trim() : '';
+    const enName = typeof row[1] === 'string' ? row[1].trim() : '';
+    const rawAge = row[3];
+    const age = typeof rawAge === 'number' && Number.isInteger(rawAge) && rawAge >= 0 ? rawAge : null;
+    const sex = row[5] === 'f' || row[5] === 'm' ? row[5] : null;
     return {
         id: row[0],
-        name: row[1].trim()
+        name: arName || enName,
+        age,
+        sex
     };
 }
 
 export function buildPostCopy(kind, item) {
     if (kind === 'memory') {
-        const name = item.deceased_name || 'فقيدنا';
+        const name = (item.deceased_name || 'فقيدنا').trim();
         const link = `${SITE_URL}/memory/${encodeURIComponent(item.slug)}`;
-        const posterText = `اللهم اغفر لـ ${name} وارحمه، واجعل ما قدّمناه صدقةً جاريةً له لا ينقطع أجرها.`;
-        const caption = `🤍 صدقة جارية على روح: ${name}\n\nشاركنا الدعاء والتسبيح له عبر صفحته في مشروع أجر لا ينقطع.`;
-        return { posterText, caption, link, telegramCaption: `${caption}\n\n🔗 ${link}` };
+        const gender = detectMemoryGender(item);
+        let honorific = 'صدقة جارية عن روح';
+        let posterText = 'اللهم اجعل هذا العمل صدقةً جاريةً لا ينقطع أجرها، وتقبّلها بقبولٍ حسن، وأكرم النُّزُل ووسّع المدخل.';
+        let caption = `🤍 صدقة جارية على روح: ${name}\n\nشاركنا الدعاء والتسبيح عبر صفحته في مشروع أجر لا ينقطع.`;
+        if (gender === 'female') {
+            honorific = 'رحمها الله';
+            posterText = 'اللهم اغفر لها وارحمها، واجعل ما قدّمناه صدقةً جاريةً لها لا ينقطع أجرها.';
+            caption = `🤍 صدقة جارية على روح: ${name}\n\nشاركنا الدعاء والتسبيح لها عبر صفحتها في مشروع أجر لا ينقطع.`;
+        } else if (gender === 'male') {
+            honorific = 'رحمه الله';
+            posterText = 'اللهم اغفر له وارحمه، واجعل ما قدّمناه صدقةً جاريةً له لا ينقطع أجرها.';
+            caption = `🤍 صدقة جارية على روح: ${name}\n\nشاركنا الدعاء والتسبيح له عبر صفحته في مشروع أجر لا ينقطع.`;
+        }
+        return { kind: 'memory', personName: name, honorific, metaLine: '', posterText, caption, link, telegramCaption: `${caption}\n\n🔗 ${link}` };
     }
 
     if (kind === 'martyr') {
-        const name = item.name || 'أحد شهداء غزة';
+        const name = (item.name || 'أحد شهداء غزة').trim();
         const link = `${SITE_URL}/martyrs`;
-        const posterText = `اللهم تقبّل الشهيد ${name} في عليّين، واغفر له وارحمه، وألهم أهله الصبر والسلوان.`;
-        const caption = `🇵🇸 اذكروا الشهيد: ${name} بدعوةٍ صادقة وقراءة الفاتحة.\n\nاللهم ارحم شهداء غزة وتقبّلهم عندك.`;
-        return { posterText, caption, link, telegramCaption: `${caption}\n\n🔗 ${link}` };
+        const age = typeof item.age === 'number' ? item.age : null;
+        const metaLine = age === null ? '' : age === 0 ? 'أقل من عام' : `العمر: ${age} عامًا`;
+        let honorific = 'الشهيد بإذن الله';
+        let posterText = 'اللهم تقبّلهم في عليّين، واغفر لهم وارحمهم، وألهم أهلهم الصبر والسلوان.';
+        let caption = `🇵🇸 اذكروا ${honorific}: ${name} بدعوةٍ صادقة وقراءة الفاتحة.\n\nاللهم ارحم شهداء غزة وتقبّلهم عندك.`;
+        if (item.sex === 'f') {
+            honorific = age !== null && age < 15 ? 'الطفلة الشهيدة' : 'الشهيدة';
+            posterText = 'اللهم تقبّلها في عليّين، واغفر لها وارحمها، وألهم أهلها الصبر والسلوان.';
+            caption = `🇵🇸 اذكروا ${honorific}: ${name} بدعوةٍ صادقة وقراءة الفاتحة.\n\nاللهم ارحم شهداء غزة وتقبّلهم عندك.`;
+        } else if (item.sex === 'm') {
+            honorific = age !== null && age < 15 ? 'الطفل الشهيد' : 'الشهيد';
+            posterText = 'اللهم تقبّله في عليّين، واغفر له وارحمه، وألهم أهله الصبر والسلوان.';
+            caption = `🇵🇸 اذكروا ${honorific}: ${name} بدعوةٍ صادقة وقراءة الفاتحة.\n\nاللهم ارحم شهداء غزة وتقبّلهم عندك.`;
+        }
+        return { kind: 'martyr', personName: name, honorific, metaLine, posterText, caption, link, telegramCaption: `${caption}\n\n🔗 ${link}` };
     }
 
     const rawText = (item.corrected_message || item.message || '').trim();
     const link = `${SITE_URL}/`;
     const caption = `${rawText}\n\n🤍 شارك ذكرك ليبقى أثره صدقةً جاريةً بإذن الله.`;
-    return { posterText: rawText, caption, link, telegramCaption: `${caption}\n\n🔗 ${link}` };
+    return { kind: 'submission', personName: '', honorific: '', metaLine: '', posterText: rawText, caption, link, telegramCaption: `${caption}\n\n🔗 ${link}` };
 }
 
 export function getBadgeMeta(kind, item = {}) {
@@ -266,7 +357,7 @@ function findChromeBinary() {
     return 'google-chrome';
 }
 
-async function cdpCapturePoster(wsUrl, posterText, templateId, badgeLabel, isQuran) {
+async function cdpCapturePoster(wsUrl, posterText, templateId, badgeLabel, isQuran, layoutOptions = {}) {
     const ws = new WebSocket(wsUrl);
     await new Promise((resolve, reject) => {
         ws.addEventListener('open', resolve, { once: true });
@@ -290,7 +381,7 @@ async function cdpCapturePoster(wsUrl, posterText, templateId, badgeLabel, isQur
         });
 
     try {
-        const expr = `window.preparePoster(${JSON.stringify(posterText)}, ${JSON.stringify(templateId)}, ${JSON.stringify(badgeLabel)}, ${JSON.stringify(isQuran)})`;
+        const expr = `window.preparePoster(${JSON.stringify(posterText)}, ${JSON.stringify(templateId)}, ${JSON.stringify(badgeLabel)}, ${JSON.stringify(isQuran)}, ${JSON.stringify(layoutOptions)})`;
         const evalResult = await send('Runtime.evaluate', {
             expression: expr,
             awaitPromise: true,
@@ -348,7 +439,7 @@ export function formatChromeLaunchError(exitCode, exitSignal, stderrTail) {
     return parts.join(' | ');
 }
 
-async function generatePosterJpegOnce(posterText, templateId, badgeLabel, isQuran, outputPath, port, chromeBin) {
+async function generatePosterJpegOnce(posterText, templateId, badgeLabel, isQuran, outputPath, port, chromeBin, layoutOptions = {}) {
     const debugPort = 9222 + Math.floor(Math.random() * 1000);
     const targetUrl = `http://127.0.0.1:${port}/scripts/poster-render.html`;
     const userDataDir = await fs.mkdtemp(path.join(os.tmpdir(), 'ajr-chrome-'));
@@ -394,7 +485,7 @@ async function generatePosterJpegOnce(posterText, templateId, badgeLabel, isQura
         }
 
         await sleep(1000);
-        const base64 = await cdpCapturePoster(pageTarget.webSocketDebuggerUrl, posterText, templateId, badgeLabel, isQuran);
+        const base64 = await cdpCapturePoster(pageTarget.webSocketDebuggerUrl, posterText, templateId, badgeLabel, isQuran, layoutOptions);
         if (!base64) {
             throw new Error('Empty screenshot returned from Headless Chrome');
         }
@@ -405,7 +496,7 @@ async function generatePosterJpegOnce(posterText, templateId, badgeLabel, isQura
     }
 }
 
-async function generatePosterJpeg(posterText, templateId, badgeLabel, isQuran, outputPath) {
+async function generatePosterJpeg(posterText, templateId, badgeLabel, isQuran, outputPath, layoutOptions = {}) {
     const rootDir = process.cwd();
     const { server, port } = await startStaticServer(rootDir);
     const chromeBin = findChromeBinary();
@@ -414,7 +505,7 @@ async function generatePosterJpeg(posterText, templateId, badgeLabel, isQuran, o
         let lastErr = null;
         for (let attempt = 1; attempt <= 2; attempt += 1) {
             try {
-                await generatePosterJpegOnce(posterText, templateId, badgeLabel, isQuran, outputPath, port, chromeBin);
+                await generatePosterJpegOnce(posterText, templateId, badgeLabel, isQuran, outputPath, port, chromeBin, layoutOptions);
                 return;
             } catch (err) {
                 lastErr = err;
@@ -697,7 +788,12 @@ async function main() {
     const cardPath = path.resolve(process.cwd(), 'card.jpg');
 
     console.log(`[Poster] Generating 1080x1080 JPEG (kind=${kind}, badge=${badgeLabel}, template=${templateId})...`);
-    await generatePosterJpeg(copy.posterText, templateId, badgeLabel, isQuran, cardPath);
+    await generatePosterJpeg(copy.posterText, templateId, badgeLabel, isQuran, cardPath, {
+        kind: copy.kind,
+        personName: copy.personName,
+        honorific: copy.honorific,
+        metaLine: copy.metaLine
+    });
     const cardBuffer = await fs.readFile(cardPath);
 
     if (dryRun) {
