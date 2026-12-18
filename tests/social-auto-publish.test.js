@@ -12,7 +12,8 @@ import {
     publishedRecently,
     PUBLISH_LOOKBACK_HOURS,
     buildChromeLaunchArgs,
-    formatChromeLaunchError
+    formatChromeLaunchError,
+    detectMemoryGender
 } from '../scripts/social-auto-publish.mjs';
 
 test('pickDailyContentType routes Monday to memory, Thursday to martyr, and other days to submission', () => {
@@ -42,11 +43,13 @@ test('buildPostCopy formats submission, memory, and martyr copy with links', () 
     assert.equal(sub.link, 'https://ajr-layanqate3.vercel.app/');
 
     const mem = buildPostCopy('memory', { deceased_name: 'محمد', slug: 'mohamed-1' });
-    assert.match(mem.posterText, /محمد/);
+    assert.equal(mem.personName, 'محمد');
+    assert.match(mem.caption, /محمد/);
     assert.equal(mem.link, 'https://ajr-layanqate3.vercel.app/memory/mohamed-1');
 
     const martyr = buildPostCopy('martyr', { name: 'خالد' });
-    assert.match(martyr.posterText, /خالد/);
+    assert.equal(martyr.personName, 'خالد');
+    assert.match(martyr.caption, /خالد/);
     assert.equal(martyr.link, 'https://ajr-layanqate3.vercel.app/martyrs');
 });
 
@@ -152,4 +155,59 @@ test('formatChromeLaunchError includes exit code, signal, and stderr summary whe
     assert.match(msg, /exitCode=1/);
     assert.match(msg, /signal=SIGTERM/);
     assert.match(msg, /No usable sandbox/);
+});
+
+test('selectDailyMartyr prefers ar_name (row[2]), extracts age and sex, and falls back to en_name', () => {
+    const arRows = [
+        ['10', 'Ahmad Ali', 'أحمد علي', 24, '2000-01-01', 'm', 1],
+        ['11', 'Sara Hassan', 'سارة حسن', 10, '2014-01-01', 'f', 1]
+    ];
+    const picked = selectDailyMartyr(arRows, new Date('2026-12-10T07:00:00Z'));
+    assert.ok(picked);
+    assert.match(picked.name, /^(أحمد علي|سارة حسن)$/);
+    assert.ok(picked.sex === 'm' || picked.sex === 'f');
+    assert.equal(typeof picked.age, 'number');
+
+    const fallbackRows = [['12', 'Omar Zaid', '', null, '', '', 1]];
+    const fallback = selectDailyMartyr(fallbackRows, new Date('2026-12-10T07:00:00Z'));
+    assert.deepEqual(fallback, { id: '12', name: 'Omar Zaid', age: null, sex: null });
+});
+
+test('buildPostCopy formats martyr copy with gender, child honorific (< 15), and age', () => {
+    const adultFemale = buildPostCopy('martyr', { name: 'مريم خالد', age: 28, sex: 'f' });
+    assert.equal(adultFemale.kind, 'martyr');
+    assert.equal(adultFemale.honorific, 'الشهيدة');
+    assert.equal(adultFemale.personName, 'مريم خالد');
+    assert.equal(adultFemale.metaLine, 'العمر: 28 عامًا');
+    assert.match(adultFemale.posterText, /تقبّلها/);
+
+    const childMale = buildPostCopy('martyr', { name: 'يوسف عمر', age: 7, sex: 'm' });
+    assert.equal(childMale.honorific, 'الطفل الشهيد');
+    assert.equal(childMale.metaLine, 'العمر: 7 عامًا');
+    assert.match(childMale.posterText, /تقبّله/);
+
+    const infantFemale = buildPostCopy('martyr', { name: 'جنى علي', age: 0, sex: 'f' });
+    assert.equal(infantFemale.honorific, 'الطفلة الشهيدة');
+    assert.equal(infantFemale.metaLine, 'أقل من عام');
+
+    const unknown = buildPostCopy('martyr', { name: 'نور محمد', age: null, sex: null });
+    assert.equal(unknown.honorific, 'الشهيد بإذن الله');
+    assert.equal(unknown.metaLine, '');
+    assert.match(unknown.posterText, /تقبّلهم/);
+});
+
+test('detectMemoryGender and buildPostCopy handle female, male, and neutral memory pages', () => {
+    assert.equal(detectMemoryGender({ deceased_name: 'إيمان السيد', relation: '' }), 'female');
+    assert.equal(detectMemoryGender({ deceased_name: 'حمزة طارق', relation: '' }), 'male');
+    assert.equal(detectMemoryGender({ deceased_name: 'نور أحمد', relation: '' }), 'neutral');
+    assert.equal(detectMemoryGender({ deceased_name: 'نور أحمد', relation: 'أختي' }), 'female');
+
+    const femaleCopy = buildPostCopy('memory', { deceased_name: 'إيمان السيد', slug: 'eman' });
+    assert.equal(femaleCopy.kind, 'memory');
+    assert.equal(femaleCopy.honorific, 'رحمها الله');
+    assert.match(femaleCopy.posterText, /لها/);
+
+    const neutralCopy = buildPostCopy('memory', { deceased_name: 'نور أحمد', slug: 'noor' });
+    assert.equal(neutralCopy.honorific, 'صدقة جارية عن روح');
+    assert.match(neutralCopy.posterText, /صدقةً جاريةً لا ينقطع أجرها/);
 });

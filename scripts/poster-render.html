@@ -239,6 +239,67 @@
         .signature__dot {
             color: var(--accent-color);
         }
+
+        .card[data-kind="martyr"] {
+            --bg-gradient: linear-gradient(155deg, #0b1210 0%, #13201b 100%);
+            --accent-color: #c8a45d;
+            --text-color: #f4f1ea;
+            --muted-color: #dec084;
+            --badge-bg: rgba(200, 164, 93, 0.14);
+        }
+
+        .memorial-block {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            width: 100%;
+        }
+
+        .card[data-kind="memory"] .memorial-block,
+        .card[data-kind="martyr"] .memorial-block {
+            display: flex;
+        }
+
+        .memorial-honorific {
+            font-family: 'Cairo', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--muted-color);
+            letter-spacing: 0.02em;
+        }
+
+        .memorial-name {
+            font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 1.35;
+            color: var(--accent-color);
+            max-width: 90%;
+            overflow-wrap: break-word;
+        }
+
+        .memorial-meta {
+            font-family: 'Cairo', sans-serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--muted-color);
+            opacity: 0.9;
+        }
+
+        .memorial-meta:empty {
+            display: none;
+        }
+
+        .memorial-divider {
+            font-family: 'Cairo', sans-serif;
+            font-size: 20px;
+            color: var(--accent-color);
+            opacity: 0.75;
+            letter-spacing: 0.15em;
+            margin-top: 4px;
+        }
     </style>
 </head>
 <body>
@@ -265,13 +326,19 @@
         </header>
 
         <main id="cardBody" class="card__body">
+            <div id="memorialBlock" class="memorial-block">
+                <p id="memorialHonorific" class="memorial-honorific"></p>
+                <p id="memorialName" class="memorial-name" dir="auto"></p>
+                <p id="memorialMeta" class="memorial-meta"></p>
+                <div class="memorial-divider" aria-hidden="true">── ◆ ──</div>
+            </div>
             <p id="posterText" class="poster-text"></p>
             <p id="posterRef" class="poster-ref"></p>
         </main>
 
         <footer class="card__bottom">
             <div class="divider" aria-hidden="true"></div>
-            <p class="tagline">كلمة تكتبها مرة… ويبقى أثرها بإذن الله</p>
+            <p id="cardTagline" class="tagline">كلمة تكتبها مرة… ويبقى أثرها بإذن الله</p>
             <div class="signature">
                 <span>أجر لا ينقطع</span>
                 <span class="signature__dot" aria-hidden="true">•</span>
@@ -302,20 +369,38 @@
             return 40;
         }
 
-        window.preparePoster = async (text, templateId = 'emerald-star', badgeLabel = 'ذكر') => {
+        window.preparePoster = async (text, templateId = 'emerald-star', badgeLabel = 'ذكر', _isQuran = false, options = {}) => {
             const card = document.getElementById('card');
             const badge = document.getElementById('badge');
             const body = document.getElementById('cardBody');
             const posterText = document.getElementById('posterText');
             const posterRef = document.getElementById('posterRef');
+            const memorialHonorific = document.getElementById('memorialHonorific');
+            const memorialName = document.getElementById('memorialName');
+            const memorialMeta = document.getElementById('memorialMeta');
+            const cardTagline = document.getElementById('cardTagline');
 
+            const kind = options?.kind || 'submission';
             const cleaned = sanitizeArabicText(text);
             const { mainText, refText } = splitTrailingReference(cleaned);
 
             card.setAttribute('data-theme', templateId);
+            card.setAttribute('data-kind', kind);
             badge.textContent = badgeLabel;
             posterText.textContent = mainText;
             posterRef.textContent = refText;
+
+            memorialHonorific.textContent = sanitizeArabicText(options?.honorific || '');
+            memorialName.textContent = sanitizeArabicText(options?.personName || '');
+            memorialMeta.textContent = sanitizeArabicText(options?.metaLine || '');
+
+            if (kind === 'memory') {
+                cardTagline.textContent = 'شارك في الدعاء والختمة عبر صفحة الذكرى';
+            } else if (kind === 'martyr') {
+                cardTagline.textContent = 'لا تنسوهم من صالح دعائكم';
+            } else {
+                cardTagline.textContent = 'كلمة تكتبها مرة… ويبقى أثرها بإذن الله';
+            }
 
             await document.fonts.ready;
 
