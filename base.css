@@ -4,7 +4,7 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 
 :root {
-    --container-width: 1140px;
+    --container-width: 1200px;
     --space-xs: 0.25rem;
     --space-sm: 0.5rem;
     --space-md: 1rem;
@@ -14,67 +14,74 @@
     --space-3xl: 4.5rem;
     --space-4xl: 6rem;
 
-    /* Restrained, editorial radius system - eliminating bubbly AI curves */
-    --radius-xs: 3px;
-    --radius-sm: 4px;
-    --radius-md: 8px;
-    --radius-lg: 10px;
-    --radius-xl: 12px;
-    --radius-pill: 9999px;
+    /* Architectural Limestone & Lapis (Single Source of Truth) */
+    --bg: #F6F6F4;
+    --surface: #FFFFFF;
+    --surface-subtle: #EEEEEA;
+    --border: #E2E2DE;
+    --text: #111315;
+    --text-muted: #555B61;
+    --primary: #1B365D;
+    --primary-hover: #142947;
+    --primary-soft: #EEF2F7;
+    --on-primary: #FFFFFF;
 
-    /* Subtle, tactile elevation instead of heavy muddy drop shadows */
-    --shadow-subtle: 0 1px 3px rgba(30, 27, 24, 0.04), 0 1px 2px rgba(30, 27, 24, 0.02);
-    --shadow-soft: 0 4px 12px rgba(30, 27, 24, 0.05);
-    --shadow-card: 0 2px 6px rgba(30, 27, 24, 0.03);
-    --shadow-sm: var(--shadow-subtle);
-    --shadow-md: var(--shadow-card);
-    --shadow-lg: var(--shadow-soft);
+    /* Sharp architectural geometry & flat elevation */
+    --radius-xs: 0px;
+    --radius-sm: 0px;
+    --radius-md: 0px;
+    --radius-lg: 0px;
+    --radius-xl: 0px;
+    --radius-pill: 0px;
 
-    /* Mamluk Mishkat Night Palette (Single Source of Truth) */
-    --color-bg: #07090f;
-    --color-bg-deep: #05070c;
-    --color-surface: #0f141f;
-    --color-surface-elevated: #161e2e;
-    --color-surface-subtle: #121826;
-    --color-muted: #121826;
+    --shadow-subtle: none;
+    --shadow-soft: none;
+    --shadow-card: none;
+    --shadow-glow: none;
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: none;
 
-    --color-text-primary: #f5f0e6;
-    --color-text-secondary: #b8c0ce;
-    --color-text-muted: #8b95a7;
+    /* Legacy aliases mapped to Architectural Limestone & Lapis */
+    --color-bg: var(--bg);
+    --color-bg-deep: var(--bg);
+    --color-surface: var(--surface);
+    --color-surface-elevated: var(--surface);
+    --color-surface-subtle: var(--surface-subtle);
+    --color-muted: var(--surface-subtle);
 
-    --color-bg-primary: var(--color-bg);
-    --color-bg-secondary: #0b0f18;
-    --color-bg-accent: #161e2e;
+    --color-text-primary: var(--text);
+    --color-text-secondary: var(--text-muted);
+    --color-text-muted: var(--text-muted);
 
-    /* Mamluk Gold & Mishkat Glow */
-    --color-gold: #d4a853;
-    --color-gold-bright: #f2d28b;
-    --color-gold-soft: rgba(212, 168, 83, 0.14);
-    --color-amber-glow: rgba(232, 157, 60, 0.2);
-    --color-beam-cool: rgba(74, 130, 210, 0.12);
+    --color-bg-primary: var(--bg);
+    --color-bg-secondary: var(--surface-subtle);
+    --color-bg-accent: var(--primary-soft);
 
-    --color-accent: #d4a853;
-    --color-accent-primary: #d4a853;
-    --color-accent-hover: #e5be6d;
-    --color-accent-light: rgba(212, 168, 83, 0.14);
+    --color-gold: var(--primary);
+    --color-gold-bright: var(--primary-hover);
+    --color-gold-soft: var(--primary-soft);
+    --color-amber-glow: var(--primary-soft);
+    --color-beam-cool: var(--primary-soft);
 
-    /* Hairline Gold Editorial Borders & Shadows */
-    --color-border: rgba(212, 168, 83, 0.22);
-    --color-border-strong: rgba(212, 168, 83, 0.42);
-    --color-border-subtle: rgba(212, 168, 83, 0.12);
-    --color-border-focus: #d4a853;
+    --color-accent: var(--primary);
+    --color-accent-primary: var(--primary);
+    --color-accent-hover: var(--primary-hover);
+    --color-accent-light: var(--primary-soft);
 
-    --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(242, 210, 139, 0.08);
-    --shadow-glow: 0 0 28px rgba(212, 168, 83, 0.16);
+    --color-border: var(--border);
+    --color-border-strong: #C9C9C3;
+    --color-border-subtle: var(--border);
+    --color-border-focus: var(--primary);
 
-    --color-error: #f87171;
-    --color-success: #4ade80;
+    --color-error: #B91C1C;
+    --color-success: #15803D;
 
-    /* Typography: Distinct roles for sacred text, headings, and interface */
-    --font-primary: 'Noto Naskh Arabic', 'Amiri', 'Traditional Arabic', serif;
-    --font-quran: 'Noto Naskh Arabic', 'Amiri', 'Traditional Arabic', serif;
-    --font-display: 'Noto Naskh Arabic', 'Amiri', serif;
-    --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, 'Noto Naskh Arabic', sans-serif;
+    /* Typography: Amiri for display/sacred text, IBM Plex Sans Arabic for UI */
+    --font-primary: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-quran: 'Amiri', 'Amiri Quran', 'Traditional Arabic', serif;
+    --font-display: 'Amiri', 'Traditional Arabic', serif;
+    --font-ui: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
     --font-size-base: 18px;
     --font-size-xs: 0.75rem;
@@ -90,9 +97,9 @@
     --line-height-relaxed: 1.95;
     --line-height-quran: 2.1;
 
-    --transition-fast: 140ms ease;
-    --transition-normal: 240ms ease;
-    --transition-slow: 360ms ease;
+    --transition-fast: 150ms ease-out;
+    --transition-normal: 150ms ease-out;
+    --transition-slow: 150ms ease-out;
 
     --container-max-width: var(--container-width);
     --container-padding: var(--space-lg);
@@ -485,4 +492,74 @@ select:focus {
     border-color: var(--color-gold);
     box-shadow: 0 0 0 3px rgba(212, 168, 83, 0.22);
     outline: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Architectural Limestone & Lapis — Unified Base Overrides
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-primary);
+    letter-spacing: 0;
+}
+
+.site-container {
+    max-width: 1200px;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-ghost {
+    border-radius: 0;
+    box-shadow: none;
+    letter-spacing: 0;
+    transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: var(--on-primary);
+    border: 1px solid var(--primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+    color: var(--on-primary);
+    box-shadow: none;
+}
+
+.btn-secondary {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+    background: var(--surface-subtle);
+    border-color: var(--border);
+    color: var(--text);
+    box-shadow: none;
+}
+
+.site-header,
+.community-nav,
+.site-footer,
+.footer {
+    background: var(--surface);
+    border-color: var(--border);
+    backdrop-filter: none;
+    box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-primary,
+    .btn-secondary,
+    .btn-ghost {
+        transition: none;
+    }
 }

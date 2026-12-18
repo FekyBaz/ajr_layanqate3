@@ -1125,3 +1125,231 @@ body {
     border-block-start: 1px solid var(--color-border);
     color: var(--color-text-primary);
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Architectural Limestone & Lapis — Homepage Phase 1
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.hero {
+    padding-block: 120px;
+    background: var(--bg);
+    border-block-end: 1px solid var(--border);
+}
+
+.hero .site-container {
+    max-width: 1200px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    text-align: center;
+    padding-block: 0;
+}
+
+.hero .site-container::before {
+    display: none;
+}
+
+.hero__badge {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    letter-spacing: 0;
+}
+
+.hero__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 64px;
+    line-height: 82px;
+    color: var(--text);
+    letter-spacing: 0;
+    margin-block-end: 24px;
+}
+
+.hero__subtitle {
+    font-family: var(--font-ui);
+    font-size: 18px;
+    line-height: 32px;
+    color: var(--text-muted);
+    max-width: 720px;
+    margin-inline: auto;
+    letter-spacing: 0;
+}
+
+.hero__ayah {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.hero__ayah p {
+    font-family: var(--font-quran);
+    color: var(--text);
+    letter-spacing: 0;
+}
+
+.hero__ayah cite {
+    color: var(--primary);
+    letter-spacing: 0;
+}
+
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+}
+
+.hero .btn-primary {
+    background: var(--primary);
+    color: var(--on-primary);
+    border: 1px solid var(--primary);
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.hero .btn-primary:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+    color: var(--on-primary);
+    box-shadow: none;
+}
+
+.hero .btn-secondary {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.hero .btn-secondary:hover {
+    background: var(--surface-subtle);
+    border-color: var(--border);
+    color: var(--text);
+    box-shadow: none;
+}
+
+.hero__trust-strip {
+    color: var(--text-muted);
+    letter-spacing: 0;
+}
+
+.how-it-works,
+.daily-rhythm,
+.adhkar-callout {
+    padding-block: 96px;
+    background: var(--bg);
+}
+
+.how-it-works .site-container,
+.daily-rhythm .site-container,
+.adhkar-callout .site-container {
+    max-width: 1200px;
+}
+
+.how-it-works .steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    border: 1px solid var(--border);
+    background: var(--surface);
+}
+
+.how-it-works .step {
+    background: var(--surface);
+    border: none;
+    border-inline-end: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+    padding: 32px;
+}
+
+.how-it-works .step:last-child {
+    border-inline-end: none;
+}
+
+.how-it-works .step:hover {
+    background: var(--surface-subtle);
+    box-shadow: none;
+    transform: none;
+}
+
+.how-it-works .step__icon {
+    color: var(--primary);
+    font-weight: 700;
+    border-radius: 0;
+}
+
+.adhkar-callout .adhkar-grid,
+.daily-rhythm .adhkar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.adhkar-callout .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+    padding: 32px;
+    font-family: var(--font-quran);
+    font-size: 24px;
+    line-height: 44px;
+    color: var(--text);
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding-block: 64px;
+    }
+
+    .hero__title {
+        font-size: 34px;
+        line-height: 46px;
+    }
+
+    .how-it-works,
+    .daily-rhythm,
+    .adhkar-callout {
+        padding-block: 56px;
+    }
+
+    .how-it-works .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .how-it-works .step {
+        border-inline-end: none;
+        border-block-end: 1px solid var(--border);
+        padding: 24px;
+    }
+
+    .how-it-works .step:last-child {
+        border-block-end: none;
+    }
+
+    .adhkar-callout .adhkar-grid,
+    .daily-rhythm .adhkar-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+        border-block: 1px solid var(--border);
+        background: var(--surface);
+    }
+
+    .adhkar-callout .card {
+        border: none;
+        border-block-end: 1px solid var(--border);
+        padding: 24px 16px;
+        font-size: 22px;
+        line-height: 40px;
+    }
+
+    .adhkar-callout .card:last-child {
+        border-block-end: none;
+    }
+}
