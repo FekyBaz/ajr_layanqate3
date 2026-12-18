@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import http from 'node:http';
+import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
@@ -315,31 +316,69 @@ async function cdpCapturePoster(wsUrl, posterText, templateId, badgeLabel, isQur
     }
 }
 
-async function generatePosterJpeg(posterText, templateId, badgeLabel, isQuran, outputPath) {
-    const rootDir = process.cwd();
-    const { server, port } = await startStaticServer(rootDir);
-    const chromeBin = findChromeBinary();
-    const debugPort = 9222 + Math.floor(Math.random() * 500);
+export function buildChromeLaunchArgs(debugPort, userDataDir, targetUrl) {
+    return [
+        '--headless=new',
+        '--no-sandbox',
+        '--disable-setuid-sandbox',
+        '--disable-dev-shm-usage',
+        '--disable-gpu',
+        '--no-first-run',
+        '--no-default-browser-check',
+        '--window-size=1080,1080',
+        '--remote-debugging-address=127.0.0.1',
+        `--remote-debugging-port=${debugPort}`,
+        `--user-data-dir=${userDataDir}`,
+        targetUrl
+    ];
+}
+
+export function formatChromeLaunchError(exitCode, exitSignal, stderrTail) {
+    const parts = ['Could not connect to Headless Chrome DevTools'];
+    if (exitCode !== null && exitCode !== undefined) {
+        parts.push(`exitCode=${exitCode}`);
+    }
+    if (exitSignal) {
+        parts.push(`signal=${exitSignal}`);
+    }
+    const trimmed = (stderrTail || '').trim();
+    if (trimmed) {
+        parts.push(`stderr=${trimmed.slice(-500)}`);
+    }
+    return parts.join(' | ');
+}
+
+async function generatePosterJpegOnce(posterText, templateId, badgeLabel, isQuran, outputPath, port, chromeBin) {
+    const debugPort = 9222 + Math.floor(Math.random() * 1000);
     const targetUrl = `http://127.0.0.1:${port}/scripts/poster-render.html`;
+    const userDataDir = await fs.mkdtemp(path.join(os.tmpdir(), 'ajr-chrome-'));
 
     const chrome = spawn(
         chromeBin,
-        [
-            '--headless=new',
-            '--no-sandbox',
-            '--disable-gpu',
-            '--disable-dev-shm-usage',
-            '--window-size=1080,1080',
-            `--remote-debugging-port=${debugPort}`,
-            targetUrl
-        ],
-        { stdio: 'ignore' }
+        buildChromeLaunchArgs(debugPort, userDataDir, targetUrl),
+        { stdio: ['ignore', 'ignore', 'pipe'] }
     );
+
+    let stderrTail = '';
+    let exited = false;
+    let exitCode = null;
+    let exitSignal = null;
+
+    chrome.stderr?.on('data', (chunk) => {
+        stderrTail = (stderrTail + chunk.toString('utf8')).slice(-2000);
+    });
+    chrome.on('exit', (code, signal) => {
+        exited = true;
+        exitCode = code;
+        exitSignal = signal;
+    });
 
     try {
         let pageTarget = null;
-        for (let i = 0; i < 30; i += 1) {
+        for (let i = 0; i < 60; i += 1) {
+            if (exited) break;
             await sleep(500);
+            if (exited) break;
             try {
                 const res = await fetch(`http://127.0.0.1:${debugPort}/json/list`);
                 const targets = await res.json();
@@ -351,7 +390,7 @@ async function generatePosterJpeg(posterText, templateId, badgeLabel, isQuran, o
         }
 
         if (!pageTarget?.webSocketDebuggerUrl) {
-            throw new Error('Could not connect to Headless Chrome DevTools');
+            throw new Error(formatChromeLaunchError(exitCode, exitSignal, stderrTail));
         }
 
         await sleep(1000);
@@ -362,6 +401,30 @@ async function generatePosterJpeg(posterText, templateId, badgeLabel, isQuran, o
         await fs.writeFile(outputPath, Buffer.from(base64, 'base64'));
     } finally {
         chrome.kill('SIGKILL');
+        await fs.rm(userDataDir, { recursive: true, force: true }).catch(() => {});
+    }
+}
+
+async function generatePosterJpeg(posterText, templateId, badgeLabel, isQuran, outputPath) {
+    const rootDir = process.cwd();
+    const { server, port } = await startStaticServer(rootDir);
+    const chromeBin = findChromeBinary();
+
+    try {
+        let lastErr = null;
+        for (let attempt = 1; attempt <= 2; attempt += 1) {
+            try {
+                await generatePosterJpegOnce(posterText, templateId, badgeLabel, isQuran, outputPath, port, chromeBin);
+                return;
+            } catch (err) {
+                lastErr = err;
+                if (attempt < 2) {
+                    console.warn(`[Poster] Attempt ${attempt} failed (${err.message}); retrying...`);
+                }
+            }
+        }
+        throw lastErr;
+    } finally {
         server.close();
     }
 }
@@ -686,8 +749,11 @@ async function main() {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-    main().catch((err) => {
+    main().catch(async (err) => {
         console.error('[Fatal]', err);
+        if (err?.message !== 'No platform succeeded; the post did not go out.' && process.env.DRY_RUN !== 'true') {
+            await sendFailureAlert(`[Social Auto-Publish] Fatal error (${formatCairoTime(new Date())}): ${err?.message || err}`).catch(() => {});
+        }
         process.exit(1);
     });
 }
