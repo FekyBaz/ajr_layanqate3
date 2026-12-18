@@ -10,7 +10,9 @@ import {
     buildPostCopy,
     isCairoQuietHour,
     publishedRecently,
-    PUBLISH_LOOKBACK_HOURS
+    PUBLISH_LOOKBACK_HOURS,
+    buildChromeLaunchArgs,
+    formatChromeLaunchError
 } from '../scripts/social-auto-publish.mjs';
 
 test('pickDailyContentType routes Monday to memory, Thursday to martyr, and other days to submission', () => {
@@ -123,4 +125,31 @@ test('every day has more than one scheduled fire, and all starts are outside Cai
     }
 
     assert.equal(daysCovered.size, 7, 'every weekday needs at least one fire');
+});
+
+test('buildChromeLaunchArgs includes container stability flags, 127.0.0.1 binding, and isolated user-data-dir', () => {
+    const args = buildChromeLaunchArgs(9333, '/tmp/ajr-chrome-xyz', 'http://127.0.0.1:4000/scripts/poster-render.html');
+    assert.ok(args.includes('--headless=new'));
+    assert.ok(args.includes('--no-sandbox'));
+    assert.ok(args.includes('--disable-setuid-sandbox'));
+    assert.ok(args.includes('--disable-dev-shm-usage'));
+    assert.ok(args.includes('--disable-gpu'));
+    assert.ok(args.includes('--no-first-run'));
+    assert.ok(args.includes('--no-default-browser-check'));
+    assert.ok(args.includes('--remote-debugging-address=127.0.0.1'));
+    assert.ok(args.includes('--remote-debugging-port=9333'));
+    assert.ok(args.includes('--user-data-dir=/tmp/ajr-chrome-xyz'));
+    assert.equal(args[args.length - 1], 'http://127.0.0.1:4000/scripts/poster-render.html');
+});
+
+test('formatChromeLaunchError includes exit code, signal, and stderr summary when available', () => {
+    assert.equal(
+        formatChromeLaunchError(null, null, ''),
+        'Could not connect to Headless Chrome DevTools'
+    );
+    const msg = formatChromeLaunchError(1, 'SIGTERM', 'ERROR:zygote_host_impl_linux.cc(100) No usable sandbox');
+    assert.match(msg, /Could not connect to Headless Chrome DevTools/);
+    assert.match(msg, /exitCode=1/);
+    assert.match(msg, /signal=SIGTERM/);
+    assert.match(msg, /No usable sandbox/);
 });
