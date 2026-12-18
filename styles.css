@@ -3595,3 +3595,19 @@ body.community-focus-mode .submission-message {
 .footer__contact-note {
     margin-top: 0.5rem;
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Architectural Limestone & Lapis — Shared Styles Phase 2
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.card,
+.modal-content,
+.toast,
+.badge,
+.pill {
+    border-radius: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    letter-spacing: 0;
+}

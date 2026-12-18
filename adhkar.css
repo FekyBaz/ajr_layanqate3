@@ -102,3 +102,47 @@
     box-shadow: var(--shadow-card);
     color: var(--color-text-primary);
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Architectural Limestone & Lapis — Adhkar Phase 2
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.adhkar-body,
+.adhkar-main {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.adhkar-tab,
+.adhkar-card,
+.tasbih-counter,
+.adhkar-counter-btn {
+    border-radius: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    letter-spacing: 0;
+}
+
+.adhkar-tab {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+}
+
+.adhkar-tab.is-active,
+.adhkar-tab[aria-selected="true"] {
+    background: var(--primary);
+    color: var(--on-primary);
+    border-color: var(--primary);
+}
+
+.adhkar-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.adhkar-card__text {
+    font-family: var(--font-quran);
+    color: var(--text);
+}

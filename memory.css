@@ -2178,3 +2178,68 @@
 .dhikr-btn__text {
     color: var(--color-bg);
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Architectural Limestone & Lapis — Memory Pages Phase 2
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.memory-body,
+.memory-main,
+.memories-main,
+.create-memory-main {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.memory-hero,
+.memory-card,
+.dua-card,
+.khatmah-section,
+.create-memory-form,
+.form-control,
+input,
+textarea,
+select {
+    background: var(--surface);
+    border-color: var(--border);
+    border-radius: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    letter-spacing: 0;
+}
+
+.memory-hero__name,
+.dua-card__text {
+    font-family: var(--font-quran);
+    color: var(--text);
+}
+
+.khatmah-juz-btn {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+    transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+}
+
+.khatmah-juz-btn:hover:not(:disabled) {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+}
+
+.khatmah-juz-btn.is-completed,
+.khatmah-juz-btn[aria-pressed="true"] {
+    background: var(--primary);
+    color: var(--on-primary);
+    border-color: var(--primary);
+}
+
+.form-control:focus,
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--primary);
+    outline: 2px solid var(--primary-soft);
+}
