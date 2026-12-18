@@ -192,3 +192,21 @@
     background: var(--surface);
     border: 1px solid var(--border);
 }
+
+#contact-name,
+#contact-email,
+.contact-form textarea,
+.contact-card input,
+.contact-card textarea {
+    background: #FFFFFF;
+    color: #111315;
+    border: 1px solid #E2E2DE;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.contact-form button[type="submit"],
+.contact-card button[type="submit"] {
+    border-radius: 0;
+    box-shadow: none;
+}
