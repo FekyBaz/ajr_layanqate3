@@ -35,7 +35,7 @@
     --color-bg: #F6F6F4;
     --color-surface: #FFFFFF;
     --color-accent: #1B365D;
-    --color-muted: #ede3d2;
+    --color-muted: #111315;
     --color-text-primary: #2f261b;
     --color-text-secondary: #5c4d3b;
 
@@ -61,7 +61,7 @@
     --color-accent-primary: var(--color-accent);
     --color-accent-hover: #74562b;
     --color-accent-light: rgba(140, 106, 53, 0.14);
-    --color-gold: #c8a673;
+    --color-gold: #1B365D;
     --color-gold-soft: #EEEEEA;
 
     --color-border: #E2E2DE;
@@ -3449,7 +3449,7 @@ body.community-focus-mode .submission-message {
     box-shadow: none;
     transition: transform 0.22s cubic-bezier(0.16,1,0.3,1), box-shadow 0.22s ease;
     cursor: pointer;
-    background: #f5f0ea;
+    background: #FFFFFF;
     position: relative;
     display: flex;
     flex-direction: column;
@@ -3598,4 +3598,20 @@ body.community-focus-mode .submission-message {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     letter-spacing: 0;
+}
+
+body,
+body.community-body {
+    background: #F6F6F4;
+}
+
+.memories-page__badge {
+    background: #EEF2F7;
+    color: #1B365D;
+    border: 1px solid #E2E2DE;
+}
+
+.memories-bottom-cta.card {
+    background: #FFFFFF;
+    border: 1px solid #E2E2DE;
 }
