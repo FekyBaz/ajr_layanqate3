@@ -33,7 +33,6 @@ const PUBLIC_FILES = [
   'home-community-preview.js',
   'home-memories-preview.js',
   'home.css',
-  'mishkat.css',
   'index.html',
   'manifest.webmanifest',
   'martyrs.css',
