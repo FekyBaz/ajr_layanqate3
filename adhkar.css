@@ -163,3 +163,17 @@ body {
     color: #111315;
     border: 1px solid #E2E2DE;
 }
+
+/* Final override: remove radial/gold gradients on adhkar page */
+body.adhkar-page {
+    background: #f6f6f4;
+    background-image: none;
+}
+
+.adhkar-card--hero,
+.adhkar-card,
+.adhkar-tasbeeh__button {
+    background: #ffffff;
+    background-image: none;
+    border: 1px solid #e2e2de;
+}

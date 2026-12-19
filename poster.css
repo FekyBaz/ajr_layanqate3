@@ -937,3 +937,15 @@ select,
     background: #F6F6F4;
     border: 1px solid #E2E2DE;
 }
+
+/* Final override: remove dark header and background gradients */
+body {
+    background: #f6f6f4;
+    background-image: none;
+}
+
+.site-header {
+    background: #ffffff;
+    background-image: none;
+    border-block-end: 1px solid #e2e2de;
+}
