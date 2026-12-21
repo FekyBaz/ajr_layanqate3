@@ -867,3 +867,427 @@ header h1 {
     font-size: 0.85rem;
     color: var(--color-muted);
 }
+/* ═══════════════════════════════════════════════════════════════════════════
+   Architectural Limestone & Lapis — review panel (admin.html)
+   The panel was built before the design system landed (DESIGN.md), so it still
+   carried its own type stack, radius, shadows and action colours. Everything
+   here is scoped to .admin-page: analytics.html shares this file and keeps its
+   own layout.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.admin-page {
+    --font-primary: var(--font-ui);
+    --color-card: var(--surface);
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-ui);
+    padding: 1.25rem 1rem 2.5rem;
+}
+
+.admin-page header {
+    border-bottom: 1px solid var(--border);
+    padding: 0 0 1.5rem;
+}
+
+.admin-page header h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+.admin-page .stats {
+    gap: 2.5rem;
+    flex-wrap: wrap;
+}
+
+.admin-page .stat-value {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    color: var(--text);
+}
+
+.admin-page .stat-label {
+    font-family: var(--font-ui);
+    color: var(--text-muted);
+}
+
+/* ─── Login gate ───────────────────────────────────────────────────────── */
+.admin-page .login-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+    padding: 2rem 1.75rem;
+}
+
+.admin-page .login-section h2 {
+    font-family: var(--font-display);
+}
+
+.admin-page .login-section .btn-primary {
+    width: 100%;
+}
+
+/* ─── Fields ───────────────────────────────────────────────────────────────
+   base.css still carries the retired night-theme field rules
+   (textarea { background: #0b0f18 } plus a gold focus glow). The review page
+   inherited them, which is why the correction box rendered dark navy with
+   #111315 text: a typed correction was invisible. Restated here as the
+   system's field: white surface, 1px hairline, lapis focus. */
+.admin-page input[type="text"],
+.admin-page input[type="password"],
+.admin-page input[type="email"],
+.admin-page input[type="url"],
+.admin-page input[type="search"],
+.admin-page select,
+.admin-page textarea,
+.admin-page .form-textarea {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+    font-family: var(--font-ui);
+    letter-spacing: 0;
+}
+
+.admin-page input::placeholder,
+.admin-page textarea::placeholder {
+    color: var(--text-muted);
+    opacity: 1;
+}
+
+.admin-page input:focus,
+.admin-page select:focus,
+.admin-page textarea:focus {
+    border-color: var(--primary);
+    outline: 2px solid var(--primary-soft);
+    outline-offset: 0;
+    box-shadow: none;
+}
+
+/* ─── Actions ──────────────────────────────────────────────────────────────
+   One lapis primary per view. Approve keeps the primary action; reject stays
+   a destructive but reads as a secondary control (surface, hairline, red
+   text) so it stops competing with approve for the eye. */
+.admin-page .btn {
+    border-radius: 0;
+    border: 1px solid transparent;
+    font-family: var(--font-ui);
+    font-weight: 500;
+    letter-spacing: 0;
+    box-shadow: none;
+    transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+}
+
+.admin-page .btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--on-primary);
+    width: auto;
+}
+
+.admin-page .btn-primary:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+    color: var(--on-primary);
+}
+
+.admin-page .btn-ghost {
+    background: var(--surface);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+.admin-page .btn-ghost:hover {
+    background: var(--surface-subtle);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+.admin-page .btn-success {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--on-primary);
+}
+
+.admin-page .btn-success:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+    color: var(--on-primary);
+}
+
+.admin-page .btn-danger {
+    background: var(--surface);
+    border-color: var(--border);
+    color: var(--color-error);
+}
+
+.admin-page .btn-danger:hover {
+    background: var(--surface-subtle);
+    border-color: var(--border);
+    color: var(--color-error);
+}
+
+.admin-page .btn-analytics {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    color: var(--text);
+}
+
+.admin-page .btn-analytics:hover {
+    background: var(--surface-subtle);
+}
+
+.admin-page .refresh-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.admin-page .refresh-btn:hover {
+    background: var(--surface-subtle);
+}
+
+.admin-page .logout-btn {
+    font-family: var(--font-ui);
+    color: var(--text-muted);
+}
+
+.admin-page .logout-btn:hover {
+    color: var(--color-error);
+}
+
+/* ─── Tabs: wrap on a phone instead of widening the page ───────────────── */
+.admin-page .admin-tabs {
+    flex-wrap: wrap;
+}
+
+.admin-page .admin-tab {
+    width: auto;
+}
+
+/* ─── Review cards ─────────────────────────────────────────────────────── */
+.admin-page .submission-card,
+.admin-page .memory-update-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.admin-page .submission-meta,
+.admin-page .submission-card__header,
+.admin-page .submission-card__date {
+    font-family: var(--font-ui);
+    color: var(--text-muted);
+}
+
+.admin-page .submission-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.admin-page .content-type-badge,
+.admin-page .badge {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    color: var(--text-muted);
+    font-family: var(--font-ui);
+    padding: 2px 10px;
+}
+
+.admin-page .original-message {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    font-family: var(--font-quran);
+    font-size: 1.15rem;
+    line-height: 2;
+}
+
+.admin-page .submission-card__message {
+    margin: 0.25rem 0 0.75rem;
+    padding: 0.75rem 1rem;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    font-family: var(--font-quran);
+    font-size: 1.1rem;
+    line-height: 1.9;
+}
+
+.admin-page .original-message-label,
+.admin-page .correction-label,
+.admin-page .admin-edit-label {
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0;
+}
+
+.admin-page .correction-textarea {
+    min-height: 9rem;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    line-height: 1.9;
+}
+
+.admin-page .actions,
+.admin-page .submission-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+/* ─── Messages, toast, pager ───────────────────────────────────────────── */
+.admin-page .error-message {
+    background: var(--surface);
+    border: 1px solid var(--color-error);
+    border-radius: 0;
+    color: var(--color-error);
+}
+
+.admin-page .success-message {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    color: var(--primary);
+}
+
+.admin-page .toast-notification {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+    color: var(--text);
+}
+
+.admin-page .feedback-filter {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    color: var(--text);
+    font-family: var(--font-ui);
+}
+
+.admin-page .feedback-total,
+.admin-page .admin-pager span,
+.admin-page .empty-state,
+.admin-page .loading {
+    color: var(--text-muted);
+}
+
+/* ─── Proposed-edit diff cards (طلبات التعديل) ─────────────────────────── */
+.admin-page .diff-section,
+.admin-page .diff-current,
+.admin-page .diff-proposed,
+.admin-page .diff-links-current,
+.admin-page .diff-links-proposed,
+.admin-page .diff-textarea,
+.admin-page .admin-meta-badge,
+.admin-page .diff-badge,
+.admin-page .admin-link-title,
+.admin-page .admin-link-url {
+    border-radius: 0;
+}
+
+.admin-page .diff-header {
+    background: var(--surface-subtle);
+    color: var(--text-muted);
+}
+
+.admin-page .diff-header.is-changed {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+.admin-page .diff-badge {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+}
+
+.admin-page .diff-badge.is-changed {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--on-primary);
+}
+
+.admin-page .diff-current,
+.admin-page .diff-links-current {
+    border-inline-start: 1px solid var(--border);
+}
+
+.admin-page .diff-proposed,
+.admin-page .diff-links-proposed {
+    border-inline-start: 1px solid var(--primary);
+}
+
+.admin-page .diff-col-label--proposed,
+.admin-page .diff-links-proposed a,
+.admin-page .admin-target a,
+.admin-page .admin-links-proposed a {
+    color: var(--primary);
+}
+
+.admin-page .diff-textarea {
+    border: 1px solid var(--border);
+}
+
+.admin-page .admin-meta {
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+}
+
+.admin-page .admin-meta-badge {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+}
+
+.admin-page .admin-approve-btn {
+    background: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: 0;
+    color: var(--on-primary);
+    font-family: var(--font-ui);
+}
+
+.admin-page .admin-approve-btn:hover {
+    background: var(--primary-hover);
+}
+
+.admin-page .admin-reject-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    color: var(--color-error);
+    font-family: var(--font-ui);
+}
+
+.admin-page .admin-reject-btn:hover {
+    background: var(--surface-subtle);
+}
+
+@media (max-width: 640px) {
+    .admin-page .stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-page .btn,
+    .admin-page .toast-notification {
+        transition: none;
+    }
+}
