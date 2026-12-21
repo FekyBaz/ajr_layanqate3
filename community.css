@@ -859,23 +859,25 @@ body.community-focus-mode .tree-card {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.55rem 1.15rem;
-    background: rgba(255, 255, 255, 0.82);
-    border: 1px solid rgba(200, 166, 115, 0.22);
-    border-radius: 99px;
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: #8c6a35;
+    padding: 0.5rem 1rem;
+    background: #FFFFFF;
+    border: 1px solid #E2E2DE;
+    border-radius: 0;
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #111315;
     text-decoration: none;
-    transition: all var(--transition-normal);
-    box-shadow: 0 2px 8px rgba(140, 106, 53, 0.04);
+    box-shadow: none;
+    transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
 }
 
 .btn-back:hover {
-    background: #fff;
-    border-color: #8c6a35;
-    transform: translateX(3px);
-    box-shadow: 0 4px 12px rgba(140, 106, 53, 0.1);
+    background: #EEEEEA;
+    border-color: #E2E2DE;
+    color: #111315;
+    transform: none;
+    box-shadow: none;
 }
 
 .icon-back {
@@ -884,7 +886,7 @@ body.community-focus-mode .tree-card {
 }
 
 .btn-back:hover .icon-back {
-    transform: translateX(2px);
+    transform: none;
 }
 
 /* Premium Stat Cards Grid */
@@ -1177,10 +1179,18 @@ body.community-focus-mode .tree-card {
 }
 
 .community-nav {
-    background: rgba(7, 9, 15, 0.86);
-    backdrop-filter: blur(14px);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
+    /* Community page loads styles.css, not base.css, so the system tokens are
+       written out here (same as the Limestone block further down). */
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: 0;
+    border-bottom: 1px solid #E2E2DE;
+    border-radius: 0;
+    box-shadow: none;
+    max-width: none;
+    margin-inline: 0;
+    padding: 1.1rem 2rem;
 }
 
 .community-card,
