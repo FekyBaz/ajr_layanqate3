@@ -195,15 +195,20 @@ function resolveMessage(item) {
     return item.corrected_message || item.message;
 }
 
-function getShareTargetUrl(platform = 'whatsapp') {
-    const url = new URL(window.location.origin);
-    url.searchParams.set('ref', `${platform}_share`);
+// Canonical link to one dhikr on the community page. The page already
+// expands and scrolls to `#submission-<id>`, so the link lands on the card
+// instead of the top of the feed. `platform` only adds the referral tag.
+function getSubmissionShareUrl(submissionId, platform) {
+    const url = new URL('/community.html', window.location.origin);
+    if (platform) {
+        url.searchParams.set('ref', `${platform}_share`);
+    }
+    url.hash = `submission-${submissionId}`;
     return url.toString();
 }
 
-function getShareMessage(item, platform = 'whatsapp') {
-    const siteUrl = getShareTargetUrl(platform);
-    return `"${resolveMessage(item)}"\n\nمن مشروع أجر لا ينقطع\n${siteUrl}`;
+function getShareMessage(item) {
+    return `"${resolveMessage(item)}"\n\nمن مشروع أجر لا ينقطع`;
 }
 
 function updateSaveButtonVisual(btn, saved) {
@@ -288,6 +293,8 @@ function createCard(item, avgPostCount = 0) {
     shareButton.type = 'button';
     shareButton.dataset.shareId = String(item.id);
     shareButton.textContent = 'شارك الذكر';
+    shareButton.setAttribute('aria-haspopup', 'dialog');
+    shareButton.setAttribute('aria-expanded', 'false');
     actions.appendChild(shareButton);
 
     const posterButton = document.createElement('a');
@@ -546,7 +553,7 @@ async function trackShare(platform, submissionId) {
     }
 }
 
-function incrementLocalShareMetrics(submissionId) {
+function incrementLocalShareMetrics(submissionId, clickEvent) {
     const normalizedId = normalizeSubmissionId(submissionId);
     if (!normalizedId) return;
 
@@ -566,44 +573,35 @@ function incrementLocalShareMetrics(submissionId) {
 
     // Trigger dynamic Tree of Goodness growth + shooting particle effect
     if (window.GlobalTreeOfGoodness) {
-        window.GlobalTreeOfGoodness.triggerShareEffect(window.activeShareClickEvent);
+        window.GlobalTreeOfGoodness.triggerShareEffect(clickEvent || window.activeShareClickEvent);
     }
 }
 
-async function shareSubmission(item) {
-    const preferredPlatform = 'whatsapp';
-    const shareText = getShareMessage(item, preferredPlatform);
+async function shareSubmission(item, anchor, clickEvent) {
+    const shareText = getShareMessage(item);
+    const shareUrl = getSubmissionShareUrl(item.id);
 
-    try {
-        if (navigator.share) {
-            await navigator.share({ text: shareText, url: getShareTargetUrl(preferredPlatform) });
-            const tracked = await trackShare('native', item.id);
-            if (tracked) {
-                incrementLocalShareMetrics(item.id);
-            }
-            return;
-        }
-
-        await copyToClipboard(shareText);
-        const tracked = await trackShare(preferredPlatform, item.id);
+    const recordShare = async (platform) => {
+        const tracked = await trackShare(platform, item.id);
         if (tracked) {
-            incrementLocalShareMetrics(item.id);
+            incrementLocalShareMetrics(item.id, clickEvent);
         }
+    };
+
+    if (!globalThis.ShareMenu) {
+        await copyToClipboard(`${shareText}\n\n${shareUrl}`);
         showToast();
-    } catch (err) {
-        if (err?.name !== 'AbortError') {
-            try {
-                await copyToClipboard(shareText);
-                const tracked = await trackShare(preferredPlatform, item.id);
-                if (tracked) {
-                    incrementLocalShareMetrics(item.id);
-                }
-                showToast();
-            } catch (copyErr) {
-                console.error('[community] Share failed after fallback', { err, copyErr, submissionId: item?.id });
-            }
-        }
+        return;
     }
+
+    globalThis.ShareMenu.open(anchor, {
+        url: shareUrl,
+        text: shareText,
+        title: 'ذكر من أجر لا ينقطع',
+        whatsappUrl: `https://wa.me/?text=${encodeURIComponent(`${shareText}\n\n${getSubmissionShareUrl(item.id, 'whatsapp')}`)}`,
+        onWhatsApp: () => recordShare('whatsapp'),
+        onNativeShare: () => recordShare('native'),
+    });
 }
 
 async function incrementView(submissionId) {
@@ -962,10 +960,8 @@ elements.communityPage.addEventListener('click', async (event) => {
         const selected = state.submissionsById.get(submissionId);
         if (!selected) return;
 
-        // Temporarily store click coordinate context for beautiful shooting star physics
-        window.activeShareClickEvent = event;
-        await shareSubmission(selected);
-        window.activeShareClickEvent = null;
+        // Pass the click coordinate context along for the shooting star physics.
+        await shareSubmission(selected, shareButton, event);
         return;
     }
 

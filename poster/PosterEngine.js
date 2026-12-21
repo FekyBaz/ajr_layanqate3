@@ -86,6 +86,7 @@ export class PosterEngine {
         
         this.downloadBtn = document.getElementById('downloadBtn');
         this.shareBtn = document.getElementById('shareBtn');
+        this.copyLinkBtn = document.getElementById('copyLinkBtn');
         this.publishBtn = document.getElementById('publishBtn');
         this.toast = document.getElementById('posterToast');
         this.badgeSelect = document.getElementById('badgeSelect');
@@ -255,6 +256,29 @@ export class PosterEngine {
                 this.setLoadingState(false);
             }
         });
+
+        // Copy link to this poster design (works everywhere, no share sheet needed)
+        if (this.copyLinkBtn) {
+            this.copyLinkBtn.addEventListener('click', async () => {
+                const shareUrl = new URL(window.location.origin + '/poster');
+                shareUrl.searchParams.set('text', this.text);
+
+                const copied = globalThis.ShareLib
+                    ? await globalThis.ShareLib.copyText(shareUrl.toString())
+                    : false;
+
+                const label = this.copyLinkBtn.querySelector('span');
+                if (copied) {
+                    this.showToast('تم نسخ رابط اللوحة');
+                    if (label) {
+                        label.textContent = 'تم نسخ الرابط';
+                        setTimeout(() => { label.textContent = 'نسخ رابط اللوحة'; }, 2200);
+                    }
+                } else {
+                    this.showToast('تعذر النسخ تلقائيًا');
+                }
+            });
+        }
 
         // Share Action
         this.shareBtn.addEventListener('click', async () => {
@@ -465,10 +489,12 @@ export class PosterEngine {
             if (label) label.textContent = message;
             this.downloadBtn.disabled = true;
             this.shareBtn.disabled = true;
+            if (this.copyLinkBtn) this.copyLinkBtn.disabled = true;
         } else {
             loader.style.display = 'none';
             this.downloadBtn.disabled = false;
             this.shareBtn.disabled = false;
+            if (this.copyLinkBtn) this.copyLinkBtn.disabled = false;
         }
     }
 

@@ -50,6 +50,7 @@ const PUBLIC_FILES = [
   'robots.txt',
   'script.js',
   'share-project.js',
+  'share-menu.css',
   'sitemap.xml',
   'styles.css',
   'sw.js',
@@ -76,6 +77,7 @@ const PUBLIC_FILES = [
   'lib/mobile-nav.js',
   'lib/modal.js',
   'lib/normalizeData.js',
+  'lib/share-menu.js',
   'lib/share.js',
   'lib/sw-register.js',
 

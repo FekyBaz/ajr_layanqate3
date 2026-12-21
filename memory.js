@@ -247,9 +247,21 @@
     // ═══════════════════════════════════════════════════════════════════
     // Share Functionality
     // ═══════════════════════════════════════════════════════════════════
-    async function handleShare() {
-        const url = window.location.href;
+    function getMemoryShareUrl() {
+        const slug = memoryData?.slug || memoryData?.id;
+        if (!slug) return window.location.href;
+        return `${window.location.origin}/memory/${encodeURIComponent(slug)}`;
+    }
+
+    async function handleShare(anchor) {
+        const url = getMemoryShareUrl();
         const title = `صدقة جارية على روح ${memoryData.deceased_name}`;
+        const text = `صدقة جارية على روح ${memoryData.deceased_name}\n\nمن مشروع أجر لا ينقطع`;
+
+        if (globalThis.ShareMenu) {
+            globalThis.ShareMenu.open(anchor, { url, text, title });
+            return;
+        }
 
         if (navigator.share) {
             try {
@@ -315,7 +327,7 @@
         btnSharePage.addEventListener('click', function (e) {
             if (!memoryData) return;
             createRipple(btnSharePage, e);
-            handleShare();
+            handleShare(btnSharePage);
             sendInteraction(memoryData.id, 'share').catch(() => { });
         });
     }

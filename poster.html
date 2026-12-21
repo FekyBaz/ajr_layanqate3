@@ -41,6 +41,7 @@
     
     <!-- Base styling files -->
     <link rel="stylesheet" href="base.css?v=20261218d">
+    <link rel="stylesheet" href="share-menu.css?v=20261221">
     <link rel="stylesheet" href="poster.css?v=20261218d">
     <link rel="icon" type="image/png" href="poster/favicon-poster.png">
 </head>
@@ -353,6 +354,9 @@
                         <button type="button" id="shareBtn" class="btn btn-ghost btn-block">
                             <span>مشاركة على الهاتف</span>
                         </button>
+                        <button type="button" id="copyLinkBtn" class="btn btn-ghost btn-block">
+                            <span>نسخ رابط اللوحة</span>
+                        </button>
                         <button type="button" id="publishBtn" class="btn btn-secondary btn-block publish-btn">
                             <span>نشر في معرض المجتمع</span>
                         </button>
@@ -372,7 +376,8 @@
 
     <!-- Modular JS loading -->
     <script src="lib/share.js?v=20261002" defer></script>
-    <script type="module" src="poster/PosterEngine.js?v=20260523"></script>
+    <script src="lib/share-menu.js?v=20261221" defer></script>
+    <script type="module" src="poster/PosterEngine.js?v=20261221"></script>
     <script src="lib/sw-register.js?v=20261002" defer></script>
 </body>
 </html>

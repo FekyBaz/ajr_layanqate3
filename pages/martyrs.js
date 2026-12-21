@@ -214,10 +214,19 @@ function showShareToast(message) {
   setTimeout(closeShareToast, 3200);
 }
 
-async function shareMartyr(_, shareUrl) {
+async function shareMartyr(_, shareUrl, anchor) {
   const title = 'شهيد من غزة';
   const text = 'اللهم تقبل هذا الشهيد في جناتك';
   const url = shareUrl;
+
+  if (globalThis.ShareMenu) {
+    if (anchor) {
+      anchor.setAttribute('aria-haspopup', 'dialog');
+      anchor.setAttribute('aria-expanded', 'false');
+    }
+    globalThis.ShareMenu.open(anchor, { url, text, title });
+    return;
+  }
 
   try {
     if (typeof navigator.share === 'function') {
