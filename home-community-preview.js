@@ -84,29 +84,40 @@
 
         elements.dailyFeatureText.textContent = `"${resolveMessage(submission)}"`;
         elements.dailyFeatureCard.hidden = false;
-        elements.dailyFeatureShare.addEventListener('click', () => shareSubmission(submission));
+        elements.dailyFeatureShare.setAttribute('aria-haspopup', 'dialog');
+        elements.dailyFeatureShare.setAttribute('aria-expanded', 'false');
+        elements.dailyFeatureShare.addEventListener('click', (event) => shareSubmission(submission, event.currentTarget));
     }
 
-    async function shareSubmission(item) {
-        const text = `"${resolveMessage(item)}"\n\nمن مشروع أجر لا ينقطع\n${window.location.origin}`;
+    async function shareSubmission(item, anchor) {
+        const text = `"${resolveMessage(item)}"\n\nمن مشروع أجر لا ينقطع`;
+        // Same canonical link the community card uses, so the shared link
+        // lands on this dhikr rather than the top of the feed.
+        const url = `${window.location.origin}/community.html#submission-${encodeURIComponent(item.id)}`;
+
+        if (globalThis.ShareMenu) {
+            globalThis.ShareMenu.open(anchor, {
+                url,
+                text,
+                title: 'ذكر من أجر لا ينقطع',
+            });
+            return;
+        }
 
         // Single source: lib/share.js when available
         if (globalThis.ShareLib) {
-            await globalThis.ShareLib.shareOrCopy({
-                text,
-                url: `${window.location.origin}/community.html`,
-            });
+            await globalThis.ShareLib.shareOrCopy({ text, url });
             return;
         }
 
         try {
             if (navigator.share) {
-                await navigator.share({ text, url: `${window.location.origin}/community.html` });
+                await navigator.share({ text, url });
                 return;
             }
 
             if (navigator.clipboard?.writeText) {
-                await navigator.clipboard.writeText(text);
+                await navigator.clipboard.writeText(`${text}\n\n${url}`);
             }
         } catch {
             // ignore silently to keep homepage lightweight

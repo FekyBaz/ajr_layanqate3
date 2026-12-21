@@ -166,7 +166,7 @@ export function renderMartyrsList(container, martyrs, options = {}) {
     container.querySelectorAll('[data-share-id]').forEach((button) => {
       button.addEventListener('click', () => {
         if (typeof options.onShareClick === 'function') {
-          options.onShareClick(button.dataset.shareId, buildShareUrl(button.dataset.shareId));
+          options.onShareClick(button.dataset.shareId, buildShareUrl(button.dataset.shareId), button);
         }
       });
     });

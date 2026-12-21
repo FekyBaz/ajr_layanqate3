@@ -25,6 +25,10 @@
             <svg class="share-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
             <span>منصة X</span>
         </a>
+        <button type="button" class="btn btn-share project-share__btn project-share__btn--copy" data-share-copy>
+            <svg class="share-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg>
+            <span>نسخ الرابط</span>
+        </button>
         <button type="button" class="btn btn-share project-share__btn project-share__btn--native"
             data-share-platform="native" hidden>
             <svg class="share-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
@@ -88,6 +92,32 @@
         openPlatform(platform);
         await trackShare(platform);
     }
+
+    document.querySelectorAll('[data-share-copy]').forEach((node) => {
+        const label = node.querySelector('span');
+        const originalLabel = label ? label.textContent : '';
+        let resetTimer = null;
+
+        node.addEventListener('click', async () => {
+            const copied = globalThis.ShareLib
+                ? await globalThis.ShareLib.copyText(baseUrl)
+                : false;
+
+            clearTimeout(resetTimer);
+
+            if (copied) {
+                node.classList.add('is-copied');
+                if (label) label.textContent = 'تم نسخ الرابط';
+            } else if (label) {
+                label.textContent = 'تعذر النسخ';
+            }
+
+            resetTimer = setTimeout(() => {
+                node.classList.remove('is-copied');
+                if (label) label.textContent = originalLabel;
+            }, 2200);
+        });
+    });
 
     document.querySelectorAll('[data-share-platform]').forEach((node) => {
         const platform = node.dataset.sharePlatform;
