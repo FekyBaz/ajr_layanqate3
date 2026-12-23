@@ -15,13 +15,10 @@
     display: flex;
     flex-direction: column;
     gap: 0;
-    background:
-        radial-gradient(ellipse at 30% 0%, rgba(200, 166, 115, 0.15) 0%, transparent 60%),
-        radial-gradient(ellipse at 80% 100%, rgba(200, 166, 115, 0.08) 0%, transparent 50%),
-        linear-gradient(160deg, #fffdf7 0%, #faf6ee 100%);
-    border: 1px solid rgba(200, 166, 115, 0.2);
-    border-radius: var(--radius-xl);
-    box-shadow: 0 8px 32px rgba(140, 106, 53, 0.07), 0 2px 8px rgba(140, 106, 53, 0.04);
+    background: var(--surface);
+    border: 1px solid rgba(27, 54, 93, 0.2);
+    border-radius: 0;
+    box-shadow: none;
     overflow: hidden;
     position: relative;
 }
@@ -30,7 +27,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 Q35 15 30 25 Q25 15 30 5Z' fill='rgba(200,166,115,0.04)'/%3E%3C/svg%3E") repeat;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 Q35 15 30 25 Q25 15 30 5Z' fill='rgba(27, 54, 93, 0.04)'/%3E%3C/svg%3E") repeat;
     pointer-events: none;
     z-index: 0;
 }
@@ -96,7 +93,7 @@
 .community-goal__bar {
     height: 12px;
     background: var(--color-muted);
-    border-radius: 999px;
+    border-radius: 0;
     overflow: hidden;
     margin-top: var(--space-sm);
 }
@@ -125,36 +122,36 @@
 
 .tab {
     padding: 0.6rem 1.25rem;
-    border: 1px solid rgba(200, 166, 115, 0.22);
+    border: 1px solid rgba(27, 54, 93, 0.22);
     background: rgba(255, 255, 255, 0.72);
     backdrop-filter: blur(12px) saturate(120%);
     -webkit-backdrop-filter: blur(12px) saturate(120%);
     cursor: pointer;
-    border-radius: var(--radius-md);
+    border-radius: 0;
     font-weight: 500;
     color: var(--color-text-secondary);
     transition: all var(--transition-normal);
 }
 
 .tab:hover {
-    background: rgba(200, 166, 115, 0.08);
-    border-color: rgba(200, 166, 115, 0.45);
+    background: rgba(27, 54, 93, 0.08);
+    border-color: rgba(27, 54, 93, 0.45);
     color: var(--color-accent);
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(140, 106, 53, 0.06);
+    box-shadow: none;
 }
 
 .tab.is-active {
-    background: linear-gradient(135deg, #8c6a35, #c8a673);
+    background: var(--primary);
     color: #ffffff;
-    border-color: #8c6a35;
-    box-shadow: 0 6px 20px rgba(140, 106, 53, 0.28);
+    border-color: #1B365D;
+    box-shadow: none;
     transform: translateY(-1px);
 }
 
 .sort-wrap select {
     padding: 0.4rem;
-    border-radius: var(--radius-sm);
+    border-radius: 0;
     border: 1px solid var(--color-border);
 }
 
@@ -169,8 +166,8 @@
 .submission-card {
     background: var(--color-surface);
     padding: var(--space-xl);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-subtle);
+    border-radius: 0;
+    box-shadow: none;
     border: 1px solid var(--color-border);
     border-top: 2px solid var(--color-gold);
     display: flex;
@@ -181,10 +178,10 @@
 
 .submission-card:hover {
     transform: translateY(-5px);
-    border-color: rgba(200, 166, 115, 0.35);
-    border-top-color: rgba(200, 166, 115, 0.85);
+    border-color: rgba(27, 54, 93, 0.35);
+    border-top-color: rgba(27, 54, 93, 0.85);
     /* Highlights gold thread beautifully */
-    box-shadow: 0 20px 40px rgba(140, 106, 53, 0.06), 0 4px 12px rgba(12, 18, 32, 0.01);
+    box-shadow: none;
 }
 
 .submission-card__top {
@@ -209,14 +206,14 @@
 .content-badge {
     font-size: var(--font-size-xs);
     padding: 0.25rem 0.65rem;
-    border-radius: 99px;
+    border-radius: 0;
     font-weight: 500;
     border: 1px solid transparent;
 }
 
 .badge-dhikr {
     background-color: rgba(46, 204, 113, 0.08);
-    color: #27ae60;
+    color: #15803D;
     border-color: rgba(46, 204, 113, 0.2);
 }
 
@@ -240,7 +237,7 @@
 
 .badge-benefit {
     background-color: rgba(26, 188, 156, 0.08);
-    color: #16a085;
+    color: #1B365D;
     border-color: rgba(26, 188, 156, 0.2);
 }
 
@@ -248,8 +245,8 @@
     font-size: var(--font-size-xs);
     padding: 0.25rem 0.65rem;
     background-color: rgba(231, 76, 60, 0.08);
-    color: #c0392b;
-    border-radius: 99px;
+    color: #B91C1C;
+    border-radius: 0;
     font-weight: 500;
     border: 1px solid rgba(231, 76, 60, 0.2);
 }
@@ -257,7 +254,7 @@
 /* Save / Favorite Button */
 .save-btn {
     font-size: 1.25rem;
-    color: rgba(200, 166, 115, 0.5);
+    color: rgba(27, 54, 93, 0.5);
     cursor: pointer;
     transition: color var(--transition-normal), transform var(--transition-normal);
     background: transparent;
@@ -267,12 +264,12 @@
 }
 
 .save-btn:hover {
-    color: #c8a673;
+    color: #1B365D;
     transform: scale(1.18);
 }
 
 .save-btn[aria-pressed="true"] {
-    color: #c0392b;
+    color: #B91C1C;
 }
 
 /* Expand Button */
@@ -291,7 +288,7 @@
 }
 
 .submission-expand-btn:hover {
-    color: #c8a673;
+    color: #1B365D;
 }
 
 /* Submission Meta Informative Row */
@@ -301,7 +298,7 @@
     align-items: center;
     font-size: var(--font-size-xs);
     color: var(--color-text-secondary);
-    border-top: 1px dashed rgba(200, 166, 115, 0.15);
+    border-top: 1px dashed rgba(27, 54, 93, 0.15);
     padding-top: var(--space-sm);
     margin-bottom: var(--space-md);
 }
@@ -329,7 +326,7 @@
     justify-content: center;
     gap: var(--space-xs);
     padding: 0.6rem 0.8rem;
-    border-radius: var(--radius-md);
+    border-radius: 0;
     font-weight: 500;
     font-size: 13px;
     cursor: pointer;
@@ -339,28 +336,28 @@
 
 .submission-card .card-actions .share-btn {
     background: transparent;
-    color: #8c6a35;
-    border: 1px solid rgba(200, 166, 115, 0.25);
+    color: #1B365D;
+    border: 1px solid rgba(27, 54, 93, 0.25);
 }
 
 .submission-card .card-actions .share-btn:hover {
-    background: rgba(200, 166, 115, 0.08);
-    border-color: #8c6a35;
-    color: #6a4f22;
-    box-shadow: 0 4px 12px rgba(200, 166, 115, 0.08);
+    background: rgba(27, 54, 93, 0.08);
+    border-color: #1B365D;
+    color: #142947;
+    box-shadow: none;
 }
 
 .submission-card .card-actions .poster-btn {
-    background: rgba(200, 166, 115, 0.04);
-    color: #8c6a35;
-    border: 1px solid rgba(200, 166, 115, 0.35);
+    background: rgba(27, 54, 93, 0.04);
+    color: #1B365D;
+    border: 1px solid rgba(27, 54, 93, 0.35);
 }
 
 .submission-card .card-actions .poster-btn:hover {
-    background: rgba(200, 166, 115, 0.15);
-    border-color: #8c6a35;
-    color: #553e18;
-    box-shadow: 0 4px 14px rgba(200, 166, 115, 0.18);
+    background: rgba(27, 54, 93, 0.15);
+    border-color: #1B365D;
+    color: #142947;
+    box-shadow: none;
     transform: translateY(-1px);
 }
 
@@ -384,7 +381,7 @@
     padding: 0.5rem 1rem;
     border: 1px solid var(--color-border);
     background: #fff;
-    border-radius: var(--radius-sm);
+    border-radius: 0;
     cursor: pointer;
 }
 
@@ -425,12 +422,12 @@ body.community-focus-mode .pagination {
 .tree-card {
     position: relative;
     width: 100%;
-    background: #0c1220;
+    background: #1B365D;
     /* Cosmic base to align with Canvas twilight */
-    border-radius: var(--radius-md);
-    border: 1px solid rgba(200, 166, 115, 0.28);
+    border-radius: 0;
+    border: 1px solid rgba(27, 54, 93, 0.28);
     /* Delicate gold-tinted border */
-    box-shadow: 0 16px 40px rgba(12, 18, 32, 0.25);
+    box-shadow: none;
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -439,8 +436,8 @@ body.community-focus-mode .pagination {
 }
 
 .tree-card:hover {
-    border-color: rgba(200, 166, 115, 0.45);
-    box-shadow: 0 20px 48px rgba(12, 18, 32, 0.32);
+    border-color: rgba(27, 54, 93, 0.45);
+    box-shadow: none;
 }
 
 .tree-overlay {
@@ -455,18 +452,18 @@ body.community-focus-mode .pagination {
 .tree-overlay h3 {
     font-family: var(--font-display);
     font-size: var(--font-size-lg);
-    color: #f0dfc1;
+    color: #EEEEEA;
     /* Soft glowing gold */
-    text-shadow: 0 2px 10px rgba(12, 18, 32, 0.8);
+    text-shadow: 0 2px 10px rgba(27, 54, 93, 0.8);
     margin-bottom: var(--space-xs);
     font-weight: 500;
 }
 
 .tree-overlay p {
     font-size: var(--font-size-xs);
-    color: rgba(235, 220, 213, 0.85);
+    color: rgba(85, 91, 97, 0.85);
     /* Celestial pale violet */
-    text-shadow: 0 1px 6px rgba(12, 18, 32, 0.8);
+    text-shadow: 0 1px 6px rgba(27, 54, 93, 0.8);
     max-width: 420px;
     margin: 0 auto;
 }
@@ -488,16 +485,16 @@ body.community-focus-mode .pagination {
     display: flex;
     gap: var(--space-md);
     padding: 0.6rem 1.2rem;
-    background: rgba(12, 18, 32, 0.7);
+    background: rgba(27, 54, 93, 0.7);
     backdrop-filter: blur(12px) saturate(120%);
     -webkit-backdrop-filter: blur(12px) saturate(120%);
-    border: 1px solid rgba(200, 166, 115, 0.2);
-    border-radius: 99px;
+    border: 1px solid rgba(27, 54, 93, 0.2);
+    border-radius: 0;
     font-size: var(--font-size-xs);
-    color: #fffaf1;
+    color: #FFFFFF;
     z-index: 10;
     white-space: nowrap;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    box-shadow: none;
 }
 
 .tree-legend span {
@@ -511,19 +508,19 @@ body.community-focus-mode .pagination {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    box-shadow: 0 0 8px currentColor;
+    box-shadow: none;
 }
 
 .tree-legend .dot-dhikr {
-    background-color: #2ecc71;
+    background-color: #15803D;
     /* Emerald */
-    color: #27ae60;
+    color: #15803D;
 }
 
 .tree-legend .dot-share {
-    background-color: #f0dfc1;
+    background-color: #EEEEEA;
     /* Gold */
-    color: #c8a673;
+    color: #1B365D;
 }
 
 /* Make sure the tree stays active and tranquil in Focus Mode */
@@ -548,11 +545,11 @@ body.community-focus-mode .tree-card {
    ═══════════════════════════════════════════════════════════════════════════ */
 .feedback-section {
     padding: var(--space-xl);
-    border-radius: var(--radius-md);
+    border-radius: 0;
     background: var(--color-surface);
-    border: 1px solid rgba(200, 166, 115, 0.15);
-    border-top: 3px solid rgba(200, 166, 115, 0.35);
-    box-shadow: var(--shadow-subtle);
+    border: 1px solid rgba(27, 54, 93, 0.15);
+    border-top: 3px solid rgba(27, 54, 93, 0.35);
+    box-shadow: none;
     margin-top: var(--space-xl);
     display: flex;
     flex-direction: column;
@@ -562,7 +559,7 @@ body.community-focus-mode .tree-card {
 .feedback-title {
     font-size: var(--font-size-lg);
     font-family: var(--font-display);
-    color: #8c6a35;
+    color: #1B365D;
     margin: 0;
 }
 
@@ -607,9 +604,9 @@ body.community-focus-mode .tree-card {
 .feedback-form input[type="email"],
 .feedback-form textarea {
     padding: 0.75rem 1rem;
-    border: 1px solid rgba(200, 166, 115, 0.25);
+    border: 1px solid rgba(27, 54, 93, 0.25);
     background: #ffffff;
-    border-radius: var(--radius-md);
+    border-radius: 0;
     font-family: var(--font-body);
     font-size: var(--font-size-sm);
     color: var(--color-text-primary);
@@ -619,13 +616,13 @@ body.community-focus-mode .tree-card {
 .feedback-form input:focus,
 .feedback-form textarea:focus {
     outline: none;
-    border-color: #8c6a35;
-    box-shadow: 0 0 0 3px rgba(200, 166, 115, 0.12);
+    border-color: #1B365D;
+    box-shadow: none;
 }
 
 .feedback-form .error-text {
     font-size: var(--font-size-xs);
-    color: #c0392b;
+    color: #B91C1C;
     margin-top: 2px;
 }
 
@@ -657,11 +654,11 @@ body.community-focus-mode .tree-card {
     max-width: 560px;
     max-height: 90vh;
     overflow-y: auto;
-    background: var(--color-surface, #fffaf1);
-    border: 1px solid var(--color-border, #d6c6ab);
-    border-radius: var(--radius-lg, 16px);
+    background: var(--color-surface, #FFFFFF);
+    border: 1px solid var(--color-border, #E2E2DE);
+    border-radius: 0;
     padding: var(--space-lg);
-    box-shadow: var(--shadow-soft, 0 12px 32px rgba(0, 0, 0, 0.14));
+    box-shadow: none;
     text-align: start;
 }
 
@@ -681,8 +678,8 @@ body.community-focus-mode .tree-card {
 
 .correction-modal__close {
     background: transparent;
-    border: 1px solid var(--color-border, #d6c6ab);
-    border-radius: var(--radius-sm, 6px);
+    border: 1px solid var(--color-border, #E2E2DE);
+    border-radius: 0;
     padding: 0.25rem 0.6rem;
     cursor: pointer;
     color: var(--color-text-secondary);
@@ -709,9 +706,9 @@ body.community-focus-mode .tree-card {
 .correction-modal__original {
     margin: 0;
     padding: var(--space-sm) var(--space-md);
-    background: var(--color-bg, #f6f0e4);
-    border-inline-start: 3px solid var(--color-gold, #c8a673);
-    border-radius: var(--radius-sm, 6px);
+    background: var(--color-bg, #F6F6F4);
+    border-inline-start: 3px solid var(--color-gold, #1B365D);
+    border-radius: 0;
     font-size: var(--font-size-sm, 0.9rem);
     color: var(--color-text-secondary);
     white-space: pre-wrap;
@@ -722,8 +719,8 @@ body.community-focus-mode .tree-card {
 .correction-modal__textarea {
     width: 100%;
     padding: 0.65rem 0.85rem;
-    border: 1px solid var(--color-border, #d6c6ab);
-    border-radius: var(--radius-md, 10px);
+    border: 1px solid var(--color-border, #E2E2DE);
+    border-radius: 0;
     background: #ffffff;
     font-family: inherit;
     font-size: var(--font-size-sm, 0.9rem);
@@ -733,7 +730,7 @@ body.community-focus-mode .tree-card {
 .correction-modal__status {
     margin: 0;
     padding: 0.5rem 0.75rem;
-    border-radius: var(--radius-sm, 6px);
+    border-radius: 0;
     font-size: var(--font-size-sm, 0.875rem);
 }
 
@@ -744,7 +741,7 @@ body.community-focus-mode .tree-card {
 
 .correction-modal__status.is-success {
     background: rgba(39, 174, 96, 0.12);
-    color: #1e7e45;
+    color: #15803D;
 }
 
 .correction-modal__actions {
@@ -763,18 +760,18 @@ body.community-focus-mode .tree-card {
     font-weight: 600;
     font-size: 1.05rem;
     cursor: pointer;
-    background: linear-gradient(135deg, #8c6a35, #c8a673);
+    background: var(--primary);
     color: #ffffff;
     border: none;
-    border-radius: var(--radius-md);
+    border-radius: 0;
     transition: all var(--transition-normal);
-    box-shadow: 0 4px 14px rgba(140, 106, 53, 0.2);
+    box-shadow: none;
     margin-top: 0.5rem;
 }
 
 .feedback-submit-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(140, 106, 53, 0.35);
+    box-shadow: none;
 }
 
 .feedback-submit-btn:disabled {
@@ -805,8 +802,8 @@ body.community-focus-mode .tree-card {
     width: 68px;
     height: 68px;
     border-radius: 50%;
-    background: rgba(39, 174, 96, 0.1);
-    color: #27ae60;
+    background: rgba(21, 128, 61, 0.1);
+    color: #15803D;
     margin-bottom: var(--space-xs);
     animation: scaleIn 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
@@ -830,7 +827,7 @@ body.community-focus-mode .tree-card {
 .feedback-success-message h3 {
     font-family: var(--font-display);
     font-size: var(--font-size-lg);
-    color: #27ae60;
+    color: #15803D;
     margin: 0;
 }
 
@@ -899,20 +896,20 @@ body.community-focus-mode .tree-card {
 
 .stat-card {
     background: #ffffff;
-    border: 1px solid rgba(200, 166, 115, 0.22);
-    border-radius: 16px;
+    border: 1px solid rgba(27, 54, 93, 0.22);
+    border-radius: 0;
     padding: 1.1rem 1.2rem;
     display: flex;
     align-items: center;
     gap: 0.9rem;
-    box-shadow: 0 2px 12px rgba(140, 106, 53, 0.06);
+    box-shadow: none;
     transition: all 0.22s ease;
 }
 
 .stat-card:hover {
     transform: translateY(-3px);
-    border-color: rgba(200, 166, 115, 0.42);
-    box-shadow: 0 8px 24px rgba(140, 106, 53, 0.12);
+    border-color: rgba(27, 54, 93, 0.42);
+    box-shadow: none;
 }
 
 .stat-card__icon {
@@ -921,9 +918,9 @@ body.community-focus-mode .tree-card {
     justify-content: center;
     width: 44px;
     height: 44px;
-    border-radius: 12px;
-    background: linear-gradient(135deg, rgba(200, 166, 115, 0.2), rgba(200, 166, 115, 0.09));
-    color: #8c6a35;
+    border-radius: 0;
+    background: var(--primary-soft);
+    color: #1B365D;
     flex-shrink: 0;
 }
 
@@ -938,7 +935,7 @@ body.community-focus-mode .tree-card {
 .stat-card__value {
     font-size: 1.05rem;
     font-weight: 700;
-    color: #7a5a28;
+    color: #142947;
     line-height: 1.2;
     letter-spacing: -0.01em;
 }
@@ -956,12 +953,12 @@ body.community-focus-mode .tree-card {
     display: flex;
     align-items: center;
     gap: 0.55rem;
-    color: #7a5a28;
+    color: #142947;
     margin-bottom: -0.25rem;
 }
 
 .feedback-icon-title {
-    color: #8c6a35;
+    color: #1B365D;
     opacity: 0.85;
     flex-shrink: 0;
 }
@@ -972,7 +969,7 @@ body.community-focus-mode .tree-card {
     align-items: center !important;
     justify-content: center !important;
     gap: 0.55rem !important;
-    border-radius: var(--radius-md) !important;
+    border-radius: 0;
     padding: 0.7rem 1.1rem !important;
     font-size: 0.9rem !important;
     font-weight: 600 !important;
@@ -983,7 +980,7 @@ body.community-focus-mode .tree-card {
 
 .project-share__btn:hover {
     transform: translateY(-2px) !important;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12) !important;
+    box-shadow: none;
     filter: brightness(1.05) !important;
 }
 
@@ -1000,20 +997,20 @@ body.community-focus-mode .tree-card {
 }
 
 .project-share__btn--x {
-    background: #0f0f0f !important;
+    background: #1B365D !important;
     color: #fff !important;
     border: none !important;
 }
 
 .project-share__btn--native {
     background: #fff !important;
-    color: #8c6a35 !important;
-    border: 1.5px solid rgba(200, 166, 115, 0.45) !important;
+    color: #1B365D !important;
+    border: 1.5px solid rgba(27, 54, 93, 0.45) !important;
 }
 
 .project-share__btn--native:hover {
-    background: rgba(200, 166, 115, 0.06) !important;
-    border-color: #8c6a35 !important;
+    background: rgba(27, 54, 93, 0.06) !important;
+    border-color: #1B365D !important;
 }
 
 .share-icon {
@@ -1068,7 +1065,7 @@ body.community-focus-mode .tree-card {
 .community-posters-section__title {
     font-size: 1.4rem;
     font-weight: 700;
-    color: var(--color-primary, #3E7B5C);
+    color: var(--color-primary, #1B365D);
     margin: 0;
 }
 
@@ -1079,18 +1076,18 @@ body.community-focus-mode .tree-card {
 }
 
 .community-poster-card {
-    border-radius: 14px;
+    border-radius: 0;
     overflow: hidden;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.10);
+    box-shadow: none;
     transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease;
     cursor: pointer;
-    background: #f5f0ea;
+    background: #EEEEEA;
     position: relative;
 }
 
 .community-poster-card:hover {
     transform: translateY(-4px) scale(1.02);
-    box-shadow: 0 10px 36px rgba(0, 0, 0, 0.16);
+    box-shadow: none;
 }
 
 .community-poster-card img {
@@ -1116,12 +1113,12 @@ body.community-focus-mode .tree-card {
     position: absolute;
     top: 8px;
     inset-inline-start: 8px;
-    background: rgba(62, 123, 92, 0.85);
+    background: rgba(27, 54, 93, 0.85);
     color: #fff;
     font-size: 0.68rem;
     padding: 2px 8px;
-    border-radius: 20px;
-    backdrop-filter: blur(4px);
+    border-radius: 0;
+    backdrop-filter: none;
 }
 
 .community-posters__empty {
@@ -1133,7 +1130,7 @@ body.community-focus-mode .tree-card {
 
 .community-posters__cta-link {
     font-size: 0.88rem;
-    color: var(--color-primary, #3E7B5C);
+    color: var(--color-primary, #1B365D);
     text-decoration: none;
     font-weight: 600;
     opacity: 0.85;
@@ -1150,7 +1147,7 @@ body.community-focus-mode .tree-card {
     text-align: center;
     font-size: 0.72rem;
     padding: 4px 0;
-    color: #3E7B5C;
+    color: #1B365D;
     text-decoration: none;
 }
 
@@ -1162,12 +1159,12 @@ body.community-focus-mode .tree-card {
    hand the canvas the paper colours. The drawing code in tree/*.js reads these
    tokens and never hardcodes a colour of its own. */
 #treeCanvas {
-    --tree-sky-top: #05070c;
-    --tree-sky-mid: #07090f;
-    --tree-sky-bottom: #0f141f;
-    --tree-gold: #d4a853;
-    --tree-gold-bright: #f2d28b;
-    --tree-ink: #f5f0e6;
+    --tree-sky-top: #1B365D;
+    --tree-sky-mid: #1B365D;
+    --tree-sky-bottom: #1B365D;
+    --tree-gold: #1B365D;
+    --tree-gold-bright: #142947;
+    --tree-ink: #EEEEEA;
 }
 
 /* Mamluk Mishkat Night — Community & Memories Unification */
@@ -1200,7 +1197,7 @@ body.community-focus-mode .tree-card {
 .stats-bar {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
-    box-shadow: var(--shadow-card);
+    box-shadow: none;
     color: var(--color-text-primary);
 }
 
