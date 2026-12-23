@@ -18,7 +18,7 @@
     "dependencies": {
         "@google-analytics/data": "^7.4.1",
         "@supabase/supabase-js": "^2.120.0",
-        "google-auth-library": "^11.4.0"
+        "google-auth-library": "^11.4.1"
     },
     "devDependencies": {
         "eslint": "^10.17.0",
