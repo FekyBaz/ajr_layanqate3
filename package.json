@@ -17,7 +17,7 @@
     },
     "dependencies": {
         "@google-analytics/data": "^7.4.1",
-        "@supabase/supabase-js": "^2.120.0",
+        "@supabase/supabase-js": "^2.120.1",
         "google-auth-library": "^11.4.1"
     },
     "devDependencies": {
