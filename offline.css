@@ -7,7 +7,7 @@
     align-items: center;
     justify-content: center;
     background: #f7f4e9;
-    color: #3a3226;
+    color: #111315;
     font-family: system-ui, "Segoe UI", Tahoma, sans-serif;
     text-align: center;
     padding: 1.5rem;
@@ -15,11 +15,20 @@
 }
 
 .offline-card {
+    width: 100%;
     max-width: 26rem;
-    background: #fffdf7;
-    border: 1px solid rgba(140, 106, 53, 0.25);
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+    background: #FFFFFF;
+    border: 1px solid rgba(27, 54, 93, 0.25);
     border-radius: 1rem;
     padding: 2rem 1.5rem;
+}
+
+.offline-card h1 {
+    font-size: 1.6rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
 }
 
 .offline-emoji {
@@ -28,7 +37,7 @@
 }
 
 .offline-card a {
-    color: #3E7B5C;
+    color: #1B365D;
     font-weight: 700;
 }
 

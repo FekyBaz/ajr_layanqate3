@@ -16,10 +16,10 @@
 .memory-card {
     width: 100%;
     max-width: 720px;
-    background: #fffcf7;
+    background: #FFFFFF;
     border-radius: 0;
     box-shadow: none;
-    border: 1px solid rgba(200, 166, 115, 0.35);
+    border: 1px solid rgba(27, 54, 93, 0.35);
     padding: 3.5rem 2.8rem;
     text-align: center;
     position: relative;
@@ -32,7 +32,7 @@
     top: 0;
     inset-inline: 0;
     height: 8px;
-    background: linear-gradient(to left, #1B365D, #e6ca98, #1B365D);
+    background: var(--primary);
 }
 
 /* ── Islamic Ornament ──────────────────────────────────────────────────── */
@@ -117,7 +117,7 @@
     /* The name is the reason the page exists: it takes the page's primary
        text token instead of a fixed brown that only worked on paper. */
     color: var(--color-text-primary);
-    text-shadow: 0 2px 4px rgba(140, 106, 53, 0.08);
+    text-shadow: 0 2px 4px rgba(27, 54, 93, 0.08);
     margin-bottom: var(--space-xs);
     line-height: var(--line-height-tight);
 }
@@ -138,7 +138,7 @@
 .memory-separator {
     width: 80px;
     height: 2px;
-    background: linear-gradient(to left, transparent, var(--color-gold), transparent);
+    background: var(--border);
     margin: 0 auto var(--space-lg);
     border: none;
 }
@@ -151,7 +151,7 @@
     border-radius: 0;
     padding: 2.2rem 2.5rem;
     box-shadow: none;
-    border: 1px solid rgba(200, 166, 115, 0.25);
+    border: 1px solid rgba(27, 54, 93, 0.25);
 }
 
 .memory-section.quran-section {
@@ -434,8 +434,8 @@
 
 .create-memory__badge {
     display: inline-block;
-    background: linear-gradient(135deg, rgba(201, 170, 113, 0.2), rgba(201, 170, 113, 0.08));
-    border: 1px solid rgba(201, 170, 113, 0.4);
+    background: var(--primary-soft);
+    border: 1px solid rgba(27, 54, 93, 0.4);
     color: var(--color-accent-primary, #1B365D);
     padding: 6px 18px;
     border-radius: 0;
@@ -466,7 +466,7 @@
     background: var(--color-surface);
     border-radius: 0;
     box-shadow: none;
-    border: 1px solid rgba(201, 170, 113, 0.3);
+    border: 1px solid rgba(27, 54, 93, 0.3);
     padding: var(--space-2xl) var(--space-xl);
     position: relative;
 }
@@ -486,7 +486,7 @@
 
 /* Form Sections */
 .form-section {
-    border: 1px solid rgba(201, 170, 113, 0.25);
+    border: 1px solid rgba(27, 54, 93, 0.25);
     border-radius: 0;
     padding: var(--space-xl) var(--space-lg) var(--space-md);
     margin-bottom: var(--space-2xl);
@@ -496,7 +496,7 @@
 }
 
 .form-section:focus-within {
-    border-color: rgba(201, 170, 113, 0.6);
+    border-color: rgba(27, 54, 93, 0.6);
     box-shadow: none;
     background: var(--color-surface);
 }
@@ -511,7 +511,7 @@
     color: var(--color-text-primary);
     padding: 4px 16px;
     background: var(--color-surface);
-    border: 1px solid rgba(201, 170, 113, 0.4);
+    border: 1px solid rgba(27, 54, 93, 0.4);
     border-radius: 0;
     box-shadow: none;
 }
@@ -544,7 +544,7 @@
 }
 
 .required-asterisk {
-    color: var(--color-error, #e74c3c);
+    color: var(--color-error, #B91C1C);
     font-size: 1.1em;
 }
 
@@ -610,12 +610,12 @@
 
 .char-count.over-limit {
     color: var(--color-surface);
-    background: var(--color-error, #e74c3c);
+    background: var(--color-error, #B91C1C);
 }
 
 .field-error {
     font-size: var(--font-size-xs);
-    color: var(--color-error, #e74c3c);
+    color: var(--color-error, #B91C1C);
     margin-top: 6px;
     font-weight: 600;
     padding: 4px 8px;
@@ -630,8 +630,8 @@
 
 /* Dynamic Links Section */
 .links-group {
-    background: rgba(201, 170, 113, 0.05);
-    border: 1px dashed rgba(201, 170, 113, 0.4);
+    background: rgba(27, 54, 93, 0.05);
+    border: 1px dashed rgba(27, 54, 93, 0.4);
     border-radius: 0;
     padding: 18px;
 }
@@ -676,7 +676,7 @@
 
 .remove-link-btn {
     background: rgba(231, 76, 60, 0.1);
-    color: var(--color-error, #e74c3c);
+    color: var(--color-error, #B91C1C);
     border: 1px solid rgba(231, 76, 60, 0.3);
     border-radius: 0;
     width: 40px;
@@ -697,7 +697,7 @@
 }
 
 .remove-link-btn:hover {
-    background: var(--color-error, #e74c3c);
+    background: var(--color-error, #B91C1C);
     color: white;
 }
 
@@ -720,7 +720,7 @@
 }
 
 .add-link-btn:hover:not(:disabled) {
-    background: rgba(201, 170, 113, 0.1);
+    background: rgba(27, 54, 93, 0.1);
     border-style: solid;
 }
 
@@ -750,7 +750,7 @@
     font-family: var(--font-display);
     font-size: 1.25rem;
     font-weight: 700;
-    background: linear-gradient(135deg, var(--color-accent-primary, #1B365D), var(--color-accent-secondary, #c9aa71));
+    background: var(--primary);
     color: white;
     border: none;
     border-radius: 0;
@@ -787,14 +787,14 @@
     display: block;
     background: rgba(39, 174, 96, 0.15);
     border: 1px solid rgba(39, 174, 96, 0.4);
-    color: #27ae60;
+    color: #15803D;
 }
 
 .form-status.error {
     display: block;
     background: rgba(231, 76, 60, 0.15);
     border: 1px solid rgba(231, 76, 60, 0.4);
-    color: #e74c3c;
+    color: #B91C1C;
 }
 
 /* ── Responsive ────────────────────────────────────────────────────────── */
@@ -821,8 +821,8 @@
    Dedicate Dhikr (Tasbeeh) Section - Redesigned Minimal Islamic Elegant
    ═══════════════════════════════════════════════════════════════════════════ */
 .dhikr-section {
-    background: var(--color-surface, #fffdf9);
-    border: 1px solid rgba(201, 170, 113, 0.25);
+    background: var(--color-surface, #FFFFFF);
+    border: 1px solid rgba(27, 54, 93, 0.25);
     border-radius: 0;
     padding: var(--space-xl, 28px);
     margin-bottom: var(--space-2xl, 36px);
@@ -838,13 +838,13 @@
     font-family: var(--font-display, inherit);
     font-size: var(--font-size-xl, 22px);
     font-weight: 700;
-    color: var(--color-text-primary, #2d2419);
+    color: var(--color-text-primary, #111315);
     margin-bottom: var(--space-xs, 6px);
 }
 
 .dhikr-section__subtitle {
     font-size: var(--font-size-sm, 14px);
-    color: var(--color-text-secondary, #665745);
+    color: var(--color-text-secondary, #555B61);
     margin: 0;
 }
 
@@ -875,7 +875,7 @@
 }
 
 .dhikr-card.completed {
-    background: #fffdf9;
+    background: #FFFFFF;
     border-color: rgba(47, 133, 90, 0.35);
     box-shadow: none;
 }
@@ -892,17 +892,17 @@
     font-family: var(--font-display, inherit);
     font-size: 17px;
     font-weight: 700;
-    color: var(--color-text-primary, #2d2419);
+    color: var(--color-text-primary, #111315);
 }
 
 .dhikr-card__badge {
     font-size: 12px;
-    color: var(--color-text-secondary, #665745);
-    background: #f5efe6;
+    color: var(--color-text-secondary, #555B61);
+    background: #EEEEEA;
     padding: 4px 10px;
     border-radius: 0;
     font-weight: 600;
-    border: 1px solid rgba(201, 170, 113, 0.2);
+    border: 1px solid rgba(27, 54, 93, 0.2);
 }
 
 /* Card Counter (Middle) */
@@ -925,7 +925,7 @@
 }
 
 .dhikr-card.completed .dhikr-card__number {
-    color: #276749;
+    color: #15803D;
 }
 
 .dhikr-card__divider {
@@ -944,7 +944,7 @@
 .dhikr-card__track {
     width: 100%;
     height: 6px;
-    background: #eae3d5;
+    background: #E2E2DE;
     border-radius: 0;
     overflow: hidden;
     margin-bottom: 24px;
@@ -954,7 +954,7 @@
 .dhikr-card__bar {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, var(--color-gold, #c9aa71), var(--color-accent, #1B365D));
+    background: var(--primary);
     border-radius: 0;
     transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1), background 0.5s ease;
     position: relative;
@@ -962,7 +962,7 @@
 }
 
 .dhikr-card.completed .dhikr-card__bar {
-    background: linear-gradient(90deg, #38a169, #276749);
+    background: var(--color-success);
 }
 
 .dhikr-card.completed .dhikr-card__bar::after {
@@ -971,7 +971,7 @@
     /* stylelint-disable-next-line property-disallowed-list -- physical shimmer animation, see #72 */
     top: 0; left: -100%;
     width: 100%; height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    background: none;
     animation: barSubtleShine 2.5s infinite ease-in-out;
 }
 
@@ -1020,7 +1020,7 @@
 }
 
 .dhikr-btn--tasbeeh:hover:not(:disabled) {
-    background: #75582c;
+    background: #1B365D;
     transform: translateY(-1px);
     box-shadow: none;
 }
@@ -1031,7 +1031,7 @@
 }
 
 .dhikr-btn--tasbeeh:disabled {
-    background: #276749;
+    background: #15803D;
     color: #ffffff;
     cursor: default;
     box-shadow: none;
@@ -1042,9 +1042,9 @@
 .dhikr-btn--reset {
     flex: 0 0 44px;
     width: 44px;
-    background: #f7f3ec;
-    border: 1px solid rgba(201, 170, 113, 0.3);
-    color: var(--color-text-secondary, #665745);
+    background: #EEEEEA;
+    border: 1px solid rgba(27, 54, 93, 0.3);
+    color: var(--color-text-secondary, #555B61);
     font-size: 18px;
     padding: 0;
 }
@@ -1089,8 +1089,8 @@
    "How to benefit the deceased" — calm, respectful, static
    ═══════════════════════════════════════════════════════════════════════════ */
 .spiritual-guidance {
-    background: linear-gradient(135deg, rgba(246, 240, 228, 0.85), rgba(237, 227, 210, 0.65));
-    border: 1px solid rgba(201, 170, 113, 0.35);
+    background: var(--surface-subtle);
+    border: 1px solid rgba(27, 54, 93, 0.35);
     border-radius: 0;
     padding: 16px 24px;
     margin: 0 auto 1.5rem;
@@ -1118,7 +1118,7 @@
     font-family: var(--font-primary, inherit);
     font-size: 16px; /* modern, clear, readable size that doesn't overwhelm name */
     font-weight: 700;
-    color: var(--color-text-primary, #2d2419);
+    color: var(--color-text-primary, #111315);
     line-height: 1.5;
     margin: 0;
 }
@@ -1127,8 +1127,8 @@
    Fixed Duas for Deceased Section
    ═══════════════════════════════════════════════════════════════════════════ */
 .dua-section {
-    background: var(--color-surface, #fffdf9);
-    border: 1px solid rgba(201, 170, 113, 0.25);
+    background: var(--color-surface, #FFFFFF);
+    border: 1px solid rgba(27, 54, 93, 0.25);
     border-radius: 0;
     padding: var(--space-xl, 28px);
     margin-bottom: var(--space-2xl, 36px);
@@ -1144,13 +1144,13 @@
     font-family: var(--font-display, inherit);
     font-size: var(--font-size-xl, 22px);
     font-weight: 700;
-    color: var(--color-text-primary, #2d2419);
+    color: var(--color-text-primary, #111315);
     margin-bottom: var(--space-xs, 6px);
 }
 
 .dua-section__subtitle {
     font-size: var(--font-size-sm, 14px);
-    color: var(--color-text-secondary, #665745);
+    color: var(--color-text-secondary, #555B61);
     margin: 0;
 }
 
@@ -1180,7 +1180,7 @@
     font-family: var(--font-primary, inherit);
     font-size: 16px;
     line-height: 1.8;
-    color: var(--color-text-primary, #2d2419);
+    color: var(--color-text-primary, #111315);
     margin: 0;
     font-weight: 500;
 }
@@ -1200,7 +1200,7 @@
     align-items: center;
     justify-content: center;
     gap: 12px;
-    background: linear-gradient(135deg, var(--color-accent, #1B365D), #a68143);
+    background: var(--primary);
     color: #ffffff;
     padding: 16px 36px;
     border-radius: 0;
@@ -1240,8 +1240,8 @@
 }
 
 .quran-card {
-    background: linear-gradient(135deg, #ffffff, #fffaf0);
-    border: 1px solid rgba(201, 170, 113, 0.45);
+    background: var(--surface);
+    border: 1px solid rgba(27, 54, 93, 0.45);
     border-radius: 0;
     padding: 32px 36px;
     display: flex;
@@ -1261,7 +1261,7 @@
     inset-inline-start: 0;
     bottom: 0;
     width: 8px;
-    background: linear-gradient(to bottom, var(--color-gold, #c8a673), var(--color-accent, #1B365D));
+    background: var(--primary);
 }
 
 .quran-card:hover {
@@ -1280,7 +1280,7 @@
 
 .quran-card__icon {
     font-size: 38px;
-    background: linear-gradient(135deg, rgba(200, 166, 115, 0.2), rgba(200, 166, 115, 0.08));
+    background: linear-gradient(135deg, rgba(27, 54, 93, 0.2), rgba(27, 54, 93, 0.08));
     width: 76px;
     height: 76px;
     border-radius: 0;
@@ -1288,7 +1288,7 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    border: 1px solid rgba(200, 166, 115, 0.4);
+    border: 1px solid rgba(27, 54, 93, 0.4);
     box-shadow: none;
 }
 
@@ -1302,13 +1302,13 @@
     font-family: var(--font-display, inherit);
     font-size: 22px;
     font-weight: 700;
-    color: var(--color-text-primary, #2d2419);
+    color: var(--color-text-primary, #111315);
     margin: 0;
 }
 
 .quran-card__desc {
     font-size: 15px;
-    color: var(--color-text-secondary, #5c4d3b);
+    color: var(--color-text-secondary, #555B61);
     margin: 0;
     line-height: 1.6;
 }
@@ -1318,7 +1318,7 @@
     align-items: center;
     justify-content: center;
     gap: 12px;
-    background: linear-gradient(135deg, var(--color-accent, #1B365D), #6a4e25);
+    background: var(--primary);
     color: #ffffff;
     padding: 16px 32px;
     border-radius: 0;
@@ -1339,7 +1339,7 @@
 .quran-btn:hover {
     transform: translateY(-2px);
     box-shadow: none;
-    background: linear-gradient(135deg, #9a7442, var(--color-accent, #1B365D));
+    background: linear-gradient(135deg, #1B365D, var(--color-accent, #1B365D));
 }
 
 .quran-btn:hover .quran-btn__icon {
@@ -1418,8 +1418,8 @@
     width: 100%;
     max-width: 720px;
     max-height: 88vh;
-    background: #fffefb;
-    border: 1px solid var(--color-gold, #c8a673);
+    background: #FFFFFF;
+    border: 1px solid var(--color-gold, #1B365D);
     border-radius: 0;
     box-shadow: none;
     display: flex;
@@ -1435,8 +1435,8 @@
 
 .yaseen-modal__header {
     padding: 20px 28px;
-    background: linear-gradient(135deg, rgba(200, 166, 115, 0.12), rgba(200, 166, 115, 0.03));
-    border-bottom: 1px solid rgba(200, 166, 115, 0.25);
+    background: linear-gradient(135deg, rgba(27, 54, 93, 0.12), rgba(27, 54, 93, 0.03));
+    border-bottom: 1px solid rgba(27, 54, 93, 0.25);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1460,7 +1460,7 @@
 .yaseen-modal__bismillah {
     font-family: var(--font-primary, inherit);
     font-size: 16px;
-    color: var(--color-text-secondary, #665745);
+    color: var(--color-text-secondary, #555B61);
     font-weight: 600;
 }
 
@@ -1468,7 +1468,7 @@
     width: 40px;
     height: 40px;
     border-radius: 0;
-    background: rgba(140, 106, 53, 0.1);
+    background: rgba(27, 54, 93, 0.1);
     color: var(--color-accent, #1B365D);
     border: none;
     font-size: 24px;
@@ -1481,7 +1481,7 @@
 }
 
 .yaseen-modal__close:hover {
-    background: rgba(140, 106, 53, 0.2);
+    background: rgba(27, 54, 93, 0.2);
     transform: rotate(90deg);
 }
 
@@ -1495,7 +1495,7 @@
     font-family: 'Amiri', 'Traditional Arabic', serif;
     font-size: 24px;
     line-height: 2.3;
-    color: #2d2419;
+    color: #111315;
     text-align: justify;
     text-align-last: center;
     white-space: pre-wrap;
@@ -1515,7 +1515,7 @@
 .yaseen-modal__footer {
     padding: 20px 28px;
     background: #ffffff;
-    border-top: 1px solid rgba(200, 166, 115, 0.2);
+    border-top: 1px solid rgba(27, 54, 93, 0.2);
     display: flex;
     justify-content: center;
 }
@@ -1525,7 +1525,7 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
-    background: linear-gradient(135deg, #276749, #2f855a);
+    background: linear-gradient(135deg, #15803D, #15803D);
     color: #ffffff;
     padding: 14px 36px;
     border-radius: 0;
@@ -1544,7 +1544,7 @@
 .yaseen-modal__complete-btn:hover {
     transform: translateY(-2px);
     box-shadow: none;
-    background: linear-gradient(135deg, #2f855a, #38a169);
+    background: linear-gradient(135deg, #15803D, #15803D);
 }
 
 .yaseen-modal__complete-btn:active {
@@ -1575,9 +1575,9 @@
     height: 36px;
     min-height: auto; /* Override .btn's min-height */
     line-height: 1;
-    border: 1px solid rgba(201, 170, 113, 0.4);
+    border: 1px solid rgba(27, 54, 93, 0.4);
     border-radius: 0;
-    background: rgba(201, 170, 113, 0.05);
+    background: rgba(27, 54, 93, 0.05);
     color: var(--color-accent, #1B365D);
     cursor: pointer;
     box-shadow: none;
@@ -1595,8 +1595,8 @@
 }
 
 #btn-open-edit:hover {
-    background: rgba(201, 170, 113, 0.15) !important;
-    border-color: rgba(201, 170, 113, 0.6) !important;
+    background: rgba(27, 54, 93, 0.15) !important;
+    border-color: rgba(27, 54, 93, 0.6) !important;
     color: var(--color-accent, #1B365D) !important;
     transform: translateY(-2px);
     box-shadow: none;
@@ -1634,10 +1634,10 @@
     text-align: start;
 }
 .edit-fieldset {
-    border: 1px solid rgba(201, 170, 113, 0.25);
+    border: 1px solid rgba(27, 54, 93, 0.25);
     border-radius: 0;
     padding: 14px;
-    background: rgba(140, 106, 53, 0.01);
+    background: rgba(27, 54, 93, 0.01);
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -1647,7 +1647,7 @@
     font-size: 0.95rem;
     font-weight: bold;
     padding: 2px 12px;
-    border: 1px solid rgba(201, 170, 113, 0.3);
+    border: 1px solid rgba(27, 54, 93, 0.3);
     border-radius: 0;
     background: var(--color-surface, #fff);
     color: var(--color-text-primary);
@@ -1700,9 +1700,9 @@
     padding: 4px 10px;
     font-size: 0.8rem;
     width: fit-content;
-    border: 1px dashed var(--color-gold, #c8a673);
+    border: 1px dashed var(--color-gold, #1B365D);
     border-radius: 0;
-    background: rgba(200, 166, 115, 0.05);
+    background: rgba(27, 54, 93, 0.05);
     color: var(--color-accent, #1B365D);
     cursor: pointer;
 }
@@ -1715,11 +1715,11 @@
 }
 .edit-modal-footer {
     padding: 12px 20px;
-    background: #fffefb;
+    background: #FFFFFF;
     display: flex;
     gap: 10px;
     justify-content: flex-end;
-    border-top: 1px solid rgba(201, 170, 113, 0.15);
+    border-top: 1px solid rgba(27, 54, 93, 0.15);
     box-sizing: border-box;
 }
 .edit-btn-cancel {
@@ -1756,7 +1756,7 @@
 .quran-btn--alt {
     background: var(--color-surface, #ffffff);
     color: var(--color-accent);
-    border: 1px solid var(--color-border, #d8d2c3);
+    border: 1px solid var(--color-border, #E2E2DE);
 }
 
 .quran-btn--alt:hover {
@@ -1775,7 +1775,7 @@
 .dua-gender-toggle {
     background: var(--color-surface, #ffffff);
     color: var(--color-text-secondary, #4a5568);
-    border: 1px solid var(--color-border, #d8d2c3);
+    border: 1px solid var(--color-border, #E2E2DE);
     border-radius: 0;
     padding-block: 0.35rem;
     padding-inline: 0.9rem;
@@ -1961,7 +1961,7 @@
 .khatmah-juz {
     background: var(--color-surface, #ffffff);
     color: var(--color-text-primary, #1a202c);
-    border: 1px solid var(--color-border, #d8d2c3);
+    border: 1px solid var(--color-border, #E2E2DE);
     border-radius: 0;
     padding-block: 0.55rem;
     padding-inline: 0.5rem;
@@ -2138,7 +2138,7 @@
 }
 
 .memory-threshold__action:hover {
-    background: rgba(212, 168, 83, 0.24);
+    background: rgba(27, 54, 93, 0.24);
 }
 
 .memory-threshold__dot {
