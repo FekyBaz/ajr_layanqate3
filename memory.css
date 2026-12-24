@@ -390,6 +390,19 @@
     color: var(--color-text-secondary);
 }
 
+/* The loading skeleton keeps the surface of the card it stands in for,
+   so the page does not change colour while the memorial loads. */
+.memory-loading {
+    --loading-tint: rgba(200, 166, 115, 0.45);
+}
+
+.memory-loading .loading-card {
+    background: #fffcf7;
+    border: 1px solid rgba(200, 166, 115, 0.35);
+    box-shadow: 0 20px 60px rgba(80, 55, 25, 0.08);
+    padding: 3.5rem 2.8rem;
+}
+
 .memory-loading .spinner {
     display: inline-block;
     width: 32px;

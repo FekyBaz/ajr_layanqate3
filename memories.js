@@ -44,6 +44,43 @@
         return Escape.escapeHtml(str);
     }
 
+    const skeletonCount = 6;
+
+    // One skeleton shape for the whole site (skeleton.css). It mirrors the
+    // real card below so the grid does not jump when the data arrives.
+    function createSkeletonCard() {
+        const card = document.createElement('article');
+        card.className = 'memory-premium-card loading-card';
+        card.setAttribute('aria-hidden', 'true');
+        card.innerHTML = `
+            <div class="loading-card__row">
+                <span class="loading-block loading-block--badge"></span>
+                <span class="loading-block loading-block--date"></span>
+            </div>
+            <div class="loading-card__body">
+                <span class="loading-block loading-block--title"></span>
+                <span class="loading-block loading-block--line"></span>
+            </div>
+            <span class="loading-block loading-block--button"></span>
+        `;
+        return card;
+    }
+
+    function showSkeletons() {
+        listEl.innerHTML = '';
+        for (let i = 0; i < skeletonCount; i += 1) {
+            listEl.appendChild(createSkeletonCard());
+        }
+        listEl.hidden = false;
+        stateEl.hidden = false;
+        stateEl.classList.add('loading-status');
+        stateEl.textContent = 'جارٍ تحميل الصفحات...';
+    }
+
+    function clearLoadingStatus() {
+        stateEl.classList.remove('loading-status');
+    }
+
     function createCard(memory) {
         const card = document.createElement('article');
         card.className = 'memory-premium-card';
@@ -84,9 +121,7 @@
     async function loadMemories(page = 1) {
         // Ignore stale responses when search/page changes mid-flight.
         const seq = ++loadMemories.seq;
-        stateEl.hidden = false;
-        stateEl.innerHTML = '<span class="spinner" aria-hidden="true"></span> جارٍ تحميل الصفحات...';
-        listEl.hidden = true;
+        showSkeletons();
 
         try {
             const queryParams = new URLSearchParams({
@@ -115,6 +150,8 @@
             listEl.innerHTML = '';
 
             if (memories.length === 0) {
+                listEl.hidden = true;
+                clearLoadingStatus();
                 if (currentSearch) {
                     stateEl.textContent = `لا توجد نتائج مطابقة لـ "${currentSearch}".`;
                 } else {
@@ -133,12 +170,16 @@
             prevBtn.disabled = currentPage <= 1;
             nextBtn.disabled = currentPage >= (pagination.totalPages || 1);
 
+            clearLoadingStatus();
             stateEl.hidden = true;
             listEl.hidden = false;
             paginationEl.hidden = (pagination.totalPages || 1) <= 1;
 
         } catch (err) {
             if (seq !== loadMemories.seq) return; // superseded, keep newer state
+            clearLoadingStatus();
+            listEl.hidden = true;
+            listEl.innerHTML = '';
             stateEl.hidden = false;
             stateEl.textContent = 'حدث خطأ أثناء تحميل الصفحات. حاول مرة أخرى لاحقًا.';
             paginationEl.hidden = true;

@@ -46,14 +46,21 @@
 
     <link rel="stylesheet" href="/base.css">
     <link rel="stylesheet" href="/memory.css?v=20261205b">
+    <link rel="stylesheet" href="/skeleton.css?v=20261224">
 </head>
 
 <body>
     <main class="memory-page" id="memory-page">
         <!-- Loading State -->
         <div class="memory-loading" id="memory-loading">
-            <div class="spinner"></div>
-            <p>جاري التحميل...</p>
+            <div class="loading-card loading-card--memory" aria-hidden="true">
+                <span class="loading-block loading-block--label"></span>
+                <span class="loading-block loading-block--name"></span>
+                <span class="loading-block loading-block--relation"></span>
+                <span class="loading-block loading-block--panel"></span>
+                <span class="loading-block loading-block--cta"></span>
+            </div>
+            <p class="loading-status" role="status">جاري التحميل...</p>
         </div>
 
         <!-- Error State -->

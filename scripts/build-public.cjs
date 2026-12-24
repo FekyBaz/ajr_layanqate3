@@ -51,6 +51,7 @@ const PUBLIC_FILES = [
   'script.js',
   'share-project.js',
   'sitemap.xml',
+  'skeleton.css',
   'styles.css',
   'sw.js',
 
