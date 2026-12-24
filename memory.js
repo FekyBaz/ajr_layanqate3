@@ -1073,7 +1073,7 @@
                         renderKhatmah();
                         if (statusEl) {
                             statusEl.textContent = data.khatmah_finished
-                                ? `ما شاء الله! اكتملت الختمة رقم ${completedCount} وبدأت ختمة جديدة 🤍`
+                                ? `ما شاء الله! اكتملت الختمة رقم ${arNum(completedCount)} وبدأت ختمة جديدة 🤍`
                                 : `جزاك الله خيرًا، تم تسجيل قراءة الجزء ${arNum(juzToSave)} 🤍`;
                         }
                     }
