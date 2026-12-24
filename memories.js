@@ -59,19 +59,17 @@
         const cleanName = escapeHtml(memory.deceased_name);
         const cleanSlug = encodeURIComponent(memory.slug);
 
+        const headerHtml = dateStr
+            ? `<div class="memory-premium-card__header"><span class="memory-premium-card__date">${dateStr}</span></div>`
+            : '';
+
         card.innerHTML = `
-            <div class="memory-premium-card__header">
-                <span class="memory-premium-card__badge">
-                    <span>صدقة جارية</span>
-                </span>
-                ${dateStr ? `<span class="memory-premium-card__date">${dateStr}</span>` : ''}
-            </div>
+            ${headerHtml}
             <div class="memory-premium-card__body">
                 <h2 class="memory-premium-card__name">${cleanName}</h2>
-                <p class="memory-premium-card__dua">اللهم اغفر له وارحمه وأسكنه فسيح جناتك</p>
             </div>
             <div class="memory-premium-card__footer">
-                <a href="/memory/${cleanSlug}" class="btn memory-premium-card__btn">
+                <a href="/memory/${cleanSlug}" class="btn memory-premium-card__btn stretched-link">
                     <span>اقرأ وادعُ له</span>
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-inline-start:4px"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
                 </a>

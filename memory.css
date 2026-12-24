@@ -1739,7 +1739,8 @@
 .quran-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.65rem;
+    justify-content: center;
+    gap: 0.75rem;
 }
 
 .quran-btn--alt {
