@@ -1001,11 +1001,17 @@
         let completedCount = Number(memory.khatmah_completed_count) || 0;
         let pendingJuz = null;
 
+        function arNum(n) {
+            return Number.isFinite(Number(n))
+                ? Number(n).toLocaleString('ar-EG', { useGrouping: false })
+                : '٠';
+        }
+
         function renderKhatmah() {
             const doneCount = completedJuzs.length;
-            if (countEl) countEl.textContent = String(completedCount);
+            if (countEl) countEl.textContent = arNum(completedCount);
             if (progressTextEl) {
-                progressTextEl.textContent = `تمت قراءة ${doneCount} من 30 جزءًا في الختمة الحالية`;
+                progressTextEl.textContent = `تمت قراءة ${arNum(doneCount)} من ${arNum(30)} جزءًا في الختمة الحالية`;
             }
             if (progressBarEl) progressBarEl.setAttribute('aria-valuenow', String(doneCount));
             if (progressFillEl) {
@@ -1018,7 +1024,7 @@
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = isDone ? 'khatmah-juz khatmah-juz--done' : 'khatmah-juz';
-                btn.textContent = isDone ? `✓ الجزء ${j}` : `الجزء ${j}`;
+                btn.textContent = isDone ? `✓ الجزء ${arNum(j)}` : `الجزء ${arNum(j)}`;
                 btn.setAttribute('aria-pressed', isDone ? 'true' : 'false');
                 if (isDone) {
                     btn.disabled = true;
@@ -1026,7 +1032,7 @@
                     btn.addEventListener('click', function() {
                         pendingJuz = j;
                         if (confirmTextEl) {
-                            confirmTextEl.textContent = `هل أتممت قراءة الجزء ${j}؟`;
+                            confirmTextEl.textContent = `هل أتممت قراءة الجزء ${arNum(j)}؟`;
                         }
                         if (confirmBarEl) confirmBarEl.classList.remove('hidden');
                     });
@@ -1067,8 +1073,8 @@
                         renderKhatmah();
                         if (statusEl) {
                             statusEl.textContent = data.khatmah_finished
-                                ? `ما شاء الله! اكتملت الختمة رقم ${completedCount} وبدأت ختمة جديدة 🤍`
-                                : `جزاك الله خيرًا، تم تسجيل قراءة الجزء ${juzToSave} 🤍`;
+                                ? `ما شاء الله! اكتملت الختمة رقم ${arNum(completedCount)} وبدأت ختمة جديدة 🤍`
+                                : `جزاك الله خيرًا، تم تسجيل قراءة الجزء ${arNum(juzToSave)} 🤍`;
                         }
                     }
                 } catch {

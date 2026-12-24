@@ -20,6 +20,7 @@ const PUBLIC_FILES = [
   'admin.js',
   'analytics.html',
   'base.css',
+  'skeleton.css',
   'community-posters.js',
   'community.css',
   'community.html',

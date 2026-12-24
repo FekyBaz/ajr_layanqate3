@@ -3634,3 +3634,29 @@ body.community-body {
     background: #FFFFFF;
     border: 1px solid #E2E2DE;
 }
+
+/* Stretched link pattern for whole-card click targets */
+.memory-card,
+.community-preview-card,
+.community-poster-card {
+    position: relative;
+}
+
+.memory-card a.stretched-link::after,
+.community-preview-card a.stretched-link::after,
+.community-poster-card a.stretched-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.memory-card button,
+.community-preview-card button,
+.community-poster-card button,
+.memory-card .secondary-action,
+.community-preview-card .secondary-action,
+.community-poster-card .secondary-action {
+    position: relative;
+    z-index: 2;
+}
