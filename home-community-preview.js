@@ -126,6 +126,7 @@
 
             return `
                 <article class="community-preview-card card card-outline">
+                    <a class="community-preview-card__link" href="/community.html#submission-${safeId}" tabindex="-1" aria-hidden="true"></a>
                     <div class="community-preview-card__top">
                         <span class="content-badge badge-${safeType}">${badge}</span>
                         ${isTrending ? '<span class="trending-badge">مختارات متداولة</span>' : ''}

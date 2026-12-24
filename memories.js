@@ -58,8 +58,14 @@
 
         const cleanName = escapeHtml(memory.deceased_name);
         const cleanSlug = encodeURIComponent(memory.slug);
+        const memoryHref = `/memory/${cleanSlug}`;
 
+        // The whole card is the click target, not just the button at the
+        // bottom. The overlay link is pointer-only (not a second tab stop);
+        // the footer button below stays the keyboard and screen-reader path
+        // to the same page.
         card.innerHTML = `
+            <a class="memory-premium-card__link" href="${memoryHref}" tabindex="-1" aria-hidden="true"></a>
             <div class="memory-premium-card__header">
                 <span class="memory-premium-card__badge">
                     <span>صدقة جارية</span>
@@ -71,7 +77,7 @@
                 <p class="memory-premium-card__dua">اللهم اغفر له وارحمه وأسكنه فسيح جناتك</p>
             </div>
             <div class="memory-premium-card__footer">
-                <a href="/memory/${cleanSlug}" class="btn memory-premium-card__btn">
+                <a href="${memoryHref}" class="btn memory-premium-card__btn">
                     <span>اقرأ وادعُ له</span>
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-inline-start:4px"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
                 </a>

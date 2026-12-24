@@ -100,12 +100,20 @@
         const badgeHtml = themeName
             ? `<span class="community-poster-card__badge">${themeName}</span>`
             : '';
+        // A tile only has a destination when it invites the visitor to design
+        // one, so the whole tile is clickable for those. User posters have no
+        // detail page to open and stay as they are.
+        const tileHref = entry.isSeed ? 'poster.html' : '';
+        const tileLink = tileHref
+            ? `<a class="community-poster-card__link" href="${tileHref}" tabindex="-1" aria-hidden="true"></a>`
+            : '';
         const seedNote = entry.isSeed
-            ? `<a href="poster.html" class="community-poster-card__seed">صمّم بطاقتك</a>`
+            ? `<a href="${tileHref}" class="community-poster-card__seed">صمّم بطاقتك</a>`
             : '';
 
         return `
             <article class="community-poster-card" role="img" aria-label="${captionAttr}">
+                ${tileLink}
                 ${badgeHtml}
                 <img src="${srcAttr}" alt="${captionAttr}" loading="lazy">
                 <p class="community-poster-card__caption">${caption}</p>

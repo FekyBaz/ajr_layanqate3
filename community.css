@@ -1101,7 +1101,17 @@ body.community-focus-mode .tree-card {
 .community-posters__cta-link:hover { opacity: 1; }
 
 /* Seed-card design link (moved from JS template style= for CSP, see #108) */
+/* Whole-tile link target: the tile opens the designer, not just the small
+   link under the caption. The caption link keeps its own tab stop above it. */
+.community-poster-card__link {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+}
 .community-poster-card__seed {
+    position: relative;
+    z-index: 2;
     display: block;
     text-align: center;
     font-size: 0.72rem;

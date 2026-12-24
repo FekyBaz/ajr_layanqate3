@@ -2199,6 +2199,26 @@ body.community-focus-mode .submission-message {
 }
 
 
+/* Whole-card link target: the card opens the post, not just the small
+   "عرض كامل" link under the text. The link and the share button keep their
+   own tab stops above this overlay. */
+.home-community-preview .community-preview-card {
+    position: relative;
+}
+
+.home-community-preview .community-preview-card__link {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+}
+
+.home-community-preview .community-preview-card__full-link,
+.home-community-preview .community-preview-card .share-btn {
+    position: relative;
+    z-index: 2;
+}
+
 .home-community-preview .community-preview-card__full-link {
     align-self: flex-start;
     margin-top: 0;
@@ -3312,6 +3332,16 @@ body.community-focus-mode .submission-message {
     opacity: 1;
 }
 
+/* Whole-card link target. The card body opens the memorial page too, so the
+   click does not have to land on the footer button. The button keeps its own
+   link (and its tab stop) above this overlay. */
+.memory-premium-card__link {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+}
+
 .memory-premium-card__header {
     display: flex;
     align-items: center;
@@ -3364,6 +3394,8 @@ body.community-focus-mode .submission-message {
 }
 
 .memory-premium-card__btn {
+    position: relative;
+    z-index: 2;
     width: 100%;
     display: flex;
     align-items: center;
