@@ -96,17 +96,12 @@
         const caption = escapeHtml((entry.text || '').slice(0, 80));
         const captionAttr = escapeAttr((entry.text || '').slice(0, 80));
         const srcAttr = escapeAttr(imgSrc);
-        const themeName = escapeHtml(THEME_NAMES[entry.theme] || entry.theme || '');
-        const badgeHtml = themeName
-            ? `<span class="community-poster-card__badge">${themeName}</span>`
-            : '';
         const seedNote = entry.isSeed
             ? `<a href="poster.html" class="community-poster-card__seed">صمّم بطاقتك</a>`
             : '';
 
         return `
             <article class="community-poster-card" role="img" aria-label="${captionAttr}">
-                ${badgeHtml}
                 <img src="${srcAttr}" alt="${captionAttr}" loading="lazy">
                 <p class="community-poster-card__caption">${caption}</p>
                 ${seedNote}

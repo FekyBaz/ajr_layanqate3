@@ -367,13 +367,12 @@
             card.innerHTML = `
                 <div class="dhikr-card__header">
                     <span class="dhikr-card__title">${item.text}</span>
-                    <span class="dhikr-card__badge">${item.target} مرة</span>
                 </div>
                 
                 <div class="dhikr-card__counter">
-                    <span class="dhikr-card__number" id="dhikr-num-${item.id}">${currentVal}</span>
-                    <span class="dhikr-card__divider">/</span>
-                    <span class="dhikr-card__total">${item.target}</span>
+                    <span class="dhikr-card__number" id="dhikr-num-${item.id}">${Number(currentVal).toLocaleString('ar-EG', { useGrouping: false })}</span>
+                    <span class="dhikr-card__divider">من</span>
+                    <span class="dhikr-card__total">${Number(item.target).toLocaleString('ar-EG', { useGrouping: false })}</span>
                 </div>
                 
                 <div class="dhikr-card__track">
