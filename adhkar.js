@@ -118,7 +118,6 @@
         li.className = 'adhkar-item' + (complete ? ' is-complete' : '');
 
         li.innerHTML = [
-            '<button type="button" class="adhkar-item__tap" data-action="increment" tabindex="-1" aria-hidden="true"></button>',
             '<div class="adhkar-item__top">',
             '<p class="adhkar-item__text">' + item.text + '</p>',
             '<span class="adhkar-item__required">' + item.required + ' مرة</span>',
@@ -137,16 +136,15 @@
         // Programmatic width (CSP-safe; no style= attribute in markup)
         li.querySelector('.adhkar-progress > span').style.width = (progressRatio(count, item.required) * 100) + '%';
 
-        // The row is the tap target; the visible button keeps its tab stop.
-        var rowTap = li.querySelector('.adhkar-item__tap');
-        if (rowTap) {
-            rowTap.addEventListener('click', function (event) {
-                if (shouldIgnoreRowTap(event)) return;
-                onIncrement(item.id);
-            });
-        }
+        // The row itself is the tap target. The listener sits on the <li>, not
+        // on an overlay, so the dhikr text stays selectable and the guards can
+        // tell a row tap apart from a tap on one of the row's own buttons.
+        li.addEventListener('click', function (event) {
+            if (shouldIgnoreRowTap(event)) return;
+            onIncrement(item.id);
+        });
 
-        li.querySelector('[data-action="increment"]:not(.adhkar-item__tap)').addEventListener('click', function () {
+        li.querySelector('[data-action="increment"]').addEventListener('click', function () {
             onIncrement(item.id);
         });
 
