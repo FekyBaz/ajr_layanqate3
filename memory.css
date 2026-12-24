@@ -912,6 +912,10 @@
     align-items: baseline;
     gap: 6px;
     margin-bottom: 18px;
+    /* «current / target» is a numeric pair: keep it one LTR run so it does not
+       flip to «target / current» inside the RTL paragraph. */
+    direction: ltr;
+    unicode-bidi: isolate;
 }
 
 .dhikr-card__number {

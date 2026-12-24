@@ -376,7 +376,7 @@
                     <span class="dhikr-card__badge">${arNum(item.target)} مرة</span>
                 </div>
                 
-                <div class="dhikr-card__counter">
+                <div class="dhikr-card__counter" dir="ltr">
                     <span class="dhikr-card__number" id="dhikr-num-${item.id}">${arNum(currentVal)}</span>
                     <span class="dhikr-card__divider">/</span>
                     <span class="dhikr-card__total">${arNum(item.target)}</span>
