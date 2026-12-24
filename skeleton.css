@@ -1,0 +1,50 @@
+/* Architectural Limestone & Lapis — Unified Loading Skeleton */
+
+.skeleton-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.skeleton-card {
+    background: var(--surface, #FFFFFF);
+    border: 1px solid var(--border, #E2E2DE);
+    border-radius: 0;
+    box-shadow: none;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.skeleton-line {
+    background: var(--surface-subtle, #EEEEEA);
+    border-radius: 0;
+    height: 14px;
+    width: 100%;
+    animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+.skeleton-line--title {
+    height: 22px;
+    width: 60%;
+}
+
+.skeleton-line--short {
+    width: 40%;
+}
+
+@keyframes skeleton-pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.55;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton-line {
+        animation: none;
+    }
+}
