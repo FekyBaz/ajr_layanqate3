@@ -61,10 +61,29 @@
 }
 
 .adhkar-item {
+    position: relative;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
     padding: var(--space-md);
     background: #fff;
+}
+
+/* The whole row is the tap target for one tasbih; the row's own buttons
+   ("تسبيحة" and "إعادة") sit above it and keep their tab stops. */
+.adhkar-item__tap {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    border-radius: inherit;
+    cursor: pointer;
+}
+
+.adhkar-item__actions {
+    position: relative;
+    z-index: 2;
 }
 
 .adhkar-progress {

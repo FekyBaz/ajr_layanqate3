@@ -107,6 +107,7 @@
         li.className = 'adhkar-item' + (complete ? ' is-complete' : '');
 
         li.innerHTML = [
+            '<button type="button" class="adhkar-item__tap" data-action="increment" tabindex="-1" aria-hidden="true"></button>',
             '<div class="adhkar-item__top">',
             '<p class="adhkar-item__text">' + item.text + '</p>',
             '<span class="adhkar-item__required">' + item.required + ' مرة</span>',
@@ -125,8 +126,12 @@
         // Programmatic width (CSP-safe; no style= attribute in markup)
         li.querySelector('.adhkar-progress > span').style.width = (progressRatio(count, item.required) * 100) + '%';
 
-        li.querySelector('[data-action="increment"]').addEventListener('click', function () {
-            onIncrement(item.id);
+        // Both the row itself and the visible button increment: the row is the
+        // tap target, the button keeps its tab stop.
+        li.querySelectorAll('[data-action="increment"]').forEach(function (button) {
+            button.addEventListener('click', function () {
+                onIncrement(item.id);
+            });
         });
 
         li.querySelector('[data-action="reset"]').addEventListener('click', function () {

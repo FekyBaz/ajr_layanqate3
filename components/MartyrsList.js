@@ -64,6 +64,7 @@ function renderItem(martyr, { selectedId }) {
 
   return `
     <li class="martyr-item ${isSelected ? 'highlighted' : ''}" data-id="${safeId}">
+      <button class="martyr-item__tap" type="button" data-dua-id="${safeId}" tabindex="-1" aria-hidden="true"></button>
       <h3 class="martyr-name">${safeName}</h3>
       <p class="martyr-meta">${getGenderLabel(martyr.gender)} • ${getAgeCategory(martyr.age)}</p>
       <p class="martyr-age">${getAgeLabel(martyr.age)}</p>
@@ -155,7 +156,7 @@ export function renderMartyrsList(container, martyrs, options = {}) {
       }
     }
 
-    container.querySelectorAll('.dua-button').forEach((button) => {
+    container.querySelectorAll('.dua-button, .martyr-item__tap').forEach((button) => {
       button.addEventListener('click', () => {
         if (typeof options.onDuaClick === 'function') {
           options.onDuaClick(button.dataset.duaId);
