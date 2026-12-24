@@ -54,12 +54,10 @@
         card.setAttribute('aria-hidden', 'true');
         card.innerHTML = `
             <div class="loading-card__row">
-                <span class="loading-block loading-block--badge"></span>
                 <span class="loading-block loading-block--date"></span>
             </div>
             <div class="loading-card__body">
                 <span class="loading-block loading-block--title"></span>
-                <span class="loading-block loading-block--line"></span>
             </div>
             <span class="loading-block loading-block--button"></span>
         `;

@@ -390,16 +390,13 @@
     color: var(--color-text-secondary);
 }
 
-/* The loading skeleton keeps the surface of the card it stands in for,
-   so the page does not change colour while the memorial loads. */
-.memory-loading {
-    --loading-tint: rgba(200, 166, 115, 0.45);
-}
-
+/* The loading skeleton follows the paper identity: surface, hairline
+   border, no radius, no shadow. */
 .memory-loading .loading-card {
-    background: #fffcf7;
-    border: 1px solid rgba(200, 166, 115, 0.35);
-    box-shadow: 0 20px 60px rgba(80, 55, 25, 0.08);
+    background: var(--color-surface, #FFFFFF);
+    border: 1px solid var(--border, #E2E2DE);
+    border-radius: 0;
+    box-shadow: none;
     padding: 3.5rem 2.8rem;
 }
 
