@@ -99,6 +99,17 @@
         return Math.min(count / required, 1);
     }
 
+    // A click on the row counts as one tasbih, but never when the visitor is
+    // selecting the dhikr text, clicking with a secondary button, or aiming at
+    // a control inside the row.
+    function shouldIgnoreRowTap(event) {
+        if (event.button !== 0) return true;
+        var selection = window.getSelection ? String(window.getSelection()) : '';
+        if (selection.length > 0) return true;
+        var target = event.target;
+        return !!(target && target.closest && target.closest('button, a'));
+    }
+
     function createDhikrRow(item, category, state, onIncrement, onReset) {
         var count = state[category][item.id] || 0;
         var complete = count >= item.required;
@@ -126,12 +137,17 @@
         // Programmatic width (CSP-safe; no style= attribute in markup)
         li.querySelector('.adhkar-progress > span').style.width = (progressRatio(count, item.required) * 100) + '%';
 
-        // Both the row itself and the visible button increment: the row is the
-        // tap target, the button keeps its tab stop.
-        li.querySelectorAll('[data-action="increment"]').forEach(function (button) {
-            button.addEventListener('click', function () {
+        // The row is the tap target; the visible button keeps its tab stop.
+        var rowTap = li.querySelector('.adhkar-item__tap');
+        if (rowTap) {
+            rowTap.addEventListener('click', function (event) {
+                if (shouldIgnoreRowTap(event)) return;
                 onIncrement(item.id);
             });
+        }
+
+        li.querySelector('[data-action="increment"]:not(.adhkar-item__tap)').addEventListener('click', function () {
+            onIncrement(item.id);
         });
 
         li.querySelector('[data-action="reset"]').addEventListener('click', function () {
