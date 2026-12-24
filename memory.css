@@ -16,7 +16,7 @@
 .memory-card {
     width: 100%;
     max-width: 720px;
-    background: #FFFFFF;
+    background: var(--color-surface, #FFFFFF);
     border-radius: 0;
     box-shadow: none;
     border: 1px solid rgba(27, 54, 93, 0.35);
@@ -875,7 +875,7 @@
 }
 
 .dhikr-card.completed {
-    background: #FFFFFF;
+    background: var(--color-surface, #FFFFFF);
     border-color: rgba(47, 133, 90, 0.35);
     box-shadow: none;
 }
@@ -1668,6 +1668,9 @@
 }
 .edit-input,
 .edit-textarea {
+    background: var(--color-surface, #FFFFFF);
+    color: var(--color-text-primary, #111315);
+    border: 1px solid var(--color-border, #E2E2DE);
     width: 100%;
     padding: 8px 12px;
     font-size: 0.9rem;

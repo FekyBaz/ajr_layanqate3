@@ -57,6 +57,12 @@
     // State
     let memoryData = null;
 
+    // Arabic-Indic numerals, no group separator: a count in an Arabic page
+    // must not read as a decimal number («١٬٤٠٢» reads as 1.402 to an Egyptian).
+    function arNum(n) {
+        return Number(n || 0).toLocaleString('ar-EG', { useGrouping: false });
+    }
+
     // ═══════════════════════════════════════════════════════════════════
     // Slug Extraction
     // ═══════════════════════════════════════════════════════════════════
@@ -367,13 +373,13 @@
             card.innerHTML = `
                 <div class="dhikr-card__header">
                     <span class="dhikr-card__title">${item.text}</span>
-                    <span class="dhikr-card__badge">${item.target} مرة</span>
+                    <span class="dhikr-card__badge">${arNum(item.target)} مرة</span>
                 </div>
                 
                 <div class="dhikr-card__counter">
-                    <span class="dhikr-card__number" id="dhikr-num-${item.id}">${currentVal}</span>
+                    <span class="dhikr-card__number" id="dhikr-num-${item.id}">${arNum(currentVal)}</span>
                     <span class="dhikr-card__divider">/</span>
-                    <span class="dhikr-card__total">${item.target}</span>
+                    <span class="dhikr-card__total">${arNum(item.target)}</span>
                 </div>
                 
                 <div class="dhikr-card__track">
@@ -414,7 +420,7 @@
                 currentVal++;
                 localStorage.setItem(storageKey, currentVal);
 
-                numEl.textContent = currentVal;
+                numEl.textContent = arNum(currentVal);
                 numEl.style.transform = 'scale(1.25)';
                 setTimeout(() => { numEl.style.transform = 'scale(1)'; }, 150);
 
@@ -1003,9 +1009,9 @@
 
         function renderKhatmah() {
             const doneCount = completedJuzs.length;
-            if (countEl) countEl.textContent = String(completedCount);
+            if (countEl) countEl.textContent = arNum(completedCount);
             if (progressTextEl) {
-                progressTextEl.textContent = `تمت قراءة ${doneCount} من 30 جزءًا في الختمة الحالية`;
+                progressTextEl.textContent = `تمت قراءة ${arNum(doneCount)} من ${arNum(30)} جزءًا في الختمة الحالية`;
             }
             if (progressBarEl) progressBarEl.setAttribute('aria-valuenow', String(doneCount));
             if (progressFillEl) {
@@ -1018,7 +1024,7 @@
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = isDone ? 'khatmah-juz khatmah-juz--done' : 'khatmah-juz';
-                btn.textContent = isDone ? `✓ الجزء ${j}` : `الجزء ${j}`;
+                btn.textContent = isDone ? `✓ الجزء ${arNum(j)}` : `الجزء ${arNum(j)}`;
                 btn.setAttribute('aria-pressed', isDone ? 'true' : 'false');
                 if (isDone) {
                     btn.disabled = true;
@@ -1026,7 +1032,7 @@
                     btn.addEventListener('click', function() {
                         pendingJuz = j;
                         if (confirmTextEl) {
-                            confirmTextEl.textContent = `هل أتممت قراءة الجزء ${j}؟`;
+                            confirmTextEl.textContent = `هل أتممت قراءة الجزء ${arNum(j)}؟`;
                         }
                         if (confirmBarEl) confirmBarEl.classList.remove('hidden');
                     });
@@ -1068,7 +1074,7 @@
                         if (statusEl) {
                             statusEl.textContent = data.khatmah_finished
                                 ? `ما شاء الله! اكتملت الختمة رقم ${completedCount} وبدأت ختمة جديدة 🤍`
-                                : `جزاك الله خيرًا، تم تسجيل قراءة الجزء ${juzToSave} 🤍`;
+                                : `جزاك الله خيرًا، تم تسجيل قراءة الجزء ${arNum(juzToSave)} 🤍`;
                         }
                     }
                 } catch {
