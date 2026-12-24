@@ -61,14 +61,10 @@
 
         card.innerHTML = `
             <div class="memory-premium-card__header">
-                <span class="memory-premium-card__badge">
-                    <span>صدقة جارية</span>
-                </span>
                 ${dateStr ? `<span class="memory-premium-card__date">${dateStr}</span>` : ''}
             </div>
             <div class="memory-premium-card__body">
                 <h2 class="memory-premium-card__name">${cleanName}</h2>
-                <p class="memory-premium-card__dua">اللهم اغفر له وارحمه وأسكنه فسيح جناتك</p>
             </div>
             <div class="memory-premium-card__footer">
                 <a href="/memory/${cleanSlug}" class="btn memory-premium-card__btn">

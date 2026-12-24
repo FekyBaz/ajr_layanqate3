@@ -97,9 +97,7 @@
         const captionAttr = escapeAttr((entry.text || '').slice(0, 80));
         const srcAttr = escapeAttr(imgSrc);
         const themeName = escapeHtml(THEME_NAMES[entry.theme] || entry.theme || '');
-        const badgeHtml = themeName
-            ? `<span class="community-poster-card__badge">${themeName}</span>`
-            : '';
+        const badgeHtml = '';
         const seedNote = entry.isSeed
             ? `<a href="poster.html" class="community-poster-card__seed">صمّم بطاقتك</a>`
             : '';

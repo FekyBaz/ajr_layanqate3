@@ -355,7 +355,7 @@
             card.innerHTML = `
                 <div class="dhikr-card__header">
                     <span class="dhikr-card__title">${item.text}</span>
-                    <span class="dhikr-card__badge">الهدف ${item.target}</span>
+                    
                 </div>
                 
                 <div class="dhikr-card__counter">

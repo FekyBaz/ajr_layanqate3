@@ -218,11 +218,6 @@ function createCardTop(item, avgPostCount) {
     const top = document.createElement('div');
     top.className = 'submission-card__top';
 
-    const badge = document.createElement('span');
-    badge.className = `content-badge badge-${item.content_type}`;
-    badge.textContent = badgeLabels[item.content_type] || item.content_type;
-    top.appendChild(badge);
-
     const isTrending = item.post_count > avgPostCount && item.post_count > 0;
     if (isTrending) {
         const trendingBadge = document.createElement('span');
@@ -654,10 +649,6 @@ function buildSavedCard(item) {
 
     const top = document.createElement('div');
     top.className = 'submission-card__top';
-    const badge = document.createElement('span');
-    badge.className = `content-badge badge-${item.content_type}`;
-    badge.textContent = badgeLabels[item.content_type] || item.content_type;
-    top.appendChild(badge);
     card.appendChild(top);
 
     const message = document.createElement('p');
