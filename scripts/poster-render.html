@@ -240,6 +240,35 @@
             color: var(--accent-color);
         }
 
+        html.is-reel,
+        body.is-reel,
+        .card[data-aspect="reel"] {
+            width: 1080px;
+            height: 1920px;
+        }
+
+        .card[data-aspect="reel"] {
+            padding: 180px 88px 220px;
+        }
+
+        .card[data-aspect="reel"] .poster-text {
+            font-family: 'Amiri Quran', 'Amiri', 'Noto Naskh Arabic', serif;
+            line-height: 1.95;
+        }
+
+        .reel-reciter {
+            display: none;
+            font-family: 'Cairo', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--muted-color);
+            margin-top: 12px;
+        }
+
+        .card[data-aspect="reel"] .reel-reciter:not(:empty) {
+            display: block;
+        }
+
         .card[data-kind="martyr"] {
             --bg-gradient: linear-gradient(155deg, #0b1210 0%, #13201b 100%);
             --accent-color: #c8a45d;
@@ -334,6 +363,7 @@
             </div>
             <p id="posterText" class="poster-text"></p>
             <p id="posterRef" class="poster-ref"></p>
+            <p id="reelReciter" class="reel-reciter"></p>
         </main>
 
         <footer class="card__bottom">
@@ -378,17 +408,25 @@
             const memorialHonorific = document.getElementById('memorialHonorific');
             const memorialName = document.getElementById('memorialName');
             const memorialMeta = document.getElementById('memorialMeta');
+            const reelReciter = document.getElementById('reelReciter');
             const cardTagline = document.getElementById('cardTagline');
 
             const kind = options?.kind || 'submission';
+            const aspect = options?.aspect === 'reel' ? 'reel' : 'square';
             const cleaned = sanitizeArabicText(text);
             const { mainText, refText } = splitTrailingReference(cleaned);
 
+            document.documentElement.classList.toggle('is-reel', aspect === 'reel');
+            document.body.classList.toggle('is-reel', aspect === 'reel');
             card.setAttribute('data-theme', templateId);
             card.setAttribute('data-kind', kind);
+            card.setAttribute('data-aspect', aspect);
             badge.textContent = badgeLabel;
             posterText.textContent = mainText;
-            posterRef.textContent = refText;
+            posterRef.textContent = options?.surahRef ? sanitizeArabicText(options.surahRef) : refText;
+            if (reelReciter) {
+                reelReciter.textContent = options?.reciterName ? `تلاوة: ${sanitizeArabicText(options.reciterName)}` : '';
+            }
 
             memorialHonorific.textContent = sanitizeArabicText(options?.honorific || '');
             memorialName.textContent = sanitizeArabicText(options?.personName || '');

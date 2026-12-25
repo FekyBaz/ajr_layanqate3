@@ -63,6 +63,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Ensure ffmpeg is installed
+        run: command -v ffmpeg >/dev/null 2>&1 || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+
       - name: Run social auto-publish
         env:
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
@@ -83,5 +86,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: social-poster-card
-          path: card.jpg
+          path: |
+            card.jpg
+            reel.mp4
+          if-no-files-found: ignore
           retention-days: 7
