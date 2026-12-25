@@ -15,7 +15,8 @@ import {
     formatChromeLaunchError,
     detectMemoryGender,
     pickQuranRecitation,
-    getMediaMode
+    getMediaMode,
+    buildFfmpegReelArgs
 } from '../scripts/social-auto-publish.mjs';
 
 test('pickDailyContentType routes Monday to memory, Thursday to martyr, and other days to submission', () => {
@@ -238,4 +239,14 @@ test('getMediaMode uses video for memory/martyr and image for submission, and ca
     assert.equal(copy.mediaType, 'video');
     assert.match(copy.caption, new RegExp(rec.ayah.surahRef));
     assert.match(copy.caption, new RegExp(rec.reciter.name));
+});
+
+test('buildFfmpegReelArgs builds static H.264/AAC faststart reel args with fade-in/out and 1.2s silence', () => {
+    const args = buildFfmpegReelArgs('/tmp/frame.png', '/tmp/audio.mp3', '/tmp/reel.mp4', 10);
+    assert.ok(args.includes('libx264'));
+    assert.ok(args.includes('yuv420p'));
+    assert.ok(args.includes('aac'));
+    assert.ok(args.includes('+faststart'));
+    assert.ok(args.some((a) => a.includes('apad=pad_dur=1.2')));
+    assert.ok(!args.some((a) => a.includes('zoompan')));
 });
