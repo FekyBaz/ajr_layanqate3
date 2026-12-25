@@ -400,17 +400,21 @@ async function cdpCapturePoster(wsUrl, posterText, templateId, badgeLabel, isQur
         if (evalResult.exceptionDetails) {
             throw new Error(evalResult.exceptionDetails.text || 'Poster prepare failed');
         }
+        const isReel = layoutOptions?.aspect === 'reel';
+        const viewportHeight = isReel ? 1920 : 1080;
+        const shotFormat = layoutOptions?.format === 'png' ? 'png' : 'jpeg';
         await send('Emulation.setDeviceMetricsOverride', {
             width: 1080,
-            height: 1080,
+            height: viewportHeight,
             deviceScaleFactor: 1,
             mobile: false
         });
-        const shot = await send('Page.captureScreenshot', {
-            format: 'jpeg',
-            quality: 92,
-            clip: { x: 0, y: 0, width: 1080, height: 1080, scale: 1 }
-        });
+        const shotParams = {
+            format: shotFormat,
+            clip: { x: 0, y: 0, width: 1080, height: viewportHeight, scale: 1 }
+        };
+        if (shotFormat === 'jpeg') shotParams.quality = 92;
+        const shot = await send('Page.captureScreenshot', shotParams);
         return shot.data;
     } finally {
         ws.close();
@@ -727,6 +731,238 @@ async function sendFailureAlert(message) {
     }
 }
 
+function runFfmpeg(args) {
+    return new Promise((resolve, reject) => {
+        const proc = spawn('ffmpeg', args, { stdio: ['ignore', 'ignore', 'pipe'] });
+        let stderr = '';
+        proc.stderr?.on('data', (chunk) => {
+            stderr = (stderr + chunk.toString('utf8')).slice(-2000);
+        });
+        proc.on('error', reject);
+        proc.on('exit', (code) => {
+            if (code === 0) resolve();
+            else reject(new Error(`ffmpeg exited with code ${code}: ${stderr.slice(-400)}`));
+        });
+    });
+}
+
+async function getAudioDurationSeconds(filePath) {
+    return new Promise((resolve, reject) => {
+        const proc = spawn(
+            'ffprobe',
+            ['-v', 'error', '-show_entries', 'format=duration', '-of', 'default=noprint_wrappers=1:nokey=1', filePath],
+            { stdio: ['ignore', 'pipe', 'pipe'] }
+        );
+        let out = '';
+        proc.stdout?.on('data', (c) => { out += c.toString('utf8'); });
+        proc.on('error', reject);
+        proc.on('exit', (code) => {
+            const dur = Number(out.trim());
+            if (code === 0 && Number.isFinite(dur) && dur > 0) resolve(dur);
+            else reject(new Error('Could not determine audio duration'));
+        });
+    });
+}
+
+async function downloadRecitationAudio(recitation, tempDir) {
+    const candidates = [
+        recitation.reciter,
+        ...QURAN_RECITERS.filter((r) => r.id !== recitation.reciter.id)
+    ];
+    let lastErr = null;
+    for (const reciter of candidates) {
+        try {
+            const files = [];
+            for (const code of recitation.ayah.codes) {
+                const url = buildEveryAyahUrl(reciter.folder, code);
+                const res = await fetch(url);
+                if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+                const buf = Buffer.from(await res.arrayBuffer());
+                const filePath = path.join(tempDir, `${reciter.id}-${code}.mp3`);
+                await fs.writeFile(filePath, buf);
+                files.push(filePath);
+            }
+            return { reciter, files };
+        } catch (err) {
+            lastErr = err;
+            console.warn(`[Reel] Failed to download audio from ${reciter.name}: ${err.message}`);
+        }
+    }
+    throw lastErr || new Error('Failed to download recitation audio from all reciters');
+}
+
+export function buildFfmpegReelArgs(framePath, audioPath, outputPath, durationSec) {
+    const totalDur = Math.max(2, durationSec + 1.2);
+    const fadeOutStart = Math.max(0.6, totalDur - 0.8);
+    return [
+        '-y',
+        '-loop', '1',
+        '-i', framePath,
+        '-i', audioPath,
+        '-t', totalDur.toFixed(2),
+        '-vf', `fade=t=in:st=0:d=0.6,fade=t=out:st=${fadeOutStart.toFixed(2)}:d=0.8,format=yuv420p`,
+        '-af', `apad=pad_dur=1.2,afade=t=in:st=0:d=0.6,afade=t=out:st=${fadeOutStart.toFixed(2)}:d=0.8`,
+        '-c:v', 'libx264',
+        '-r', '30',
+        '-pix_fmt', 'yuv420p',
+        '-c:a', 'aac',
+        '-b:a', '128k',
+        '-movflags', '+faststart',
+        '-shortest',
+        outputPath
+    ];
+}
+
+async function generateReelMp4(recitation, templateId, badgeLabel, layoutOptions, outputPath) {
+    const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'ajr-reel-'));
+    try {
+        const { reciter, files } = await downloadRecitationAudio(recitation, tempDir);
+        const framePath = path.join(tempDir, 'frame.png');
+        await generatePosterJpeg(
+            recitation.ayah.text,
+            templateId,
+            badgeLabel,
+            true,
+            framePath,
+            {
+                ...layoutOptions,
+                aspect: 'reel',
+                format: 'png',
+                surahRef: recitation.ayah.surahRef,
+                reciterName: reciter.name
+            }
+        );
+
+        let audioPath = files[0];
+        if (files.length > 1) {
+            const listPath = path.join(tempDir, 'concat.txt');
+            await fs.writeFile(listPath, files.map((f) => `file '${f.replace(/'/g, "'\\''")}'`).join('\n'), 'utf8');
+            audioPath = path.join(tempDir, 'combined.mp3');
+            await runFfmpeg(['-y', '-f', 'concat', '-safe', '0', '-i', listPath, '-c', 'copy', audioPath]);
+        }
+
+        const durationSec = await getAudioDurationSeconds(audioPath);
+        await runFfmpeg(buildFfmpegReelArgs(framePath, audioPath, outputPath, durationSec));
+        return { reciter };
+    } finally {
+        await fs.rm(tempDir, { recursive: true, force: true }).catch(() => {});
+    }
+}
+
+async function uploadPublicVideo(supabase, videoBuffer) {
+    await ensurePublicBucket(supabase);
+    const { error } = await supabase.storage
+        .from(STORAGE_BUCKET)
+        .upload('latest.mp4', videoBuffer, {
+            contentType: 'video/mp4',
+            upsert: true
+        });
+    if (error) throw new Error(`Supabase video upload failed: ${error.message}`);
+    const { data } = supabase.storage.from(STORAGE_BUCKET).getPublicUrl('latest.mp4');
+    return data.publicUrl;
+}
+
+async function publishVideoToFacebook(videoUrl, copy) {
+    const pageId = process.env.FB_PAGE_ID;
+    const rawToken = process.env.META_PAGE_ACCESS_TOKEN;
+    if (!pageId || !rawToken) {
+        console.log('[Facebook] Skipped: FB_PAGE_ID or META_PAGE_ACCESS_TOKEN not set.');
+        return false;
+    }
+    const token = await resolvePageAccessToken(pageId, rawToken);
+    const res = await fetch(`https://graph.facebook.com/v21.0/${pageId}/videos`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+            file_url: videoUrl,
+            description: `${copy.caption}\n\n🔗 ${copy.link}`,
+            access_token: token
+        })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.id) {
+        throw new Error(`Facebook video publish failed: ${JSON.stringify(data)}`);
+    }
+    console.log('[Facebook] Reel/Video published successfully:', data.id);
+    return true;
+}
+
+async function publishReelToInstagram(videoUrl, copy) {
+    const igUserId = process.env.IG_USER_ID;
+    const pageId = process.env.FB_PAGE_ID;
+    const rawToken = process.env.META_PAGE_ACCESS_TOKEN;
+    if (!igUserId || !rawToken) {
+        console.log('[Instagram] Skipped: IG_USER_ID or META_PAGE_ACCESS_TOKEN not set.');
+        return false;
+    }
+    const token = await resolvePageAccessToken(pageId, rawToken);
+    const createRes = await fetch(`https://graph.facebook.com/v21.0/${igUserId}/media`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+            media_type: 'REELS',
+            video_url: videoUrl,
+            caption: `${copy.caption}\n\n🔗 ${copy.link}`,
+            share_to_feed: 'true',
+            access_token: token
+        })
+    });
+    const createData = await createRes.json();
+    if (!createRes.ok || !createData.id) {
+        throw new Error(`Instagram reel container failed: ${JSON.stringify(createData)}`);
+    }
+
+    const containerId = createData.id;
+    for (let i = 0; i < 30; i += 1) {
+        await sleep(5000);
+        const statusRes = await fetch(
+            `https://graph.facebook.com/v21.0/${containerId}?fields=status_code&access_token=${encodeURIComponent(token)}`
+        );
+        const statusData = await statusRes.json();
+        if (statusData.status_code === 'FINISHED') break;
+        if (statusData.status_code === 'ERROR' || statusData.status_code === 'EXPIRED') {
+            throw new Error(`Instagram reel container status: ${statusData.status_code}`);
+        }
+        if (i === 29) throw new Error('Instagram reel container timed out waiting for FINISHED');
+    }
+
+    const pubRes = await fetch(`https://graph.facebook.com/v21.0/${igUserId}/media_publish`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ creation_id: containerId, access_token: token })
+    });
+    const pubData = await pubRes.json();
+    if (!pubRes.ok || !pubData.id) {
+        throw new Error(`Instagram reel publish failed: ${JSON.stringify(pubData)}`);
+    }
+    console.log('[Instagram] Reel published successfully:', pubData.id);
+    return true;
+}
+
+async function publishVideoToTelegram(videoBuffer, copy) {
+    const botToken = process.env.TELEGRAM_BOT_TOKEN;
+    const chatId = process.env.TELEGRAM_CHAT_ID;
+    if (!botToken || !chatId) {
+        console.log('[Telegram] Skipped: TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID not set.');
+        return false;
+    }
+    const form = new FormData();
+    form.append('chat_id', chatId);
+    form.append('video', new Blob([videoBuffer], { type: 'video/mp4' }), 'reel.mp4');
+    form.append('caption', copy.telegramCaption);
+    form.append('supports_streaming', 'true');
+    const res = await fetch(`https://api.telegram.org/bot${botToken}/sendVideo`, {
+        method: 'POST',
+        body: form
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+        throw new Error(`Telegram sendVideo failed: ${JSON.stringify(data)}`);
+    }
+    console.log('[Telegram] Video published successfully:', data.result?.message_id);
+    return true;
+}
+
 async function main() {
     const dryRun = process.env.DRY_RUN === 'true';
     const contentSource = process.env.CONTENT_SOURCE || 'auto';
@@ -792,22 +1028,40 @@ async function main() {
         throw new Error('No approved content available to publish.');
     }
 
-    const copy = buildPostCopy(kind, item);
+    const recitation = getMediaMode(kind) === 'video' ? pickQuranRecitation(kind, now) : null;
+    const copy = buildPostCopy(kind, item, recitation);
     const { badgeLabel, isQuran } = getBadgeMeta(kind, item);
     const templateId = pickTemplateId(now, item, process.env.POSTER_TEMPLATE || '');
     const cardPath = path.resolve(process.cwd(), 'card.jpg');
-
-    console.log(`[Poster] Generating 1080x1080 JPEG (kind=${kind}, badge=${badgeLabel}, template=${templateId})...`);
-    await generatePosterJpeg(copy.posterText, templateId, badgeLabel, isQuran, cardPath, {
+    const reelPath = path.resolve(process.cwd(), 'reel.mp4');
+    const layoutOptions = {
         kind: copy.kind,
         personName: copy.personName,
         honorific: copy.honorific,
         metaLine: copy.metaLine
-    });
-    const cardBuffer = await fs.readFile(cardPath);
+    };
+
+    let reelBuffer = null;
+    if (recitation) {
+        try {
+            console.log(`[Reel] Generating 1080x1920 MP4 (kind=${kind}, ayah=${recitation.ayah.surahRef}, reciter=${recitation.reciter.name})...`);
+            await generateReelMp4(recitation, templateId, badgeLabel, layoutOptions, reelPath);
+            reelBuffer = await fs.readFile(reelPath);
+        } catch (err) {
+            console.warn(`[Reel] Failed to generate reel (${err.message}); falling back to 1080x1080 image.`);
+            reelBuffer = null;
+        }
+    }
+
+    let cardBuffer = null;
+    if (!reelBuffer) {
+        console.log(`[Poster] Generating 1080x1080 JPEG (kind=${kind}, badge=${badgeLabel}, template=${templateId})...`);
+        await generatePosterJpeg(copy.posterText, templateId, badgeLabel, isQuran, cardPath, layoutOptions);
+        cardBuffer = await fs.readFile(cardPath);
+    }
 
     if (dryRun) {
-        console.log('[DRY_RUN] Poster generated at card.jpg');
+        console.log(reelBuffer ? '[DRY_RUN] Reel generated at reel.mp4' : '[DRY_RUN] Poster generated at card.jpg');
         console.log('[DRY_RUN] Caption:', copy.caption);
         console.log('[DRY_RUN] Link:', copy.link);
         return;
@@ -815,16 +1069,32 @@ async function main() {
 
     console.log(`[Time] Africa/Cairo publish time: ${formatCairoTime(new Date())}`);
     const publishedTo = [];
-    for (const [name, fn] of [
-        ['Facebook', () => publishToFacebook(cardBuffer, copy)],
-        ['Instagram', () => publishToInstagram(supabase, cardBuffer, copy)],
-        ['Telegram', () => publishToTelegram(cardBuffer, copy)]
-    ]) {
-        try {
-            const ok = await fn();
-            if (ok) publishedTo.push(name);
-        } catch (err) {
-            console.error(`[${name}] Publish error:`, err.message);
+    if (reelBuffer) {
+        const videoUrl = await uploadPublicVideo(supabase, reelBuffer);
+        for (const [name, fn] of [
+            ['Facebook', () => publishVideoToFacebook(videoUrl, copy)],
+            ['Instagram', () => publishReelToInstagram(videoUrl, copy)],
+            ['Telegram', () => publishVideoToTelegram(reelBuffer, copy)]
+        ]) {
+            try {
+                const ok = await fn();
+                if (ok) publishedTo.push(name);
+            } catch (err) {
+                console.error(`[${name}] Publish error:`, err.message);
+            }
+        }
+    } else {
+        for (const [name, fn] of [
+            ['Facebook', () => publishToFacebook(cardBuffer, copy)],
+            ['Instagram', () => publishToInstagram(supabase, cardBuffer, copy)],
+            ['Telegram', () => publishToTelegram(cardBuffer, copy)]
+        ]) {
+            try {
+                const ok = await fn();
+                if (ok) publishedTo.push(name);
+            } catch (err) {
+                console.error(`[${name}] Publish error:`, err.message);
+            }
         }
     }
 
