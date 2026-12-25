@@ -250,3 +250,13 @@ test('buildFfmpegReelArgs builds static H.264/AAC faststart reel args with fade-
     assert.ok(args.some((a) => a.includes('apad=pad_dur=1.2')));
     assert.ok(!args.some((a) => a.includes('zoompan')));
 });
+
+test('quran-reels-catalog ayah texts contain no unsupported waqf glyphs (U+06D6-U+06ED)', async () => {
+    const { MARTYR_AYAHS, MEMORY_AYAHS } = await import('../scripts/quran-reels-catalog.mjs');
+    for (const ayah of [...MARTYR_AYAHS, ...MEMORY_AYAHS]) {
+        assert.ok(
+            !/[\u06D6-\u06ED]/.test(ayah.text),
+            `Unexpected waqf/ornament glyph in ayah ${ayah.id}: ${ayah.text}`
+        );
+    }
+});
