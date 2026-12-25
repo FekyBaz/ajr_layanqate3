@@ -13,7 +13,9 @@ import {
     PUBLISH_LOOKBACK_HOURS,
     buildChromeLaunchArgs,
     formatChromeLaunchError,
-    detectMemoryGender
+    detectMemoryGender,
+    pickQuranRecitation,
+    getMediaMode
 } from '../scripts/social-auto-publish.mjs';
 
 test('pickDailyContentType routes Monday to memory, Thursday to martyr, and other days to submission', () => {
@@ -210,4 +212,30 @@ test('detectMemoryGender and buildPostCopy handle female, male, and neutral memo
     const neutralCopy = buildPostCopy('memory', { deceased_name: 'نور أحمد', slug: 'noor' });
     assert.equal(neutralCopy.honorific, 'صدقة جارية عن روح');
     assert.match(neutralCopy.posterText, /صدقةً جاريةً لا ينقطع أجرها/);
+});
+
+test('pickQuranRecitation rotates reciters and ayahs across consecutive weeks with valid EveryAyah URLs', () => {
+    const w1 = pickQuranRecitation('memory', new Date('2026-12-07T07:00:00Z'));
+    const w2 = pickQuranRecitation('memory', new Date('2026-12-14T07:00:00Z'));
+    assert.notEqual(w1.ayah.id, w2.ayah.id);
+    assert.notEqual(w1.reciter.id, w2.reciter.id);
+    assert.ok(w1.audioUrls.every((u) => /^https:\/\/everyayah\.com\/data\/.+\/\d{6}\.mp3$/.test(u)));
+
+    const m1 = pickQuranRecitation('martyr', new Date('2026-12-10T07:00:00Z'));
+    const m2 = pickQuranRecitation('martyr', new Date('2026-12-17T07:00:00Z'));
+    assert.notEqual(m1.ayah.id, m2.ayah.id);
+    assert.notEqual(m1.reciter.id, m2.reciter.id);
+    assert.ok(m1.audioUrls.every((u) => /^https:\/\/everyayah\.com\/data\/.+\/\d{6}\.mp3$/.test(u)));
+});
+
+test('getMediaMode uses video for memory/martyr and image for submission, and captions include recitation', () => {
+    assert.equal(getMediaMode('submission'), 'image');
+    assert.equal(getMediaMode('memory'), 'video');
+    assert.equal(getMediaMode('martyr'), 'video');
+
+    const rec = pickQuranRecitation('memory', new Date('2026-12-07T07:00:00Z'));
+    const copy = buildPostCopy('memory', { deceased_name: 'محمد', slug: 'm' }, rec);
+    assert.equal(copy.mediaType, 'video');
+    assert.match(copy.caption, new RegExp(rec.ayah.surahRef));
+    assert.match(copy.caption, new RegExp(rec.reciter.name));
 });

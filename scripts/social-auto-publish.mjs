@@ -5,6 +5,13 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { createClient } from '@supabase/supabase-js';
+import { pickQuranRecitation, QURAN_RECITERS, buildEveryAyahUrl } from './quran-reels-catalog.mjs';
+
+export { pickQuranRecitation, QURAN_RECITERS, buildEveryAyahUrl };
+
+export function getMediaMode(kind) {
+    return kind === 'memory' || kind === 'martyr' ? 'video' : 'image';
+}
 
 export const TEMPLATE_IDS = [
     'mamluk-mishkat',
@@ -186,24 +193,27 @@ export function selectDailyMartyr(rows = [], date = new Date()) {
     };
 }
 
-export function buildPostCopy(kind, item) {
+export function buildPostCopy(kind, item, recitation = null) {
+    const reciterLine = recitation
+        ? `\n\n📖 ${recitation.ayah.surahRef} — تلاوة: ${recitation.reciter.name}`
+        : '';
     if (kind === 'memory') {
         const name = (item.deceased_name || 'فقيدنا').trim();
         const link = `${SITE_URL}/memory/${encodeURIComponent(item.slug)}`;
         const gender = detectMemoryGender(item);
         let honorific = 'صدقة جارية عن روح';
         let posterText = 'اللهم اجعل هذا العمل صدقةً جاريةً لا ينقطع أجرها، وتقبّلها بقبولٍ حسن، وأكرم النُّزُل ووسّع المدخل.';
-        let caption = `🤍 صدقة جارية على روح: ${name}\n\nشاركنا الدعاء والتسبيح عبر صفحته في مشروع أجر لا ينقطع.`;
+        let caption = `🤍 صدقة جارية على روح: ${name}\n\nشاركنا الدعاء والتسبيح عبر صفحته في مشروع أجر لا ينقطع.${reciterLine}`;
         if (gender === 'female') {
             honorific = 'رحمها الله';
             posterText = 'اللهم اغفر لها وارحمها، واجعل ما قدّمناه صدقةً جاريةً لها لا ينقطع أجرها.';
-            caption = `🤍 صدقة جارية على روح: ${name}\n\nشاركنا الدعاء والتسبيح لها عبر صفحتها في مشروع أجر لا ينقطع.`;
+            caption = `🤍 صدقة جارية على روح: ${name}\n\nشاركنا الدعاء والتسبيح لها عبر صفحتها في مشروع أجر لا ينقطع.${reciterLine}`;
         } else if (gender === 'male') {
             honorific = 'رحمه الله';
             posterText = 'اللهم اغفر له وارحمه، واجعل ما قدّمناه صدقةً جاريةً له لا ينقطع أجرها.';
-            caption = `🤍 صدقة جارية على روح: ${name}\n\nشاركنا الدعاء والتسبيح له عبر صفحته في مشروع أجر لا ينقطع.`;
+            caption = `🤍 صدقة جارية على روح: ${name}\n\nشاركنا الدعاء والتسبيح له عبر صفحته في مشروع أجر لا ينقطع.${reciterLine}`;
         }
-        return { kind: 'memory', personName: name, honorific, metaLine: '', posterText, caption, link, telegramCaption: `${caption}\n\n🔗 ${link}` };
+        return { kind: 'memory', mediaType: 'video', personName: name, honorific, metaLine: '', posterText, caption, link, telegramCaption: `${caption}\n\n🔗 ${link}` };
     }
 
     if (kind === 'martyr') {
@@ -213,23 +223,23 @@ export function buildPostCopy(kind, item) {
         const metaLine = age === null ? '' : age === 0 ? 'أقل من عام' : `العمر: ${age} عامًا`;
         let honorific = 'الشهيد بإذن الله';
         let posterText = 'اللهم تقبّلهم في عليّين، واغفر لهم وارحمهم، وألهم أهلهم الصبر والسلوان.';
-        let caption = `🇵🇸 اذكروا ${honorific}: ${name} بدعوةٍ صادقة وقراءة الفاتحة.\n\nاللهم ارحم شهداء غزة وتقبّلهم عندك.`;
+        let caption = `🇵🇸 اذكروا ${honorific}: ${name} بدعوةٍ صادقة وقراءة الفاتحة.\n\nاللهم ارحم شهداء غزة وتقبّلهم عندك.${reciterLine}`;
         if (item.sex === 'f') {
             honorific = age !== null && age < 15 ? 'الطفلة الشهيدة' : 'الشهيدة';
             posterText = 'اللهم تقبّلها في عليّين، واغفر لها وارحمها، وألهم أهلها الصبر والسلوان.';
-            caption = `🇵🇸 اذكروا ${honorific}: ${name} بدعوةٍ صادقة وقراءة الفاتحة.\n\nاللهم ارحم شهداء غزة وتقبّلهم عندك.`;
+            caption = `🇵🇸 اذكروا ${honorific}: ${name} بدعوةٍ صادقة وقراءة الفاتحة.\n\nاللهم ارحم شهداء غزة وتقبّلهم عندك.${reciterLine}`;
         } else if (item.sex === 'm') {
             honorific = age !== null && age < 15 ? 'الطفل الشهيد' : 'الشهيد';
             posterText = 'اللهم تقبّله في عليّين، واغفر له وارحمه، وألهم أهله الصبر والسلوان.';
-            caption = `🇵🇸 اذكروا ${honorific}: ${name} بدعوةٍ صادقة وقراءة الفاتحة.\n\nاللهم ارحم شهداء غزة وتقبّلهم عندك.`;
+            caption = `🇵🇸 اذكروا ${honorific}: ${name} بدعوةٍ صادقة وقراءة الفاتحة.\n\nاللهم ارحم شهداء غزة وتقبّلهم عندك.${reciterLine}`;
         }
-        return { kind: 'martyr', personName: name, honorific, metaLine, posterText, caption, link, telegramCaption: `${caption}\n\n🔗 ${link}` };
+        return { kind: 'martyr', mediaType: 'video', personName: name, honorific, metaLine, posterText, caption, link, telegramCaption: `${caption}\n\n🔗 ${link}` };
     }
 
     const rawText = (item.corrected_message || item.message || '').trim();
     const link = `${SITE_URL}/`;
     const caption = `${rawText}\n\n🤍 شارك ذكرك ليبقى أثره صدقةً جاريةً بإذن الله.`;
-    return { kind: 'submission', personName: '', honorific: '', metaLine: '', posterText: rawText, caption, link, telegramCaption: `${caption}\n\n🔗 ${link}` };
+    return { kind: 'submission', mediaType: 'image', personName: '', honorific: '', metaLine: '', posterText: rawText, caption, link, telegramCaption: `${caption}\n\n🔗 ${link}` };
 }
 
 export function getBadgeMeta(kind, item = {}) {
