@@ -1481,14 +1481,28 @@
 }
 
 .yaseen-text {
-    font-family: 'Amiri', 'Traditional Arabic', serif;
-    font-size: 24px;
-    line-height: 2.3;
+    font-family: 'Amiri Quran', 'Amiri', 'Traditional Arabic', serif;
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 2.15;
     color: #111315;
     text-align: justify;
     text-align-last: center;
-    white-space: pre-wrap;
+    white-space: normal;
     user-select: text;
+}
+
+.yaseen-text .quran-bismillah {
+    display: block;
+    margin-bottom: 0.35em;
+    text-align: center;
+}
+
+.yaseen-text .quran-verse-number {
+    color: var(--color-accent, #1B365D);
+    font-size: 0.78em;
+    white-space: nowrap;
+    unicode-bidi: isolate;
 }
 
 @media (max-width: 640px) {
@@ -1496,8 +1510,8 @@
         padding: 24px 20px;
     }
     .yaseen-text {
-        font-size: 21px;
-        line-height: 2.2;
+        font-size: 22px;
+        line-height: 2.1;
     }
 }
 
