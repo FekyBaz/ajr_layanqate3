@@ -509,9 +509,59 @@
 
         const titleEl = document.getElementById('yaseen-modal-title');
         const textEl = modal ? modal.querySelector('.yaseen-text') : null;
+        const headerBismillahEl = modal ? modal.querySelector('.yaseen-modal__bismillah') : null;
         const originalYaseenTitle = titleEl ? titleEl.textContent : 'سورة يس';
         const originalYaseenText = textEl ? textEl.textContent : '';
         const quranButtons = document.querySelectorAll('[data-quran-key]');
+        const BASMALA = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
+        const ARABIC_INDIC_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+
+        // Render every selection the same flowing way. The Yaseen source in
+        // memory.html carries hard line breaks; preserving them under
+        // `pre-wrap` + `justify` stretched each source line separately and
+        // orphaned verse numbers, unlike Al-Mulk's single flowing paragraph.
+        function renderQuranText(rawText, includeBismillah) {
+            if (!textEl) return;
+            const paragraphs = String(rawText)
+                .split(/\n\s*\n/)
+                .map((part) => part.replace(/\s+/g, ' ').trim())
+                .filter(Boolean);
+            let bodyBismillah = '';
+            if (paragraphs.length && paragraphs[0].startsWith(BASMALA)) {
+                bodyBismillah = BASMALA;
+                paragraphs[0] = paragraphs[0].slice(BASMALA.length).trim();
+                if (!paragraphs[0]) paragraphs.shift();
+            } else if (includeBismillah) {
+                bodyBismillah = BASMALA;
+            }
+            if (headerBismillahEl) {
+                headerBismillahEl.style.display = bodyBismillah ? 'none' : '';
+            }
+            textEl.textContent = '';
+            if (bodyBismillah) {
+                const bismillahEl = document.createElement('span');
+                bismillahEl.className = 'quran-bismillah';
+                bismillahEl.textContent = bodyBismillah;
+                textEl.appendChild(bismillahEl);
+            }
+            paragraphs.forEach((paragraph, index) => {
+                if (index > 0) textEl.appendChild(document.createElement('br'));
+                paragraph.split(/(\(\d+\))/g).forEach((part) => {
+                    const verse = part.match(/^\((\d+)\)$/);
+                    if (!verse) {
+                        textEl.appendChild(document.createTextNode(part));
+                        return;
+                    }
+                    const numberEl = document.createElement('span');
+                    numberEl.className = 'quran-verse-number';
+                    numberEl.setAttribute('aria-label', `الآية ${verse[1]}`);
+                    numberEl.textContent = `﴿${verse[1].replace(/\d/g, (d) => ARABIC_INDIC_DIGITS[d])}﴾`;
+                    textEl.appendChild(numberEl);
+                });
+            });
+        }
+
+        renderQuranText(originalYaseenText, true);
 
         quranButtons.forEach((btn) => {
             btn.addEventListener('click', function(e) {
@@ -519,10 +569,10 @@
                 if (titleEl && textEl) {
                     if (key && key !== 'yaseen' && QURAN_SELECTIONS[key]) {
                         titleEl.textContent = QURAN_SELECTIONS[key].title;
-                        textEl.textContent = QURAN_SELECTIONS[key].text;
+                        renderQuranText(QURAN_SELECTIONS[key].text, false);
                     } else {
                         titleEl.textContent = originalYaseenTitle;
-                        textEl.textContent = originalYaseenText;
+                        renderQuranText(originalYaseenText, true);
                     }
                 }
                 if (btn !== btnOpen) {
