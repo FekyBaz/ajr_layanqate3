@@ -35,6 +35,3 @@ This document is the single source of truth for the visual identity of **أجر 
 - أهداف اللمس لا تقل عن 44px.
 - حركة هادية مع احترام `prefers-reduced-motion`.
 
-
-
-
