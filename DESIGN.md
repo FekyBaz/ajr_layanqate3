@@ -27,3 +27,14 @@ This document is the single source of truth for the visual identity of **أجر 
 ## 4. Motion
 - `150ms ease-out` for color and border transitions only.
 - Respect `@media (prefers-reduced-motion: reduce)`.
+
+## قواعد واجهة إضافية (2026-12-28)
+
+- تباين النص ≥ 4.5:1 (الحالي: النص الخافت 6.35:1، النص الأساسي 12.12:1).
+- حد أدنى لحجم الخط العربي في الواجهة 13px، وحقول الإدخال 14px.
+- أهداف اللمس لا تقل عن 44px.
+- حركة هادية مع احترام `prefers-reduced-motion`.
+
+
+
+
