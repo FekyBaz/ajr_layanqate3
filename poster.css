@@ -344,7 +344,7 @@ body.poster-page-root .btn-ghost:hover {
 }
 
 .char-counter {
-    font-size: 11px;
+    font-size: 13px;
     color: #8b7961;
     text-align: end;
     margin-top: -3px;
@@ -436,7 +436,7 @@ body.poster-page-root .btn-ghost:hover {
 }
 
 .ratio-label {
-    font-size: 11px;
+    font-size: 13px;
 }
 
 /* Export Actions */
@@ -674,7 +674,7 @@ body.poster-page-root .btn-primary:hover {
     transform: translateX(-50%) translateY(-6px);
     background: rgba(13, 21, 39, 0.95);
     color: #111315;
-    font-size: 10px;
+    font-size: 13px;
     padding: 4px 8px;
     border-radius: 0;
     border: 1px solid rgba(200, 166, 115, 0.25);
