@@ -88,7 +88,7 @@
 .share-menu__manual-label {
     display: block;
     margin-bottom: 6px;
-    font-size: 12px;
+    font-size: 13px;
     color: var(--color-text-secondary, #555B61);
 }
 
@@ -101,13 +101,13 @@
     border-radius: 0;
     color: var(--color-text-primary, #111315);
     font-family: inherit;
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .share-menu__status {
     margin: 0;
     padding: 6px 12px 8px;
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.5;
     color: var(--color-text-secondary, #555B61);
 }
